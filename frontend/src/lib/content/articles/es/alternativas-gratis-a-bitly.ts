@@ -101,7 +101,7 @@ const article: Article = {
     { q: "¿Los links cortos de Bitlink vencen?", a: "No. No hay planes de los que bajarse, y los links siguen activos mientras los mantengas." },
     { q: "¿Puedo usar mi propio dominio para los links cortos?", a: "Todavía no. Los links cortos usan bitlink.click; tu dominio propio aplica a tu página de perfil." },
   ],
-  related: ["bitlink-vs-bitly", "acortador-de-links-gratis-sin-limite", "codigo-qr-editable"],
+  related: ["bitly-es-gratis", "bitlink-vs-bitly", "acortador-de-links-gratis-sin-limite"],
 };
 
 export default article;

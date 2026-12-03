@@ -8,7 +8,7 @@ const article: Article = {
   title: "Novedad: links cortos en bitlink.click con UTMs, reglas por dispositivo y por país",
   seoTitle: "Links cortos con UTMs, reglas por dispositivo y país",
   description:
-    "Ya podés crear links cortos ilimitados en bitlink.click con back-half propio, UTMs, destino distinto para móvil o escritorio y por país, QR y estadísticas.",
+    "Ya puedes crear links cortos ilimitados en bitlink.click con back-half propio, UTMs, destino distinto para móvil o escritorio y por país, QR y estadísticas.",
   published: "2026-11-04",
   keywords: ["links cortos", "acortador de links", "bitlink.click", "utm", "redirección por país", "redirección por dispositivo"],
   tldr:

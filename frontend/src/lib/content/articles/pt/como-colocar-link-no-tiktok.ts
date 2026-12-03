@@ -6,13 +6,14 @@ const article: Article = {
   slug: "como-colocar-link-no-tiktok",
   category: "guias",
   title: "Como colocar um link na bio do TikTok: requisitos e o que fazer se não aparecer",
-  seoTitle: "Como colocar um link no TikTok: requisitos e alternativas",
+  seoTitle: "Como colocar link no TikTok (passo a passo, 2026)",
   description:
-    "Como adicionar um link na bio do TikTok, por que a opção às vezes não aparece e que alternativas usar enquanto isso para levar tráfego.",
+    "Como colocar ou adicionar um link na bio do TikTok em 4 passos, quantos seguidores precisa e o que fazer se a opção Site não aparecer.",
   published: "2026-11-07",
-  keywords: ["link no tiktok", "como colocar link no tiktok", "link na bio tiktok", "não aparece site tiktok", "tiktok 1000 seguidores link"],
+  updated: "2026-12-03",
+  keywords: ["link no tiktok", "como colocar link no tiktok", "como colocar link na bio do tiktok", "como adicionar link no tiktok", "como colar link no tiktok", "link na bio tiktok", "não aparece site tiktok", "tiktok 1000 seguidores link"],
   tldr:
-    "No TikTok, o link é adicionado em **Editar perfil → Site**. Se a opção não aparecer, normalmente é porque a sua conta ainda não cumpre os requisitos (em contas pessoais, o TikTok costuma exigir um mínimo de seguidores; contas comerciais costumam ter a opção disponível). Quando você tiver acesso, coloque **um link na bio** com todos os seus destinos.",
+    "Para colocar um link no TikTok, vá em **Perfil → Editar perfil → Site**, cole a URL e salve. Se a opção não aparecer, normalmente é porque a sua conta ainda não cumpre os requisitos (em contas pessoais, o TikTok costuma exigir um mínimo de seguidores; contas comerciais costumam ter a opção disponível). Quando você tiver acesso, coloque **um link na bio** com todos os seus destinos.",
   takeaways: [
     "Caminho: Perfil → Editar perfil → Site.",
     "Se não aparecer: confira seguidores, idade da conta e tipo de conta.",

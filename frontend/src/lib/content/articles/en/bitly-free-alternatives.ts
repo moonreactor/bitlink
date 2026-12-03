@@ -101,7 +101,7 @@ const article: Article = {
     { q: "Do Bitlink short links expire?", a: "No. There are no plans to downgrade from, and links stay active while you keep them." },
     { q: "Can I use my own domain for short links?", a: "Not yet. Short links use bitlink.click; your custom domain applies to your profile page." },
   ],
-  related: ["bitlink-vs-bitly", "free-url-shortener-no-limits", "editable-dynamic-qr-code"],
+  related: ["is-bitly-free", "bitlink-vs-bitly", "free-url-shortener-no-limits"],
 };
 
 export default article;

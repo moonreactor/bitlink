@@ -81,7 +81,7 @@ const article: Article = {
     { q: "¿Puedo personalizar el link corto?", a: "Sí. En Bitlink elegís la parte final: bitlink.click/lo-que-quieras, si está disponible." },
     { q: "¿Qué pasa si borro un link corto?", a: "Deja de redirigir. Si está impreso en un QR, mejor editá el destino en lugar de borrarlo." },
   ],
-  related: ["novedad-links-cortos", "bitlink-vs-bitly", "codigo-qr-editable"],
+  related: ["bitly-es-gratis", "novedad-links-cortos", "bitlink-vs-bitly"],
 };
 
 export default article;

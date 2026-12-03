@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BitlinkLogo } from "@/components/BitlinkLogo";
 import { LANDING } from "@/lib/i18n/landing-copy";
 import { REPORT_COPY } from "@/lib/i18n/report-copy";
-import { aboutPath, homeAnchor, homePath, shortenerPath, type SiteLang } from "@/lib/i18n/site";
+import { aboutPath, homePath, linkInBioPath, shortenerPath, type SiteLang } from "@/lib/i18n/site";
 
 type Column = { title: string; links: { href: string; label: string }[] };
 
@@ -12,7 +12,7 @@ function columns(lang: SiteLang): Column[] {
     title: f.product,
     links: [
       { href: aboutPath(lang), label: f.about },
-      { href: homeAnchor(lang, "product"), label: f.linkInBio },
+      { href: linkInBioPath(lang), label: f.linkInBio },
       { href: shortenerPath(lang), label: f.freeShortener },
       // Cross-language entry points keep the other shorteners discoverable for SEO.
       ...(lang === "en"
@@ -104,6 +104,14 @@ export function SiteFooter({ lang = "en" }: { lang?: SiteLang }) {
         <div>
           <BitlinkLogo onDark height={26} href={homePath(lang)} />
           <p className="mt-4 max-w-xs text-sm text-white/55">{f.tagline}</p>
+          <a
+            href="https://www.instagram.com/bitlink.click/"
+            rel="me noopener"
+            target="_blank"
+            className="mt-4 inline-block text-sm text-white/65 hover:text-white"
+          >
+            Instagram · @bitlink.click
+          </a>
         </div>
         {columns(lang).map((col) => (
           <nav key={col.title} aria-label={col.title}>

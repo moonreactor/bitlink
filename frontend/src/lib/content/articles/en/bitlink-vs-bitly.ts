@@ -113,7 +113,7 @@ const article: Article = {
     { q: "Does Bitlink offer branded short domains?", a: "Short links use bitlink.click. A custom domain is available for your profile page, not for short links." },
     { q: "Can I keep my existing Bitly QR codes working?", a: "Existing codes keep working as long as your Bitly account does. Create new ones in Bitlink for future campaigns." },
   ],
-  related: ["free-url-shortener-no-limits", "bitly-free-alternatives", "what-are-utm-parameters"],
+  related: ["is-bitly-free", "bitly-free-alternatives", "free-url-shortener-no-limits"],
 };
 
 export default article;

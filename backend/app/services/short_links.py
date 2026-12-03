@@ -16,6 +16,7 @@ RESERVED_CODES = {
     "que-es-bitlink",
     "acortador-de-links",
     "url-shortener",
+    "link-in-bio",
     "admin",
     "api",
     "appearance",

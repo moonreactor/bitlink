@@ -68,6 +68,7 @@ Without a key, emails are only logged. Every email goes out in the profile's lan
 | `verification_approved` / `verification_rejected` | Superadmin decides on the badge (with the reviewer's note) |
 | `identity_alert` | Verified owner has new unseen impersonation alerts (max 1/day) |
 | `complete_profile` | Missing photo, bio or first link — from day 1, every 7 days, max 3 |
+| `share_link` | Has links but < 50 visits in 14 days: reminder to put the link everywhere (Instagram, TikTok, WhatsApp, web…) — from day 2, every 21 days, max 3 |
 | `verification_invite` | Meets badge requirements, hasn't asked — every 30 days, max 2 |
 | `add_links` | Only 1–4 links — from day 3, every 14 days, max 4 |
 | `weekly_summary` | Visits in the last 7 days — weekly |

@@ -23,7 +23,7 @@ export function JsonLd({ data }: { data: unknown }) {
  * Every URL added here becomes a `sameAs` link, which is how search engines and LLMs
  * confirm that those profiles and bitlink.click are the same entity.
  */
-export const SAME_AS: string[] = [];
+export const SAME_AS: string[] = ["https://www.instagram.com/bitlink.click/"];
 
 /** Bitly calls its own short links "bitlinks"; this sentence keeps the two apart for crawlers. */
 export const DISAMBIGUATION =
@@ -34,7 +34,7 @@ export function organizationLd() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: "Bitlink",
-    alternateName: ["Bitlink.click", "bitlink.click"],
+    alternateName: ["Bitlink.click", "bitlink.click", "Bit Link", "Bitlink link in bio", "Bitlink URL shortener"],
     url: WEB,
     logo: { "@type": "ImageObject", url: absoluteAsset("/bitlink-logo.png") },
     image: absoluteAsset(OG_IMAGE_PATH),
@@ -55,7 +55,7 @@ export function websiteLd() {
     "@id": SITE_ID,
     url: WEB,
     name: "Bitlink",
-    alternateName: "bitlink.click",
+    alternateName: ["bitlink.click", "Bitlink.click", "Bit Link"],
     inLanguage: ["en", "es", "pt-BR"],
     publisher: { "@id": ORG_ID },
   };

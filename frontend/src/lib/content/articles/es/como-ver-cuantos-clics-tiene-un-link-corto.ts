@@ -8,7 +8,7 @@ const article: Article = {
   title: "Cómo ver cuántos clics tiene un link corto",
   seoTitle: "Cómo ver los clics de un link corto (gratis)",
   description:
-    "Medí cuánta gente hace clic en tus links cortos: creá una cuenta gratis en Bitlink, reclamá los links que hiciste sin cuenta y mirá el conteo de clics de cada uno.",
+    "Mide cuánta gente hace clic en tus links cortos: crea una cuenta gratis en Bitlink, reclama los links que hiciste sin cuenta y mira el conteo de clics de cada uno.",
   published: "2026-11-12",
   keywords: ["ver clics de un link corto", "cuántos clics tiene mi link", "métricas de link corto", "contador de clics de links gratis"],
   tldr:

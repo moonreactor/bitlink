@@ -26,7 +26,7 @@ type Copy = {
 
 export const ABOUT_COPY: Record<SiteLang, Copy> = {
   en: {
-    title: "What is Bitlink? Free link-in-bio and URL shortener (bitlink.click)",
+    title: "Bitlink: free link in bio & URL shortener — what it is (not Bitly)",
     description:
       "Bitlink (bitlink.click) is a free link-in-bio and URL shortener with analytics, QR codes and UTMs. It is not Bitly: a “bitlink” is Bitly's name for its bit.ly links.",
     h1: "What is Bitlink?",
@@ -91,7 +91,7 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
     cta: { shortener: "Shorten a link free", signUp: "Create your Bitlink", compare: "Bitlink vs Bitly, compared", compareHref: "/blog/bitlink-vs-bitly" },
   },
   es: {
-    title: "¿Qué es Bitlink? Link en bio y acortador de links gratis (bitlink.click)",
+    title: "Bitlink: link en bio y acortador gratis — qué es (no es Bitly)",
     description:
       "Bitlink (bitlink.click) es un link en bio y acortador de links gratis, con métricas, QR y UTMs. No es Bitly: “bitlink” es el nombre que Bitly da a sus links bit.ly.",
     h1: "¿Qué es Bitlink?",
@@ -156,7 +156,7 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
     cta: { shortener: "Acortar un link gratis", signUp: "Creá tu Bitlink", compare: "Bitlink vs Bitly, comparados", compareHref: "/es/blog/bitlink-vs-bitly" },
   },
   pt: {
-    title: "O que é o Bitlink? Link na bio e encurtador de links grátis (bitlink.click)",
+    title: "Bitlink: link na bio e encurtador grátis — o que é (não é Bitly)",
     description:
       "Bitlink (bitlink.click) é um link na bio e encurtador de links grátis, com métricas, QR code e UTMs. Não é o Bitly: “bitlink” é o nome que o Bitly dá aos links bit.ly.",
     h1: "O que é o Bitlink?",

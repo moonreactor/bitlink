@@ -103,7 +103,7 @@ const article: Article = {
     { q: "Are there free link-in-bio tools with no limits?", a: "Yes. Bitlink offers unlimited links, analytics, QR codes and a custom domain with no paid plans." },
     { q: "Does a link in bio help SEO?", a: "Your link-in-bio page can be indexed by Google under your name. Fill in your profile's SEO title and description so it shows up well in results." },
   ],
-  related: ["how-to-add-multiple-links-on-instagram", "link-in-bio-analytics", "free-linktree-alternatives"],
+  related: ["link-of-links-shortest-bio-link", "how-to-add-multiple-links-on-instagram", "free-linktree-alternatives"],
 };
 
 export default article;

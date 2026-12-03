@@ -108,9 +108,20 @@ def test_new_accounts_wait_a_day(client, db, outbox):
     assert run_lifecycle(db).planned == {}
 
 
-def _complete(db, username: str, links: int = 1, social: bool = False):
+def _complete(db, username: str, links: int = 1, social: bool = False, shared: bool = True):
+    """Finished page. ``shared`` records a recent share_link email so later tips can be tested."""
     user = _user(db, username)
     p = user.profile
+    if shared:
+        db.add(
+            EmailLog(
+                user_id=user.id,
+                kind="share_link",
+                language="en",
+                status="sent",
+                created_at=datetime.now(timezone.utc) - timedelta(days=10),
+            )
+        )
     p.avatar_url = "https://example.com/a.png"
     p.bio = "Hi"
     for i in range(links):
@@ -118,6 +129,36 @@ def _complete(db, username: str, links: int = 1, social: bool = False):
     if social:
         db.add(Link(profile_id=p.id, title="IG", url="https://instagram.com/x", display="icon", position=99))
     db.commit()
+
+
+def test_share_link_reminder(client, db, outbox):
+    register(client, "sofia", language="es")
+    _complete(db, "sofia", links=3, shared=False)
+    _age(db, "sofia", 3)
+    outbox.clear()
+    assert run_lifecycle(db).planned == {"share_link": 1}
+    html = outbox[0]["html"]
+    assert outbox[0]["subject"] == "Sofia, ¿ya compartiste tu Bitlink?"
+    assert "La bio de Instagram y TikTok" in html and "WhatsApp" in html
+    assert "sofia" in html  # their page URL
+    assert "List-Unsubscribe" in outbox[0]["headers"]
+
+
+def test_share_link_needs_links_and_skips_busy_pages(client, db, outbox):
+    register(client, "nolinks")
+    user = _user(db, "nolinks")
+    user.profile.avatar_url, user.profile.bio = "https://example.com/a.png", "Hi"
+    db.commit()
+    _age(db, "nolinks", 3)
+    register(client, "busy")
+    _complete(db, "busy", links=6, shared=False)
+    _age(db, "busy", 3)
+    busy = _user(db, "busy").profile.id
+    for _ in range(50):
+        db.add(PageView(profile_id=busy))
+    db.commit()
+    outbox.clear()
+    assert "share_link" not in run_lifecycle(db).planned
 
 
 def test_add_links_invite(client, db, outbox):

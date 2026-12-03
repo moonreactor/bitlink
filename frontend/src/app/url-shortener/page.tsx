@@ -3,9 +3,9 @@ import { shortenerLanguages } from "@/lib/i18n/seo";
 import { ShortenerPage } from "@/components/shortener/ShortenerPage";
 
 export const metadata: Metadata = {
-  title: "Free Bitlink Creator: URL Shortener, No Sign-up | Bitlink",
+  title: "Bitlink Generator: Free Bitlink Creator & URL Shortener",
   description:
-    "Free bitlink creator: turn any long URL into a short link in one click, with no account and no limits. Add a free Bitlink account to track clicks.",
+    "Free bitlink generator: create a short link in one click with no account and no limits. Custom bitlinks, QR codes and click stats free. Not affiliated with Bitly.",
   alternates: {
     canonical: "/url-shortener",
     languages: shortenerLanguages(),

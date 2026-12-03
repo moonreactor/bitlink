@@ -8,7 +8,7 @@ const article: Article = {
   title: "Cómo acortar un link sin registrarte (gratis y en 30 segundos)",
   seoTitle: "Acortar un link sin registrarte: gratis y sin cuenta",
   description:
-    "Acortá cualquier URL gratis y sin cuenta: cómo funciona, qué tener en cuenta de los links anónimos y cuándo conviene crear una cuenta para conservarlos y medirlos.",
+    "Acorta cualquier URL gratis y sin cuenta: cómo funciona, qué tener en cuenta de los links anónimos y cuándo conviene crear una cuenta para conservarlos y medirlos.",
   published: "2026-11-12",
   keywords: ["acortar link sin registrarse", "acortador de links sin cuenta", "acortar url gratis sin registro", "acortador de url anónimo"],
   tldr:
