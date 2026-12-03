@@ -13,7 +13,9 @@ LANGUAGES = ("en", "es", "pt")
 DEFAULT_LANGUAGE = "en"
 
 # Kinds that respect the "tips & summaries" opt-out. The rest are about the account itself.
-MARKETING_KINDS = frozenset({"complete_profile", "add_links", "verification_invite", "weekly_summary"})
+MARKETING_KINDS = frozenset(
+    {"complete_profile", "share_link", "add_links", "verification_invite", "weekly_summary"}
+)
 
 COPY: dict[str, dict[str, dict]] = {
     "welcome": {
@@ -119,6 +121,68 @@ COPY: dict[str, dict[str, dict]] = {
             ],
             "cta": "Terminar minha página",
             "missing": {"avatar": "Uma foto de perfil", "bio": "Uma bio curta", "links": "Seu primeiro link"},
+        },
+    },
+    "share_link": {
+        "en": {
+            "subject": "{name}, have you shared your Bitlink yet?",
+            "preheader": "One link for everything you do — put it everywhere.",
+            "heading": "Put your link everywhere",
+            "body": [
+                "Your page <b>{profile_url}</b> already has your links. Now comes the part that makes it useful: getting people to it.",
+                "The idea is simple — one link that gathers everything you do. Add it everywhere you are:",
+                "{places}",
+                "When something changes, update it once in Bitlink and it's updated everywhere — no need to edit every bio.",
+            ],
+            "cta": "Share my page",
+            "places": [
+                "Your Instagram and TikTok bio",
+                "Your YouTube channel description",
+                "Your WhatsApp status and profile",
+                "X, Threads, Facebook and LinkedIn",
+                "Your website and email signature",
+                "A QR code at your shop, on business cards or packaging",
+            ],
+        },
+        "es": {
+            "subject": "{name}, ¿ya compartiste tu Bitlink?",
+            "preheader": "Un solo link para todo lo que haces: ponlo en todos lados.",
+            "heading": "Comparte tu link en todos lados",
+            "body": [
+                "Tu página <b>{profile_url}</b> ya tiene tus links. Ahora viene lo que la hace útil: que la gente llegue a ella.",
+                "La idea es simple: un solo link que reúne todo lo que haces. Ponlo en cada lugar donde estés:",
+                "{places}",
+                "Cuando algo cambie, lo actualizas una vez en Bitlink y queda actualizado en todos lados, sin tocar cada bio.",
+            ],
+            "cta": "Compartir mi página",
+            "places": [
+                "La bio de Instagram y TikTok",
+                "La descripción de tu canal de YouTube",
+                "Tu estado y perfil de WhatsApp",
+                "X, Threads, Facebook y LinkedIn",
+                "Tu web y tu firma de email",
+                "Un código QR en tu local, tarjetas o packaging",
+            ],
+        },
+        "pt": {
+            "subject": "{name}, você já compartilhou seu Bitlink?",
+            "preheader": "Um só link para tudo o que você faz — coloque em todo lugar.",
+            "heading": "Compartilhe seu link em todo lugar",
+            "body": [
+                "Sua página <b>{profile_url}</b> já tem seus links. Agora vem o que a torna útil: fazer as pessoas chegarem até ela.",
+                "A ideia é simples: um só link que reúne tudo o que você faz. Coloque em todo lugar onde você está:",
+                "{places}",
+                "Quando algo mudar, atualize uma vez no Bitlink e fica atualizado em todo lugar, sem editar cada bio.",
+            ],
+            "cta": "Compartilhar minha página",
+            "places": [
+                "A bio do Instagram e do TikTok",
+                "A descrição do seu canal no YouTube",
+                "Seu status e perfil do WhatsApp",
+                "X, Threads, Facebook e LinkedIn",
+                "Seu site e sua assinatura de email",
+                "Um QR code na sua loja, em cartões ou embalagens",
+            ],
         },
     },
     "add_links": {
@@ -428,6 +492,8 @@ def render(
             items = [copy["missing"][m] for m in ctx.get("missing", []) if m in copy["missing"]]
             if items:
                 paragraphs.append(_bullets(items))
+        elif raw == "{places}":
+            paragraphs.append(_bullets(copy["places"]))
         elif raw == "{note}":
             if ctx.get("note"):
                 paragraphs.append(

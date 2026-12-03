@@ -4,11 +4,12 @@ Every few hours each active user gets at most ONE of these, the first that appli
 
 1. identity_alert       new impersonation alerts they haven't seen (account email, ignores opt-out)
 2. complete_profile     missing photo, bio or first link (account ≥ 1 day; every 7 days, max 3)
-3. verification_invite  meets the verified-badge requirements and hasn't asked (every 30 days, max 2)
-4. add_links            only 1–4 links (account ≥ 3 days; every 14 days, max 4)
-5. weekly_summary       had visits in the last 7 days (weekly)
+3. share_link           has links but few visits: share it everywhere (account ≥ 2 days; every 21 days, max 3)
+4. verification_invite  meets the verified-badge requirements and hasn't asked (every 30 days, max 2)
+5. add_links            only 1–4 links (account ≥ 3 days; every 14 days, max 4)
+6. weekly_summary       had visits in the last 7 days (weekly)
 
-Tips (2–5) also keep a minimum gap between any two of them and respect the opt-out.
+Tips (2–6) also keep a minimum gap between any two of them and respect the opt-out.
 Pacing is read from ``email_logs``, so running the job twice never sends twice.
 """
 
@@ -41,6 +42,8 @@ RUN_EVERY_SECONDS = 6 * 60 * 60
 MIN_GAP_BETWEEN_TIPS = timedelta(days=3)
 VERIFICATION_MIN_AGE = timedelta(days=7)
 REJECTION_COOLDOWN = timedelta(days=14)
+# A page with this many visits in 2 weeks is already being shared: skip the reminder.
+SHARE_LINK_MAX_VIEWS = 50
 
 
 @dataclass(frozen=True)
@@ -53,6 +56,7 @@ class Rule:
 RULES: dict[str, Rule] = {
     "identity_alert": Rule(every=timedelta(days=1)),
     "complete_profile": Rule(every=timedelta(days=7), max_total=3, min_account_age=timedelta(days=1)),
+    "share_link": Rule(every=timedelta(days=21), max_total=3, min_account_age=timedelta(days=2)),
     "verification_invite": Rule(every=timedelta(days=30), max_total=2, min_account_age=VERIFICATION_MIN_AGE),
     "add_links": Rule(every=timedelta(days=14), max_total=4, min_account_age=timedelta(days=3)),
     # A little under 7 days so a run that starts a bit early still catches the week.
@@ -190,15 +194,26 @@ def plan_for(db: Session, user: User, h: History, now: datetime) -> Planned | No
     if missing and _due("complete_profile", h, age, now):
         return Planned("complete_profile", "/dashboard", {"missing": missing})
 
-    # 3. Verified badge.
+    # 3. Share the page everywhere (only useful once it has links, and while traffic is low).
+    if links > 0 and _due("share_link", h, age, now):
+        recent_views = (
+            db.query(func.count(PageView.id))
+            .filter(PageView.profile_id == profile.id, PageView.created_at >= now - timedelta(days=14))
+            .scalar()
+            or 0
+        )
+        if recent_views < SHARE_LINK_MAX_VIEWS:
+            return Planned("share_link", "/dashboard", {})
+
+    # 4. Verified badge.
     if _due("verification_invite", h, age, now) and _can_request_verification(db, profile, now):
         return Planned("verification_invite", "/dashboard/settings#verification", {})
 
-    # 4. More links.
+    # 5. More links.
     if 1 <= links <= 4 and _due("add_links", h, age, now):
         return Planned("add_links", "/dashboard/links", {"link_count": links})
 
-    # 5. Weekly summary.
+    # 6. Weekly summary.
     if _due("weekly_summary", h, age, now):
         week_ago = now - timedelta(days=7)
         views = (
