@@ -88,7 +88,7 @@ const article: Article = {
     { q: "Do I need a professional account to add links?", a: "No. Any account can add profile links and use the link sticker in Stories." },
     { q: "Does Instagram penalize link-in-bio links?", a: "There's no evidence that a link-in-bio page reduces reach. It's standard practice among creators and brands." },
   ],
-  related: ["what-is-a-link-in-bio", "how-to-add-a-link-in-tiktok-bio", "sell-on-instagram-without-a-store"],
+  related: ["how-to-add-two-links-to-an-instagram-story", "what-is-a-link-in-bio", "how-to-add-a-link-in-tiktok-bio"],
 };
 
 export default article;

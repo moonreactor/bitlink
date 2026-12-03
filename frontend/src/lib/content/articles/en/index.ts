@@ -23,6 +23,9 @@ import bitlinkVsBitly from "./bitlink-vs-bitly";
 import bitlyFreeAlternatives from "./bitly-free-alternatives";
 import bitlinkVsBeaconsStanCarrd from "./bitlink-vs-beacons-stan-store-carrd";
 import howToCreateABitlink from "./how-to-create-a-bitlink";
+import isBitlyFree from "./is-bitly-free";
+import linkOfLinks from "./link-of-links-shortest-bio-link";
+import twoLinksInStory from "./how-to-add-two-links-to-an-instagram-story";
 
 export const ARTICLES_EN: Article[] = [
   introducingBitlink,
@@ -48,4 +51,7 @@ export const ARTICLES_EN: Article[] = [
   bitlyFreeAlternatives,
   bitlinkVsBeaconsStanCarrd,
   howToCreateABitlink,
+  isBitlyFree,
+  linkOfLinks,
+  twoLinksInStory,
 ];

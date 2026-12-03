@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { defaultOgImages, siteUrl } from "@/lib/site";
 import { LANDING } from "./landing-copy";
 import { ABOUT_COPY } from "@/components/about/AboutPage";
-import { aboutPath, homePath, LANG_LABEL, shortenerPath, SITE_LANGS, type SiteLang } from "./site";
+import { LINK_IN_BIO_COPY } from "@/components/linkinbio/LinkInBioPage";
+import { aboutPath, homePath, LANG_LABEL, linkInBioPath, shortenerPath, SITE_LANGS, type SiteLang } from "./site";
 
 /** hreflang map (relative URLs; Next resolves them against metadataBase). */
 function hreflangMap(path: (l: SiteLang) => string): Record<string, string> {
@@ -55,6 +56,26 @@ export function aboutMetadata(lang: SiteLang): Metadata {
     title: { absolute: title },
     description,
     alternates: { canonical: path, languages: hreflangMap(aboutPath) },
+    openGraph: {
+      title,
+      description,
+      url: `${siteUrl()}${path}`,
+      siteName: "Bitlink",
+      type: "website",
+      locale: LANG_LABEL[lang].og,
+      images: defaultOgImages(),
+    },
+    twitter: { card: "summary_large_image", title, description, images: defaultOgImages().map((i) => i.url) },
+  };
+}
+
+export function linkInBioMetadata(lang: SiteLang): Metadata {
+  const { title, description } = LINK_IN_BIO_COPY[lang];
+  const path = linkInBioPath(lang);
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: path, languages: hreflangMap(linkInBioPath) },
     openGraph: {
       title,
       description,

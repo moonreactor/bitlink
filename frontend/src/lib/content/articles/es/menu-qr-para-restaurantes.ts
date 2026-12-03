@@ -8,7 +8,7 @@ const article: Article = {
   title: "Menú QR para restaurantes y bares: cómo armarlo gratis y actualizarlo sin reimprimir",
   seoTitle: "Menú QR para restaurantes: cómo armarlo gratis",
   description:
-    "Cómo crear un menú con QR para tu restaurante, bar o cafetería: carta, reservas, delivery y WhatsApp en una página, con un QR que podés editar.",
+    "Cómo crear un menú con QR para tu restaurante, bar o cafetería: carta, reservas, delivery y WhatsApp en una página, con un QR que puedes editar.",
   published: "2026-11-11",
   keywords: ["menú qr", "carta qr restaurante", "qr para menú gratis", "menú digital", "qr editable restaurante"],
   tldr:

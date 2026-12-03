@@ -5,7 +5,7 @@ import { shortenerLanguages } from "@/lib/i18n/seo";
 export const metadata: Metadata = {
   title: "Encurtador de links grátis, sem cadastro e sem limites | Bitlink",
   description:
-    "Encurte links de graça, sem criar conta e sem limites. Se quiser acompanhar os cliques, crie uma conta grátis no Bitlink.",
+    "Encurtador grátis: encurte links sem cadastro e sem limites. Alternativa grátis ao Bitly com links personalizados, QR code e estatísticas de cliques.",
   alternates: {
     canonical: "/encurtador-de-links",
     languages: shortenerLanguages(),

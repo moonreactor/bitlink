@@ -11,7 +11,7 @@ import {
   LANGS,
   type Lang,
 } from "@/lib/content";
-import { aboutPath, homePath, shortenerPath, SITE_LANGS, LANG_LABEL } from "@/lib/i18n/site";
+import { aboutPath, homePath, linkInBioPath, shortenerPath, SITE_LANGS, LANG_LABEL } from "@/lib/i18n/site";
 import { siteUrl } from "@/lib/site";
 import { fetchDirectory } from "@/lib/publicProfile";
 
@@ -38,6 +38,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const l of SITE_LANGS) {
     entries.push({ url: abs(shortenerPath(l)), changeFrequency: "monthly", priority: 0.9, alternates: siteAlt(shortenerPath) });
+  }
+
+  for (const l of SITE_LANGS) {
+    entries.push({ url: abs(linkInBioPath(l)), changeFrequency: "monthly", priority: 0.9, alternates: siteAlt(linkInBioPath) });
   }
 
   for (const l of SITE_LANGS) {

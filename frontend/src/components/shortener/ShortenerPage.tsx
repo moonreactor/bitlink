@@ -8,22 +8,43 @@ import { PublicShortener } from "./PublicShortener";
 const TEXT = {
   en: {
     path: "/url-shortener",
-    h1: "Free Bitlink creator: URL shortener",
-    lead: "Create a short link (a bitlink) in one click. No sign-up and no limits. Create a free account to see clicks by day, country, device and source, and to keep your links forever.",
+    h1: "Free Bitlink generator & URL shortener",
+    lead: "Generate a short link (a bitlink) in one click. No sign-up and no limits. Create a free account to see clicks by day, country, device and source, and to keep your links forever.",
     points: [
       "Unlimited short links, free forever",
       "Links made with a free account never expire; anonymous ones are kept for 60 days",
       "Create an account to unlock click stats, UTMs, device/geo rules and QR codes",
     ],
+    stepsTitle: "How to generate a bitlink",
+    steps: [
+      "Paste your long URL in the box above.",
+      "Click Shorten: your bitlink.click short link is ready in a second.",
+      "Copy it and share it — or create a free account to customize the ending and track clicks.",
+    ],
+    guidesTitle: "Guides",
+    guides: [
+      { href: "/blog/how-to-create-a-bitlink", label: "How to create a bitlink" },
+      { href: "/blog/is-bitly-free", label: "Is Bitly free? Free plan limits explained" },
+      { href: "/blog/free-url-shortener-no-limits", label: "Free URL shortener with no limits" },
+      { href: "/blog/how-to-track-clicks-on-a-short-link", label: "How to track clicks on a short link" },
+    ],
     faqTitle: "Frequently asked questions",
     faqs: [
       {
-        q: "What is a bitlink creator?",
-        a: "A bitlink creator turns a long URL into a short, shareable link. Paste your URL above and you get a short Bitlink in one click, free and with no account. Bitlink is an independent service and is not affiliated with Bitly.",
+        q: "What is a bitlink generator (or bitlink creator)?",
+        a: "A bitlink generator — also called a bitlink creator or bit link maker — turns a long URL into a short, shareable link. Paste your URL above and you get a short Bitlink in one click, free and with no account. Bitlink is an independent service and is not affiliated with Bitly.",
       },
       {
         q: "Is the Bitlink URL shortener free?",
         a: "Yes. You can shorten as many links as you want for free, with no account.",
+      },
+      {
+        q: "Is this Bitly? Is Bitly free?",
+        a: "No — Bitlink is an independent shortener, not Bitly. Bitly has a free plan capped at 5 short links, 2 QR codes and 3 custom back-halves per month (per its pricing page, November 2026). Bitlink has no monthly caps.",
+      },
+      {
+        q: "Can I make a custom short link?",
+        a: "Yes. With a free account you choose the ending of each link (2–40 characters), like bitlink.click/spring-sale, and you can edit the destination later. There is no monthly limit on custom links.",
       },
       {
         q: "Do I need an account to shorten a link?",
@@ -52,11 +73,31 @@ const TEXT = {
       "Los links con cuenta gratis no vencen; los anónimos se conservan 60 días",
       "Con una cuenta tenés métricas de clics, UTMs, reglas por dispositivo/país y códigos QR",
     ],
+    stepsTitle: "Cómo acortar un link",
+    steps: [
+      "Pega tu URL larga en el recuadro de arriba.",
+      "Toca Acortar: tu link corto de bitlink.click está listo al instante.",
+      "Cópialo y compártelo, o crea una cuenta gratis para personalizar el final y ver los clics.",
+    ],
+    guidesTitle: "Guías",
+    guides: [
+      { href: "/es/blog/bitly-es-gratis", label: "¿Bitly es gratis? Límites del plan gratuito" },
+      { href: "/es/blog/acortador-de-links-gratis-sin-limite", label: "Acortador de links gratis y sin límite" },
+      { href: "/es/blog/como-ver-cuantos-clics-tiene-un-link-corto", label: "Cómo ver cuántos clics tiene un link corto" },
+    ],
     faqTitle: "Preguntas frecuentes",
     faqs: [
       {
         q: "¿El acortador de links de Bitlink es gratis?",
-        a: "Sí. Podés acortar todos los links que quieras gratis, sin cuenta.",
+        a: "Sí. Podés acortar todos los links y enlaces que quieras gratis, sin cuenta y sin límite.",
+      },
+      {
+        q: "¿Esto es Bitly? ¿Bitly es gratis?",
+        a: "No: Bitlink es un acortador independiente, no es Bitly. Bitly tiene un plan gratuito limitado a 5 links cortos, 2 QR y 3 links personalizados por mes (según su página de precios, noviembre de 2026). Bitlink no tiene cupos mensuales.",
+      },
+      {
+        q: "¿Puedo personalizar el link corto?",
+        a: "Sí. Con una cuenta gratis elegís el final de cada link (de 2 a 40 caracteres), por ejemplo bitlink.click/promo, y podés cambiar el destino después. Los links personalizados no tienen límite mensual.",
       },
       {
         q: "¿Necesito una cuenta para acortar un link?",
@@ -85,11 +126,31 @@ const TEXT = {
       "Links com conta grátis nunca expiram; os anônimos ficam guardados por 60 dias",
       "Com uma conta você tem estatísticas de cliques, UTMs, regras por dispositivo/país e QR codes",
     ],
+    stepsTitle: "Como encurtar um link",
+    steps: [
+      "Cole sua URL longa na caixa acima.",
+      "Toque em Encurtar: seu link curto do bitlink.click fica pronto na hora.",
+      "Copie e compartilhe, ou crie uma conta grátis para personalizar o final e ver os cliques.",
+    ],
+    guidesTitle: "Guias",
+    guides: [
+      { href: "/pt/blog/bitly-e-gratis", label: "O Bitly é grátis? Limites do plano gratuito" },
+      { href: "/pt/blog/encurtador-de-links-gratis-sem-limite", label: "Encurtador de links grátis e sem limite" },
+      { href: "/pt/blog/como-ver-quantos-cliques-tem-um-link-curto", label: "Como ver quantos cliques tem um link curto" },
+    ],
     faqTitle: "Perguntas frequentes",
     faqs: [
       {
         q: "O encurtador de links do Bitlink é grátis?",
-        a: "Sim. Você pode encurtar quantos links quiser de graça, sem conta.",
+        a: "Sim. É um encurtador grátis: você pode encurtar quantos links quiser, sem conta e sem limite.",
+      },
+      {
+        q: "Isto é o Bitly? O Bitly é grátis?",
+        a: "Não: o Bitlink é um encurtador independente, não é o Bitly. O Bitly tem um plano gratuito limitado a 5 links curtos, 2 QR codes e 3 links personalizados por mês (segundo a página de preços, novembro de 2026). O Bitlink não tem cotas mensais.",
+      },
+      {
+        q: "Posso personalizar o link curto?",
+        a: "Sim. Com uma conta grátis você escolhe o final de cada link (de 2 a 40 caracteres), como bitlink.click/promo, e pode mudar o destino depois. Links personalizados não têm limite mensal.",
       },
       {
         q: "Preciso de uma conta para encurtar um link?",
@@ -147,6 +208,15 @@ export function ShortenerPage({ lang }: { lang: SiteLang }) {
             ))}
           </ul>
 
+          <section className="mt-14">
+            <h2 className="font-display text-2xl font-bold md:text-3xl">{t.stepsTitle}</h2>
+            <ol className="mt-4 list-decimal space-y-2 pl-5 text-ink/80">
+              {t.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+
           <section id="faq" className="mt-16 scroll-mt-24">
             <h2 className="font-display text-2xl font-bold md:text-3xl">{t.faqTitle}</h2>
             <dl className="mt-6 space-y-6">
@@ -158,6 +228,19 @@ export function ShortenerPage({ lang }: { lang: SiteLang }) {
               ))}
             </dl>
           </section>
+
+          <nav aria-label={t.guidesTitle} className="mt-12">
+            <h2 className="font-display text-xl font-bold">{t.guidesTitle}</h2>
+            <ul className="mt-3 space-y-2">
+              {t.guides.map((g) => (
+                <li key={g.href}>
+                  <a href={g.href} className="font-medium text-ink underline underline-offset-4 hover:text-ink/70">
+                    {g.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </main>
       <SiteFooter lang={lang} />

@@ -81,7 +81,7 @@ const article: Article = {
     { q: "Can I customize the short link?", a: "Yes. In Bitlink you choose the ending: bitlink.click/anything-you-want, if it's available." },
     { q: "What happens if I delete a short link?", a: "It stops redirecting. If it's printed on a QR code, edit the destination instead of deleting it." },
   ],
-  related: ["short-links-utm-device-country-routing", "bitlink-vs-bitly", "editable-dynamic-qr-code"],
+  related: ["is-bitly-free", "short-links-utm-device-country-routing", "bitlink-vs-bitly"],
 };
 
 export default article;

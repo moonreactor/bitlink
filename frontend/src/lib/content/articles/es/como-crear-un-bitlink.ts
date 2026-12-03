@@ -8,7 +8,7 @@ const article: Article = {
   title: "Cómo crear un bitlink gratis (creador de links cortos, sin cuenta)",
   seoTitle: "Creador de bitlinks: crea un link corto gratis",
   description:
-    "Creá un bitlink (link corto) gratis con un clic: sin cuenta y sin límites. Qué es un bitlink, cómo hacerlo y cómo ver sus clics.",
+    "Crea un bitlink (link corto) gratis con un clic: sin cuenta y sin límites. Qué es un bitlink, cómo hacerlo y cómo ver sus clics.",
   published: "2026-11-14",
   keywords: ["creador de bitlinks", "crear un bitlink", "como hacer un bitlink", "generador de links cortos", "crear link corto gratis"],
   tldr:

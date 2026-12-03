@@ -8,7 +8,7 @@ const article: Article = {
   title: "Cómo vender por Instagram sin tienda online: catálogo, link de pago y WhatsApp",
   seoTitle: "Cómo vender por Instagram sin tienda online",
   description:
-    "Armá un catálogo en tu link en bio con precios y links de pago de Mercado Pago, Stripe o PayPal. Sin tienda, sin comisión y con estadísticas.",
+    "Arma un catálogo en tu link en bio con precios y links de pago de Mercado Pago, Stripe o PayPal. Sin tienda, sin comisión y con estadísticas.",
   published: "2026-11-09",
   keywords: ["vender por instagram", "vender sin tienda online", "link de pago mercado pago", "catálogo en link en bio", "vender por whatsapp"],
   tldr:

@@ -113,7 +113,7 @@ const article: Article = {
     { q: "¿Bitlink ofrece dominios cortos de marca?", a: "Los links cortos usan bitlink.click. El dominio propio está disponible para tu página de perfil, no para los links cortos." },
     { q: "¿Mis QR de Bitly seguirán funcionando?", a: "Los códigos existentes siguen funcionando mientras tu cuenta de Bitly esté activa. Creá nuevos en Bitlink para próximas campañas." },
   ],
-  related: ["acortador-de-links-gratis-sin-limite", "alternativas-gratis-a-bitly", "que-son-los-parametros-utm"],
+  related: ["bitly-es-gratis", "alternativas-gratis-a-bitly", "acortador-de-links-gratis-sin-limite"],
 };
 
 export default article;

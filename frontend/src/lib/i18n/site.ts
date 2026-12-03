@@ -28,6 +28,11 @@ export function shortenerPath(lang: SiteLang): string {
   return { en: "/url-shortener", es: "/acortador-de-links", pt: "/encurtador-de-links" }[lang];
 }
 
+/** Commercial link-in-bio landing for each language. */
+export function linkInBioPath(lang: SiteLang): string {
+  return { en: "/link-in-bio", es: "/es/link-en-bio", pt: "/pt/link-na-bio" }[lang];
+}
+
 /** Brand page ("What is Bitlink") for each language — the canonical answer to the brand query. */
 export function aboutPath(lang: SiteLang): string {
   return { en: "/about", es: "/es/que-es-bitlink", pt: "/pt/o-que-e-bitlink" }[lang];

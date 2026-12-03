@@ -6,13 +6,14 @@ const article: Article = {
   slug: "how-to-add-a-link-in-tiktok-bio",
   category: "guias",
   title: "How to add a link to your TikTok bio: requirements and what to do if it's missing",
-  seoTitle: "How to add a link in your TikTok bio: requirements",
+  seoTitle: "TikTok link in bio requirements (2026) + how to add it",
   description:
-    "How to add a link to your TikTok bio, why the option sometimes doesn't show up, and what to do in the meantime to drive traffic.",
+    "TikTok link in bio requirements for 2026: followers, account type and age. How to add the link in 4 steps and what to do if the Website field is missing.",
   published: "2026-11-07",
-  keywords: ["link in tiktok bio", "how to add link to tiktok", "tiktok website field missing", "tiktok 1000 followers link", "tiktok link in bio"],
+  updated: "2026-12-03",
+  keywords: ["tiktok link in bio requirements 2026", "how many followers on tiktok to add a link", "how to put a link in tiktok bio", "link in tiktok bio", "how to add link to tiktok", "tiktok website field missing", "tiktok 1000 followers link", "tiktok link in bio"],
   tldr:
-    "On TikTok you add a link from **Edit profile → Website**. If the option isn't there, your account usually doesn't meet the requirements yet (personal accounts have typically needed a minimum follower count; business accounts tend to have it available). Once you have it, use **a link in bio** that holds all your destinations.",
+    "To add a link to your TikTok bio, go to **Profile → Edit profile → Website**, paste the URL and save. If the option isn't there, your account usually doesn't meet the requirements yet (personal accounts have typically needed a minimum follower count; business accounts tend to have it available). Once you have it, use **a link in bio** that holds all your destinations.",
   takeaways: [
     "Path: Profile → Edit profile → Website.",
     "Missing? Check followers, account age and account type.",

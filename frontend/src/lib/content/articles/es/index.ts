@@ -23,6 +23,8 @@ import bitlinkVsBitly from "./bitlink-vs-bitly";
 import alternativasGratisABitly from "./alternativas-gratis-a-bitly";
 import bitlinkVsBeaconsStanCarrd from "./bitlink-vs-beacons-stan-store-carrd";
 import comoCrearUnBitlink from "./como-crear-un-bitlink";
+import bitlyEsGratis from "./bitly-es-gratis";
+import dosLinksEnHistoria from "./como-poner-2-links-en-una-historia-de-instagram";
 
 export const ARTICLES_ES: Article[] = [
   lanzamientoBitlink,
@@ -48,4 +50,6 @@ export const ARTICLES_ES: Article[] = [
   alternativasGratisABitly,
   bitlinkVsBeaconsStanCarrd,
   comoCrearUnBitlink,
+  bitlyEsGratis,
+  dosLinksEnHistoria,
 ];

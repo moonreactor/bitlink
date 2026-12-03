@@ -6,11 +6,11 @@ const article: Article = {
   slug: "alternativas-gratis-ao-bitly",
   category: "comparativas",
   title: "Alternativas grátis ao Bitly em 2026: encurtadores sem limite mensal de links",
-  seoTitle: "Alternativas grátis ao Bitly em 2026 (sem limites)",
+  seoTitle: "Alternativa grátis ao Bitly sem limite de links (2026)",
   description:
-    "Procurando uma alternativa grátis ao Bitly? O que avaliar — cotas mensais, UTMs, QR code, histórico de estatísticas, regras de redirecionamento — e por que o Bitlink não tem limites.",
+    "O Bitly grátis só deixa criar 5 links por mês. Compare alternativas grátis ao Bitly com links, QR codes e estatísticas ilimitados — sem cartão.",
   published: "2026-11-12",
-  updated: "2026-11-12",
+  updated: "2026-12-03",
   keywords: ["alternativas ao bitly", "alternativa grátis ao bitly", "alternativa ao bitly sem limites", "encurtador de links grátis", "limites do plano grátis do bitly", "encurtador com estatísticas"],
   tldr:
     "O principal motivo para buscar uma **alternativa ao Bitly** são as cotas do plano grátis: **5 links curtos, 2 QR codes e 3 back-halves personalizados por mês**, sem histórico de cliques e sem construtor de UTMs, segundo a página de preços deles. O **Bitlink** é uma alternativa grátis com links curtos e QR codes **ilimitados**, UTMs, regras por dispositivo e país e estatísticas de cliques, além de uma página de link na bio.",
@@ -101,7 +101,7 @@ const article: Article = {
     { q: "Os links curtos do Bitlink expiram?", a: "Não. Não há planos dos quais sair, e os links continuam ativos enquanto você os mantiver." },
     { q: "Posso usar o meu próprio domínio para os links curtos?", a: "Ainda não. Os links curtos usam bitlink.click; o seu domínio próprio vale para a sua página de perfil." },
   ],
-  related: ["bitlink-vs-bitly", "encurtador-de-links-gratis-sem-limite", "codigo-qr-editavel"],
+  related: ["bitly-e-gratis", "bitlink-vs-bitly", "encurtador-de-links-gratis-sem-limite"],
 };
 
 export default article;

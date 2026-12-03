@@ -6,13 +6,14 @@ const article: Article = {
   slug: "como-poner-varios-links-en-instagram",
   category: "guias",
   title: "Cómo poner varios links en Instagram (bio, historias y Reels) paso a paso",
-  seoTitle: "Cómo poner varios links en Instagram paso a paso",
+  seoTitle: "¿Cuántos links puedes poner en Instagram? Hasta 5 (2026)",
   description:
-    "Las formas de compartir más de un link en Instagram: los links nativos del perfil, el sticker de historias y una página de link en bio. Paso a paso.",
+    "Instagram permite hasta 5 enlaces en el perfil, pero solo muestra uno. Cómo poner varios links en la bio y en historias, paso a paso y gratis.",
   published: "2026-11-06",
-  keywords: ["varios links en instagram", "cómo poner links en instagram", "link en bio instagram", "sticker de link", "agregar link instagram"],
+  updated: "2026-12-03",
+  keywords: ["cuántos enlaces se pueden poner en instagram", "cuántos links se pueden poner en la bio de instagram", "varios links en instagram", "cómo poner links en instagram", "link en bio instagram", "sticker de link", "agregar link instagram"],
   tldr:
-    "Instagram permite agregar **hasta 5 enlaces** en el perfil, pero la bio solo muestra el primero y los demás quedan escondidos detrás de un menú. La forma más efectiva de compartir varios links es poner **un único link en bio** (por ejemplo, `bitlink.click/tunombre`) que abra una página con todos tus destinos, y complementar con el **sticker de enlace** en historias.",
+    "**Se pueden poner hasta 5 enlaces en el perfil de Instagram.** Instagram los permite, pero la bio solo muestra el primero y los demás quedan escondidos detrás de un menú. La forma más efectiva de compartir varios links es poner **un único link en bio** (por ejemplo, `bitlink.click/tunombre`) que abra una página con todos tus destinos, y complementar con el **sticker de enlace** en historias.",
   takeaways: [
     "Perfil: Editar perfil → Enlaces → Agregar enlace externo.",
     "Historias: sticker “Enlace”, disponible para todas las cuentas.",
@@ -88,7 +89,7 @@ const article: Article = {
     { q: "¿Necesito una cuenta profesional para poner links?", a: "No. Cualquier cuenta puede agregar enlaces al perfil y usar el sticker de enlace en historias." },
     { q: "¿Instagram penaliza los links de link en bio?", a: "No hay evidencia de que un link en bio reduzca el alcance. Es una práctica estándar entre creadores y marcas." },
   ],
-  related: ["que-es-un-link-en-bio", "como-poner-link-en-tiktok", "vender-por-instagram-sin-tienda"],
+  related: ["como-poner-2-links-en-una-historia-de-instagram", "que-es-un-link-en-bio", "como-poner-link-en-tiktok"],
 };
 
 export default article;
