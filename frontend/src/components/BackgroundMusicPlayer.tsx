@@ -164,6 +164,20 @@ export function BackgroundMusicPlayer({ videoId }: { videoId: string }) {
     };
   }, [mounted, videoId, containerId]);
 
+  // A release preview started on the page: the background music steps aside.
+  useEffect(() => {
+    const onPreview = () => {
+      try {
+        playerRef.current?.pauseVideo();
+      } catch {
+        /* player not ready */
+      }
+      setPlaying(false);
+    };
+    window.addEventListener("bitlink:preview-play", onPreview);
+    return () => window.removeEventListener("bitlink:preview-play", onPreview);
+  }, []);
+
   function togglePlay() {
     const player = playerRef.current;
     if (!player) return;

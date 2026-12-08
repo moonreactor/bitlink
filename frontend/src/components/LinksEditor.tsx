@@ -29,10 +29,13 @@ import { QUICK_ADD, isPrefixOnly, type QuickAddTemplate } from "@/lib/quickAdd";
 import { SocialBrandIcon, detectSocialBrand } from "@/lib/socialBrands";
 import { DisplayToggle, IconLinks } from "@/components/dashboard/IconLinks";
 import { buildEditorBlocks, toLayoutPayload, type EditorBlock } from "@/lib/linkBlocks";
-import type { LinkDisplay, LinkItem, LinkSection, LinkType, SectionLayout } from "@/lib/types";
+import type { LinkDisplay, LinkItem, LinkSection, LinkType, Release, SectionLayout } from "@/lib/types";
+import { ReleaseCard } from "@/components/ReleaseCard";
+import { isMusicReleaseUrl } from "@/lib/music";
 
 const LINK_TYPES: { id: LinkType; label: string }[] = [
   { id: "url", label: "Link" },
+  { id: "release", label: "Music release" },
   { id: "youtube", label: "YouTube" },
   { id: "spotify", label: "Spotify" },
   { id: "contact", label: "Contact" },
@@ -88,6 +91,9 @@ export function LinksEditor() {
   const [loaded, setLoaded] = useState(false);
   const metaReq = useRef(0);
   const titleTouched = useRef(false);
+  const [release, setRelease] = useState<Release | null>(null);
+  const [releaseLoading, setReleaseLoading] = useState(false);
+  const releaseReq = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
   const urlInputRef = useRef<HTMLInputElement>(null);
 
@@ -142,9 +148,54 @@ export function LinksEditor() {
     return () => window.removeEventListener("bitlink:add-link", onAdd);
   }, []);
 
+  /** Music link → look the song up on every store and show the card it will become. */
+  async function lookupRelease(rawUrl: string) {
+    const token = getAccessToken();
+    if (!token || !looksLikeUrl(rawUrl)) return;
+    const reqId = ++releaseReq.current;
+    setReleaseLoading(true);
+    try {
+      const res = await linksApi.releaseLookup(token, rawUrl.trim());
+      if (reqId !== releaseReq.current) return;
+      setRelease(res.release);
+      const found = res.release;
+      if (found?.title) {
+        setDraft((prev) => ({
+          ...prev,
+          url: res.url,
+          title: titleTouched.current && prev.title.trim() ? prev.title : found.title || prev.title,
+          thumbnail_url: "",
+        }));
+      }
+    } catch (err) {
+      if (reqId !== releaseReq.current) return;
+      setRelease(null);
+      toastError(err instanceof Error ? err.message : "Couldn't read that music link");
+    } finally {
+      if (reqId === releaseReq.current) setReleaseLoading(false);
+    }
+  }
+
+  function setDraftType(type: LinkType) {
+    setDraft((prev) => ({ ...prev, link_type: type }));
+    if (type === "release") void lookupRelease(draft.url);
+    else {
+      releaseReq.current += 1;
+      setRelease(null);
+      setReleaseLoading(false);
+    }
+  }
+
   async function hydrateFromUrl(rawUrl: string) {
     const token = getAccessToken();
     if (!token || !looksLikeUrl(rawUrl)) return;
+
+    if (draft.display === "button" && (draft.link_type === "url" || draft.link_type === "release") && isMusicReleaseUrl(rawUrl)) {
+      setComposerOpen(true);
+      setDraft((prev) => ({ ...prev, url: rawUrl.trim(), link_type: "release" }));
+      await lookupRelease(rawUrl);
+      return;
+    }
 
     const reqId = ++metaReq.current;
     setFetchingMeta(true);
@@ -231,6 +282,7 @@ export function LinksEditor() {
       setDraft(emptyDraft(draft.display));
       setComposerOpen(false);
       setMoreOptions(false);
+      setRelease(null);
       titleTouched.current = false;
       await load();
       success(wasFirst ? "Your first link is live 🎉 Now share your page" : wasIcon ? "Icon added" : "Link added");
@@ -240,6 +292,9 @@ export function LinksEditor() {
   }
 
   function resetComposer() {
+    releaseReq.current += 1;
+    setRelease(null);
+    setReleaseLoading(false);
     setDraft(emptyDraft());
     setComposerOpen(false);
     setMoreOptions(false);
@@ -516,7 +571,9 @@ export function LinksEditor() {
                     ? "YouTube URL or video id"
                     : draft.link_type === "spotify"
                       ? "Spotify track / playlist URL"
-                      : "Paste or type a link (https://…)"
+                      : draft.link_type === "release"
+                        ? "Song or album link (Spotify, Apple Music, YouTube Music…)"
+                        : "Paste or type a link (https://…)"
               }
               autoComplete="url"
               className="mu-input min-h-[48px] w-full pr-24"
@@ -557,6 +614,41 @@ export function LinksEditor() {
                   ))}
                 </select>
               </label>
+            )}
+            {draft.link_type === "release" && (
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm text-meetup-muted">
+                    🎵 Music release: one card with every platform and a 30-second preview.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setDraftType("url")}
+                    className="text-xs font-semibold text-meetup-purple underline"
+                  >
+                    Use as a plain link
+                  </button>
+                </div>
+                {releaseLoading ? (
+                  <div className="animate-pulse rounded-2xl bg-meetup-border/60 p-6 text-center text-sm text-meetup-muted">
+                    Finding it on Spotify, Apple Music, Deezer…
+                  </div>
+                ) : release ? (
+                  <div className="mx-auto max-w-sm">
+                    <ReleaseCard
+                      release={release}
+                      fallbackTitle={draft.title}
+                      theme={{ button_color: "#1f1f2e", button_text_color: "#ffffff" }}
+                      copy={{ listenOn: "Play", playPreview: "Play", pausePreview: "Pause", previewLabel: "Preview" }}
+                      static
+                    />
+                  </div>
+                ) : (
+                  <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                    We couldn&apos;t find this release on other platforms yet. It will show with the store you pasted.
+                  </p>
+                )}
+              </div>
             )}
             <div className="flex items-start gap-3">
               <LinkVisual
@@ -616,7 +708,7 @@ export function LinksEditor() {
                       <button
                         key={t.id}
                         type="button"
-                        onClick={() => setDraft((prev) => ({ ...prev, link_type: t.id }))}
+                        onClick={() => setDraftType(t.id)}
                         className={`mu-chip ${draft.link_type === t.id ? "mu-chip-active" : ""}`}
                       >
                         {t.label}

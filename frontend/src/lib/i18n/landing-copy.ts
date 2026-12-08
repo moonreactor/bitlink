@@ -58,7 +58,7 @@ const en = {
     title: "More than a list of links.",
     play: {
       title: "Play it right there",
-      body: "Paste a YouTube or Spotify link — it turns into a player on your page. No app switching.",
+      body: "Paste a YouTube or Spotify link — it turns into a player on your page. Paste a song link and fans get every platform plus a 30-second preview.",
       single: "Single",
       videoTitle: "Live in Buenos Aires — full set",
     },
@@ -144,6 +144,10 @@ const en = {
     {
       q: "What is Bitlink? Is it the same as Bitly?",
       a: "Bitlink (bitlink.click) is a free link-in-bio and URL shortener. It is an independent product, not Bitly and not affiliated with it; Bitly uses the word “bitlink” for the short links created on bit.ly.",
+    },
+    {
+      q: "Can I share a song on every streaming platform with one link?",
+      a: "Yes. Paste a Spotify, Apple Music, YouTube Music or Deezer link and Bitlink turns it into a free music smart link: one card with every platform, a 30-second preview and clicks per platform.",
     },
     {
       q: "Is it free?",
@@ -256,7 +260,7 @@ const es: LandingCopy = {
     title: "Mucho más que una lista de links.",
     play: {
       title: "Reproducilo ahí mismo",
-      body: "Pegá un link de YouTube o Spotify y se convierte en un reproductor en tu página. Sin cambiar de app.",
+      body: "Pega un link de YouTube o Spotify y se convierte en un reproductor en tu página. Con el link de una canción, tu público ve todas las plataformas y un preview de 30 segundos.",
       single: "Sencillo",
       videoTitle: "En vivo en Buenos Aires — show completo",
     },
@@ -342,6 +346,10 @@ const es: LandingCopy = {
     {
       q: "¿Qué es Bitlink? ¿Es lo mismo que Bitly?",
       a: "Bitlink (bitlink.click) es un link en bio y acortador de links gratis. Es un producto independiente: no es Bitly ni está afiliado a Bitly, que usa la palabra “bitlink” para los links cortos creados en bit.ly.",
+    },
+    {
+      q: "¿Puedo compartir una canción en todas las plataformas con un solo link?",
+      a: "Sí. Pega un link de Spotify, Apple Music, YouTube Music o Deezer y Bitlink lo convierte en un smart link de música gratis: una tarjeta con todas las plataformas, preview de 30 segundos y clics por plataforma.",
     },
     {
       q: "¿Es gratis?",
@@ -452,7 +460,7 @@ const pt: LandingCopy = {
     title: "Muito mais que uma lista de links.",
     play: {
       title: "Toque ali mesmo",
-      body: "Cole um link do YouTube ou do Spotify e ele vira um player na sua página. Sem trocar de app.",
+      body: "Cole um link do YouTube ou do Spotify e ele vira um player na sua página. Com o link de uma música, o público vê todas as plataformas e uma prévia de 30 segundos.",
       single: "Single",
       videoTitle: "Ao vivo em Buenos Aires — show completo",
     },
@@ -538,6 +546,10 @@ const pt: LandingCopy = {
     {
       q: "O que é o Bitlink? É a mesma coisa que o Bitly?",
       a: "O Bitlink (bitlink.click) é um link na bio e encurtador de links grátis. É um produto independente: não é o Bitly nem é afiliado ao Bitly, que usa a palavra “bitlink” para os links curtos criados em bit.ly.",
+    },
+    {
+      q: "Posso compartilhar uma música em todas as plataformas com um só link?",
+      a: "Sim. Cole um link do Spotify, Apple Music, YouTube Music ou Deezer e o Bitlink transforma num smart link de música grátis: um card com todas as plataformas, prévia de 30 segundos e cliques por plataforma.",
     },
     {
       q: "É grátis?",

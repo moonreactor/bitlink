@@ -26,6 +26,7 @@ import howToCreateABitlink from "./how-to-create-a-bitlink";
 import isBitlyFree from "./is-bitly-free";
 import linkOfLinks from "./link-of-links-shortest-bio-link";
 import twoLinksInStory from "./how-to-add-two-links-to-an-instagram-story";
+import freeMusicSmartLink from "./free-music-smart-link";
 
 export const ARTICLES_EN: Article[] = [
   introducingBitlink,
@@ -54,4 +55,5 @@ export const ARTICLES_EN: Article[] = [
   isBitlyFree,
   linkOfLinks,
   twoLinksInStory,
+  freeMusicSmartLink,
 ];

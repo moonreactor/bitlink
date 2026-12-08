@@ -32,6 +32,10 @@ export type ProfileCopy = {
   discoverTitle: string;
   avatarAlt: (name: string) => string;
   lockedAria: string;
+  listenOn: string;
+  playPreview: string;
+  pausePreview: string;
+  previewLabel: string;
 };
 
 export const PROFILE_COPY: Record<SiteLang, ProfileCopy> = {
@@ -67,6 +71,10 @@ export const PROFILE_COPY: Record<SiteLang, ProfileCopy> = {
     discoverTitle: "Discover more",
     avatarAlt: (n) => `${n} — profile photo`,
     lockedAria: "Locked link",
+    listenOn: "Play",
+    playPreview: "Play preview",
+    pausePreview: "Pause preview",
+    previewLabel: "30-second preview",
   },
   es: {
     locked: "Esta página está bloqueada",
@@ -100,6 +108,10 @@ export const PROFILE_COPY: Record<SiteLang, ProfileCopy> = {
     discoverTitle: "Descubrí más",
     avatarAlt: (n) => `${n} — foto de perfil`,
     lockedAria: "Link bloqueado",
+    listenOn: "Escuchar",
+    playPreview: "Escuchar preview",
+    pausePreview: "Pausar preview",
+    previewLabel: "Preview de 30 segundos",
   },
   pt: {
     locked: "Esta página está bloqueada",
@@ -133,5 +145,9 @@ export const PROFILE_COPY: Record<SiteLang, ProfileCopy> = {
     discoverTitle: "Descubra mais",
     avatarAlt: (n) => `${n} — foto de perfil`,
     lockedAria: "Link bloqueado",
+    listenOn: "Ouvir",
+    playPreview: "Ouvir prévia",
+    pausePreview: "Pausar prévia",
+    previewLabel: "Prévia de 30 segundos",
   },
 };

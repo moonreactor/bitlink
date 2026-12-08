@@ -10,6 +10,19 @@ import { getAccessToken } from "@/lib/auth";
 import { displayPageUrl, hasSharedPage, sharePage } from "@/lib/share";
 import type { AnalyticsSummary, LinkItem, Profile, Subscriber } from "@/lib/types";
 
+const PLATFORM_LABELS: Record<string, string> = {
+  spotify: "Spotify",
+  appleMusic: "Apple Music",
+  youtubeMusic: "YouTube Music",
+  youtube: "YouTube",
+  deezer: "Deezer",
+  tidal: "TIDAL",
+  amazonMusic: "Amazon Music",
+  soundcloud: "SoundCloud",
+  pandora: "Pandora",
+  audiomack: "Audiomack",
+};
+
 const SETUP_HIDDEN_KEY = "bitlink_setup_hidden";
 
 type Tab = "overview" | "clicks" | "audience";
@@ -312,11 +325,25 @@ export default function DashboardOverviewPage() {
               </li>
             )}
             {stats?.links.map((l) => (
-              <li key={l.link_id} className="flex items-center justify-between gap-4 py-3 text-sm">
-                <span className="truncate font-medium text-ink">{l.title}</span>
-                <span className="rounded-full bg-meetup-lavender px-2.5 py-0.5 text-xs font-bold tabular-nums text-meetup-purple">
-                  {l.clicks}
-                </span>
+              <li key={l.link_id} className="py-3 text-sm">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="truncate font-medium text-ink">{l.title}</span>
+                  <span className="rounded-full bg-meetup-lavender px-2.5 py-0.5 text-xs font-bold tabular-nums text-meetup-purple">
+                    {l.clicks}
+                  </span>
+                </div>
+                {l.platforms && l.platforms.length > 0 && (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {l.platforms.map((p) => (
+                      <span
+                        key={p.platform}
+                        className="rounded-full border border-meetup-border px-2 py-0.5 text-xs text-meetup-muted"
+                      >
+                        {PLATFORM_LABELS[p.platform] ?? p.platform} · <b className="tabular-nums">{p.clicks}</b>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
           </ul>

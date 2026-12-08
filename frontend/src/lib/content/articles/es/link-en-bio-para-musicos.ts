@@ -10,6 +10,7 @@ const article: Article = {
   description:
     "Qué poner en el link en bio de un músico o banda: reproductor de Spotify, YouTube, entradas, merch, presskit y newsletter. Con estructura recomendada.",
   published: "2026-11-10",
+  updated: "2026-12-07",
   keywords: ["link en bio para músicos", "link en bio banda", "smart link música", "página para músicos", "spotify link en bio"],
   tldr:
     "El link en bio de un músico tiene que hacer tres cosas: **hacer escuchar** (reproductor de Spotify o YouTube embebido), **vender** (entradas y merch) y **construir comunidad** (newsletter o lista de WhatsApp). Ordená la página según el momento: lanzamiento, gira o entre ciclos.",
@@ -25,7 +26,7 @@ const article: Article = {
     {
       type: "ol",
       items: [
-        "**Lanzamiento actual**: reproductor de Spotify o video de YouTube embebido.",
+        "**Lanzamiento actual**: un [smart link](/es/blog/smart-link-musica-gratis) con todas las plataformas y preview, o el video de YouTube embebido.",
         "**Próximas fechas**: entradas, con el show más cercano primero.",
         "**Merch**: tarjetas de producto con precio y link de pago.",
         "**Newsletter o comunidad**: formulario de email para avisar de shows en tu ciudad.",
@@ -57,7 +58,7 @@ const article: Article = {
       name: "Cómo armar un link en bio para músicos",
       items: [
         { title: "Creá tu página", text: "Registrate en [Bitlink](/register) con el nombre artístico." },
-        { title: "Pegá tu último lanzamiento", text: "Un link de Spotify o YouTube se convierte en reproductor dentro de la página." },
+        { title: "Pegá tu último lanzamiento", text: "Un link de Spotify, Apple Music o Deezer se convierte en una tarjeta con todas las plataformas y preview de 30 segundos. Un link de YouTube, en reproductor de video." },
         { title: "Agregá fechas y merch", text: "Links a la ticketera y tarjetas de producto para remeras, vinilos o discos." },
         { title: "Activá la newsletter", text: "Desde Settings, el formulario de email para armar tu lista." },
         { title: "Elegí el diseño", text: "Usá la portada del disco como fondo y los colores de la estética del lanzamiento. Podés sumar música de fondo." },
@@ -68,7 +69,7 @@ const article: Article = {
     {
       type: "ul",
       items: [
-        "**Clics en el reproductor y en plataformas**: qué tan bien convierte el lanzamiento.",
+        "**Clics por plataforma**: cuántos van a Spotify, Apple Music o YouTube Music desde la tarjeta del lanzamiento.",
         "**Países y ciudades de origen**: dónde tenés público para planear fechas.",
         "**Clics en entradas por link corto**: qué flyer o historia vende más.",
         "**Suscriptores nuevos**: tu comunidad propia, fuera del algoritmo.",
@@ -79,10 +80,11 @@ const article: Article = {
   ],
   faqs: [
     { q: "¿Puedo poner un reproductor de Spotify en mi link en bio?", a: "Sí. En Bitlink pegás el link de Spotify o YouTube y se muestra como reproductor dentro de tu página." },
+    { q: "¿Cómo comparto mi canción en todas las plataformas con un solo link?", a: "Pegá el link de la canción en Bitlink: se convierte en un smart link con Spotify, Apple Music, YouTube Music y Deezer, preview de 30 segundos y clics por plataforma." },
     { q: "¿Cómo comparto el presskit solo con prensa?", a: "Agregá el link al presskit y protegelo con contraseña; compartí la clave solo con quien corresponda." },
     { q: "¿Puedo vender merch sin tienda?", a: "Sí, con tarjetas de producto que llevan a tu link de pago. Ver la guía para vender sin tienda online." },
   ],
-  related: ["como-poner-link-en-tiktok", "vender-por-instagram-sin-tienda", "codigo-qr-editable"],
+  related: ["smart-link-musica-gratis", "como-poner-link-en-tiktok", "vender-por-instagram-sin-tienda"],
 };
 
 export default article;

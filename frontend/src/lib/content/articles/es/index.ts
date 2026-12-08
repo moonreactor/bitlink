@@ -25,6 +25,7 @@ import bitlinkVsBeaconsStanCarrd from "./bitlink-vs-beacons-stan-store-carrd";
 import comoCrearUnBitlink from "./como-crear-un-bitlink";
 import bitlyEsGratis from "./bitly-es-gratis";
 import dosLinksEnHistoria from "./como-poner-2-links-en-una-historia-de-instagram";
+import smartLinkMusica from "./smart-link-musica-gratis";
 
 export const ARTICLES_ES: Article[] = [
   lanzamientoBitlink,
@@ -52,4 +53,5 @@ export const ARTICLES_ES: Article[] = [
   comoCrearUnBitlink,
   bitlyEsGratis,
   dosLinksEnHistoria,
+  smartLinkMusica,
 ];

@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     # Google Safe Browsing Lookup API key. Empty = check disabled.
     SAFE_BROWSING_API_KEY: str = ""
     SAFE_BROWSING_TIMEOUT: float = 3.0
+    # Odesli (song.link) key for music release lookups. Empty = public tier (10 req/min).
+    ODESLI_API_KEY: str = ""
     # Resend (https://resend.com). Empty key = emails are only logged, never sent.
     RESEND_API_KEY: str = ""
     # Sender; its domain must be verified in Resend.

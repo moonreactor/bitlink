@@ -27,6 +27,7 @@ import type {
   SocialLink,
   Subscriber,
   TokenResponse,
+  Release,
 } from "./types";
 import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "./auth";
 
@@ -426,6 +427,12 @@ export const linksApi = {
   list: (token: string) => request<LinkItem[]>("/me/links", {}, token),
   meta: (token: string, url: string) =>
     request<LinkMeta>(`/me/links/meta?url=${encodeURIComponent(url)}`, {}, token),
+  releaseLookup: (token: string, url: string) =>
+    request<{ url: string; found: boolean; release: Release | null }>(
+      `/me/links/release-lookup?url=${encodeURIComponent(url)}`,
+      {},
+      token,
+    ),
   create: (token: string, body: Record<string, unknown>) =>
     request<LinkItem>("/me/links", { method: "POST", body: JSON.stringify(body) }, token),
   update: (token: string, id: string, body: Record<string, unknown>) =>
@@ -582,12 +589,14 @@ export const publicApi = {
   click: (
     username: string,
     linkId: string,
-    body?: { referrer?: string; visitor_id?: string; unlock_code?: string },
+    body?: { referrer?: string; visitor_id?: string; unlock_code?: string; platform?: string },
   ) =>
     request<{ url: string }>(`/public/${username}/links/${linkId}/click`, {
       method: "POST",
       body: JSON.stringify(body || {}),
     }),
+  releasePreview: (username: string, linkId: string) =>
+    request<{ url: string }>(`/public/${username}/links/${linkId}/preview`),
   subscribe: (username: string, body: { email?: string; phone?: string }) =>
     request<{ ok: boolean }>(`/public/${username}/subscribe`, {
       method: "POST",

@@ -1,6 +1,7 @@
 import re
 from urllib.parse import urlparse
 
+from app.services.releases import normalize_release_url
 from app.services.youtube import extract_youtube_video_id, normalize_youtube_url
 
 SPOTIFY_HOSTS = {"open.spotify.com", "spotify.com", "www.spotify.com"}
@@ -84,6 +85,14 @@ def prepare_link_url(link_type: str, url: str | None, title: str) -> str:
         normalized = normalize_spotify_url(raw)
         if not normalized:
             raise ValueError("Must be a valid Spotify track, playlist, album, or episode URL.")
+        return normalized
+
+    if link_type == "release":
+        normalized = normalize_release_url(raw)
+        if not normalized:
+            raise ValueError(
+                "Paste a song or album link from Spotify, Apple Music, YouTube Music, Deezer, TIDAL, SoundCloud or Amazon Music."
+            )
         return normalized
 
     if not raw:

@@ -17,7 +17,18 @@ export type Theme = {
   social_icon_color: string;
 };
 
-export type LinkType = "url" | "youtube" | "spotify" | "header" | "contact";
+export type LinkType = "url" | "youtube" | "spotify" | "header" | "contact" | "release";
+
+/** A song/album on every store (link_type "release"). */
+export type ReleasePlatform = { key: string; label: string; url: string };
+export type Release = {
+  title: string | null;
+  artist: string | null;
+  kind: "song" | "album";
+  artwork_url: string | null;
+  platforms: ReleasePlatform[];
+  has_preview: boolean;
+};
 export type SectionLayout = "list" | "grid";
 
 /** A titled, orderable group of links. `position` shares the page order with loose links. */
@@ -120,6 +131,7 @@ export type LinkItem = {
   visible_from: string | null;
   visible_until: string | null;
   has_lock: boolean;
+  release?: Release | null;
   created_at: string;
   updated_at: string;
 };
@@ -143,6 +155,7 @@ export type PublicLink = {
   is_featured: boolean;
   has_lock: boolean;
   embed: LinkEmbed | null;
+  release?: Release | null;
 };
 
 export type SocialLink = {
@@ -201,7 +214,13 @@ export type PublicDirectoryItem = {
 export type AnalyticsSummary = {
   total_views: number;
   total_clicks: number;
-  links: { link_id: string; title: string; clicks: number }[];
+  links: {
+    link_id: string;
+    title: string;
+    clicks: number;
+    /** Music releases: clicks per store (spotify, appleMusic, …). */
+    platforms?: { platform: string; clicks: number }[];
+  }[];
   devices: { device: string; count: number }[];
   referrers: { referrer: string; count: number }[];
   countries: { country: string; count: number }[];

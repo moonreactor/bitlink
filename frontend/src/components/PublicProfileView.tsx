@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { BackgroundMusicPlayer } from "@/components/BackgroundMusicPlayer";
 import { BitlinkLogo } from "@/components/BitlinkLogo";
 import { LinkVisual } from "@/components/LinkVisual";
+import { ReleaseCard } from "@/components/ReleaseCard";
 import { TrackingPixels } from "@/components/TrackingPixels";
 import { VerifiedBadge, VerifiedMark } from "@/components/VerifiedBadge";
 import { publicApi } from "@/lib/api";
@@ -124,10 +125,15 @@ export function PublicProfileView({
   }
 
   /** Regular links are real anchors; the click is only counted, never awaited. */
-  function onLinkClick(linkId: string) {
+  function onLinkClick(linkId: string, platform?: string) {
     publicApi
-      .click(username, linkId, { referrer: document.referrer, visitor_id: visitorId() })
+      .click(username, linkId, { referrer: document.referrer, visitor_id: visitorId(), platform })
       .catch(() => {});
+  }
+
+  async function onPreview(linkId: string) {
+    const res = await publicApi.releasePreview(username, linkId);
+    return res.url;
   }
 
   async function onShare() {
@@ -326,6 +332,7 @@ export function PublicProfileView({
                     t={t}
                     onClick={onLinkClick}
                     onLockedClick={onLockedClick}
+                    onPreview={onPreview}
                   />
                 );
               }
@@ -344,6 +351,7 @@ export function PublicProfileView({
                         t={t}
                         onClick={onLinkClick}
                         onLockedClick={onLockedClick}
+                        onPreview={onPreview}
                       />
                     ))}
                   </div>
@@ -587,6 +595,7 @@ function ProfileLinkItem({
   t,
   onClick,
   onLockedClick,
+  onPreview,
 }: {
   link: PublicLink;
   theme: {
@@ -596,14 +605,30 @@ function ProfileLinkItem({
   };
   compact?: boolean;
   t: ProfileCopy;
-  onClick: (id: string) => void;
+  onClick: (id: string, platform?: string) => void;
   onLockedClick: (id: string, title: string) => void;
+  onPreview: (id: string) => Promise<string>;
 }) {
   const type = link.link_type || "url";
 
   if (type === "header") {
     return (
       <p className="px-1 pt-2 text-sm font-bold tracking-wide opacity-90">{link.title}</p>
+    );
+  }
+
+  if (type === "release" && link.release && !link.has_lock) {
+    return (
+      <div className="col-span-full">
+        <ReleaseCard
+          release={link.release}
+          fallbackTitle={link.title}
+          theme={theme}
+          copy={t}
+          getPreviewUrl={() => onPreview(link.id)}
+          onPlatformClick={(platform) => onClick(link.id, platform)}
+        />
+      </div>
     );
   }
 
