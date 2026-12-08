@@ -2,6 +2,7 @@ import { plain } from "@/components/blog/RichText";
 import { articlePath, blogBase, categoryPath, getCategory, getTranslations, LOCALE, readingMinutes, UI, type Article, type Faq } from "@/lib/content";
 import { LANG_LABEL, shortenerPath, type SiteLang } from "@/lib/i18n/site";
 import { absoluteAsset, OG_IMAGE_PATH, siteUrl } from "@/lib/site";
+import type { Release } from "@/lib/types";
 import { isOrganization } from "@/lib/verification";
 
 const WEB = siteUrl();
@@ -229,6 +230,7 @@ export function profilePageLd(profile: {
   is_verified?: boolean;
   verification_type?: string | null;
   verified_domain?: string | null;
+  links?: { id: string; link_type: string; has_lock: boolean; release?: Release | null }[];
 }) {
   const url = `${WEB}/${profile.username}`;
   const image = profile.avatar_url
@@ -271,6 +273,7 @@ export function profilePageLd(profile: {
         mainEntity: { "@id": entityId },
       },
       entity,
+      ...releaseLd(profile.links ?? [], url),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -280,4 +283,31 @@ export function profilePageLd(profile: {
       },
     ],
   };
+}
+
+/**
+ * Music releases on a profile as MusicRecording / MusicAlbum, with every store as `sameAs`,
+ * so search engines and AI answers can tie "listen to <song>" to this page.
+ */
+function releaseLd(
+  links: { id: string; link_type: string; has_lock: boolean; release?: Release | null }[],
+  pageUrl: string,
+) {
+  return links
+    .filter((l) => l.link_type === "release" && !l.has_lock && l.release?.title)
+    .slice(0, 10)
+    .map((l) => {
+      const r = l.release as Release;
+      const urls = r.platforms.map((p) => p.url).filter((u) => !u.includes("/search"));
+      return {
+        "@type": r.kind === "album" ? "MusicAlbum" : "MusicRecording",
+        "@id": `${pageUrl}#release-${l.id}`,
+        name: r.title,
+        ...(r.artist ? { byArtist: { "@type": "MusicGroup", name: r.artist } } : {}),
+        ...(r.artwork_url ? { image: r.artwork_url } : {}),
+        url: urls[0] ?? pageUrl,
+        ...(urls.length > 1 ? { sameAs: urls.slice(1) } : {}),
+        subjectOf: { "@id": pageUrl },
+      };
+    });
 }
