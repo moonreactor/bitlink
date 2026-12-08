@@ -40,6 +40,8 @@ class LinkClick(Base):
     user_agent: Mapped[str | None] = mapped_column(Text, nullable=True)
     country: Mapped[str | None] = mapped_column(String(2), nullable=True)
     device: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    # Release links: which store the visitor picked (spotify, appleMusic, …).
+    platform: Mapped[str | None] = mapped_column(String(24), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False, index=True
     )

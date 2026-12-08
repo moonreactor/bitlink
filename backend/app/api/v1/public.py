@@ -11,7 +11,7 @@ from app.models.growth import GrowthCtaClick
 from app.models.link import Link
 from app.models.profile import Profile
 from app.models.subscriber import Subscriber
-from app.schemas.analytics import ClickRequest, ClickResponse, SubscribeRequest, TrackMeta, UnlockProfileRequest
+from app.schemas.analytics import ClickRequest, ClickResponse, ReleasePreviewOut, SubscribeRequest, TrackMeta, UnlockProfileRequest
 from app.schemas.link import PublicLinkOut
 from app.schemas.product import PublicProductOut
 from app.schemas.public import PublicDirectoryItem, PublicDomainResolveOut, PublicProfileOut
@@ -21,6 +21,7 @@ from app.services.link_layout import public_blocks
 from app.services.analytics import detect_device, hash_visitor, normalize_referrer
 from app.services.domain import normalize_domain
 from app.services.embeds import public_embed_payload
+from app.services.releases import deezer_preview, platform_url, public_release
 from app.services.scheduling import is_link_visible
 from app.services.verification import verification_fields
 from app.services.youtube import extract_youtube_video_id
@@ -97,6 +98,11 @@ def _public_link(link: Link) -> PublicLinkOut:
         is_featured=link.is_featured,
         has_lock=bool(link.lock_code_hash),
         embed=None if link.lock_code_hash else public_embed_payload(link_type, link.url),
+        release=(
+            public_release(link.release_data)
+            if link_type == "release" and not link.lock_code_hash
+            else None
+        ),
     )
 
 
@@ -359,10 +365,37 @@ def track_click(
         if not payload.unlock_code or not verify_password(payload.unlock_code, link.lock_code_hash):
             raise HTTPException(status_code=401, detail="Invalid unlock code")
 
+    target = link.url
+    platform = None
+    if (link.link_type or "url") == "release" and payload.platform:
+        found = platform_url(link.release_data, payload.platform)
+        if found:
+            target, platform = found, payload.platform
+
     meta = _client_meta(request, payload.referrer, payload.visitor_id)
-    db.add(LinkClick(link_id=link.id, profile_id=profile.id, **meta))
+    db.add(LinkClick(link_id=link.id, profile_id=profile.id, platform=platform, **meta))
     db.commit()
-    return ClickResponse(url=link.url, unlocked=True)
+    return ClickResponse(url=target, unlocked=True)
+
+
+@router.get("/{username}/links/{link_id}/preview", response_model=ReleasePreviewOut)
+def release_preview(username: str, link_id: UUID, db: Session = Depends(get_db)) -> ReleasePreviewOut:
+    """30-second audio preview of a release link (Deezer URLs expire, so they are fetched here)."""
+    profile = _get_profile(db, username)
+    link = db.query(Link).filter(Link.id == link_id, Link.profile_id == profile.id).first()
+    if (
+        link is None
+        or not link.is_active
+        or link.lock_code_hash
+        or (link.link_type or "url") != "release"
+        or not is_link_visible(link)
+    ):
+        raise HTTPException(status_code=404, detail="Preview not found")
+    data = link.release_data or {}
+    url = data.get("preview_url") or (deezer_preview(data["deezer_id"]) if data.get("deezer_id") else None)
+    if not url:
+        raise HTTPException(status_code=404, detail="Preview not found")
+    return ReleasePreviewOut(url=url)
 
 
 @router.post("/{username}/subscribe", status_code=status.HTTP_201_CREATED)

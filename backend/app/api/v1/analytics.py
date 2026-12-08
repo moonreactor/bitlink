@@ -17,6 +17,7 @@ from app.schemas.analytics import (
     DailyStat,
     DeviceStat,
     LinkStat,
+    PlatformStat,
     ReferrerStat,
     SubscriberOut,
 )
@@ -62,7 +63,20 @@ def analytics_summary(
         .order_by(func.count(LinkClick.id).desc())
         .all()
     )
-    links = [LinkStat(link_id=r[0], title=r[1], clicks=r[2]) for r in link_rows]
+    platform_rows = (
+        click_q.filter(LinkClick.platform.isnot(None))
+        .with_entities(LinkClick.link_id, LinkClick.platform, func.count())
+        .group_by(LinkClick.link_id, LinkClick.platform)
+        .order_by(func.count().desc())
+        .all()
+    )
+    by_link: dict = {}
+    for link_id, platform, count in platform_rows:
+        by_link.setdefault(link_id, []).append(PlatformStat(platform=platform, clicks=count))
+    links = [
+        LinkStat(link_id=r[0], title=r[1], clicks=r[2], platforms=by_link.get(r[0], []))
+        for r in link_rows
+    ]
 
     device_rows = (
         db.query(func.coalesce(PageView.device, "unknown"), func.count())

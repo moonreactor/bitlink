@@ -11,10 +11,11 @@ from app.db.session import get_db
 from app.models.link import Link
 from app.models.link_section import LinkSection
 from app.models.user import User
-from app.schemas.link import LinkCreate, LinkOut, LinkReorderRequest, LinkUpdate
+from app.schemas.link import LinkCreate, LinkOut, LinkReorderRequest, LinkUpdate, ReleaseLookupOut
 from app.services.embeds import prepare_link_url
 from app.services.link_layout import next_section_link_position, next_top_position
 from app.services.link_meta import fetch_link_meta
+from app.services.releases import fallback_release, public_release, resolve_release
 
 router = APIRouter(prefix="/me/links", tags=["links"])
 
@@ -70,6 +71,7 @@ def _link_out(link: Link) -> LinkOut:
         visible_from=link.visible_from,
         visible_until=link.visible_until,
         has_lock=bool(link.lock_code_hash),
+        release=public_release(link.release_data) if link.link_type == "release" else None,
         created_at=link.created_at,
         updated_at=link.updated_at,
     )
@@ -86,6 +88,35 @@ def preview_link_meta(
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
     return LinkMetaOut(**meta)
+
+
+def _refresh_release(link: Link) -> None:
+    """Look the release up again; keep the old data if the lookup fails this time."""
+    if link.link_type != "release":
+        link.release_data = None
+        return
+    found = resolve_release(link.url)
+    if found:
+        link.release_data = found
+    elif not link.release_data or link.release_data.get("source_url") != link.url:
+        link.release_data = fallback_release(link.url)
+    if link.release_data is not None:
+        link.release_data = {**link.release_data, "source_url": link.url}
+
+
+@router.get("/release-lookup", response_model=ReleaseLookupOut)
+def release_lookup(
+    url: str = Query(..., min_length=3, max_length=2000),
+    current_user: User = Depends(get_current_user),
+) -> ReleaseLookupOut:
+    """Editor preview: what the release card will show for a pasted music link."""
+    _ = current_user
+    try:
+        normalized = prepare_link_url("release", url, "")
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    found = resolve_release(normalized)
+    return ReleaseLookupOut(url=normalized, found=bool(found), release=public_release(found))
 
 
 @router.get("", response_model=list[LinkOut])
@@ -140,6 +171,7 @@ def create_link(
             else (hash_password(payload.lock_code) if payload.lock_code else None)
         ),
     )
+    _refresh_release(link)
     db.add(link)
     db.commit()
     db.refresh(link)
@@ -219,6 +251,14 @@ def update_link(
         link.url = prepare_link_url(next_type, next_url, next_title)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if next_type != "release":
+        link.release_data = None
+    elif (
+        not link.release_data
+        or link.release_data.get("source_url") != link.url
+        or not link.release_data.get("title")  # last lookup failed: try again
+    ):
+        _refresh_release(link)
 
     if link.link_type == "header":
         link.is_featured = False

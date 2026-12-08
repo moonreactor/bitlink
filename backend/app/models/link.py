@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, func
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -37,6 +37,8 @@ class Link(Base):
     visible_from: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     visible_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     lock_code_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # link_type "release": the song/album on every platform (see services/releases.py).
+    release_data: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

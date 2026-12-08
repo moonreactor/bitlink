@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 
 
 class TrackMeta(BaseModel):
@@ -13,11 +13,17 @@ class ClickRequest(BaseModel):
     referrer: str | None = None
     visitor_id: str | None = None
     unlock_code: str | None = None
+    # Release links: the store button the visitor tapped.
+    platform: str | None = Field(default=None, max_length=24)
 
 
 class ClickResponse(BaseModel):
     url: str
     unlocked: bool = True
+
+
+class ReleasePreviewOut(BaseModel):
+    url: str
 
 
 class SubscribeRequest(BaseModel):
@@ -29,10 +35,17 @@ class UnlockProfileRequest(BaseModel):
     password: str
 
 
+class PlatformStat(BaseModel):
+    platform: str
+    clicks: int
+
+
 class LinkStat(BaseModel):
     link_id: UUID
     title: str
     clicks: int
+    # Release links: clicks per store (spotify, appleMusic, …).
+    platforms: list[PlatformStat] = []
 
 
 class DeviceStat(BaseModel):

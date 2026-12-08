@@ -18,7 +18,7 @@ ALLOWED_ANIMATIONS = {
 }
 
 ALLOWED_DISPLAYS = {"button", "icon"}
-ALLOWED_LINK_TYPES = {"url", "youtube", "spotify", "header", "contact"}
+ALLOWED_LINK_TYPES = {"url", "youtube", "spotify", "header", "contact", "release"}
 
 
 class LinkCreate(BaseModel):
@@ -152,6 +152,7 @@ class LinkOut(BaseModel):
     visible_from: datetime | None
     visible_until: datetime | None
     has_lock: bool
+    release: dict | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -170,3 +171,10 @@ class PublicLinkOut(BaseModel):
     is_featured: bool
     has_lock: bool
     embed: dict[str, str] | None = None
+    release: dict | None = None
+
+
+class ReleaseLookupOut(BaseModel):
+    url: str
+    found: bool
+    release: dict | None = None
