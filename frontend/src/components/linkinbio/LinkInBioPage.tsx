@@ -37,7 +37,7 @@ export const LINK_IN_BIO_COPY: Record<SiteLang, Copy> = {
     featuresTitle: "Everything included, for free",
     features: [
       { title: "Unlimited links and sections", text: "Group links into titled sections and show them as a list or a grid." },
-      { title: "Embeds", text: "Play YouTube videos and Spotify tracks right on your page." },
+      { title: "Music smart links and embeds", text: "Paste a song link: one card with Spotify, Apple Music, YouTube Music and Deezer and a 30-second preview. YouTube videos play right on your page." },
       { title: "Click analytics", text: "Views, clicks per link, sources, countries and devices, with CSV export." },
       { title: "Short links and QR codes", text: "A short link and a QR code for every campaign, with UTMs." },
       { title: "Sell with 0% commission", text: "Product cards with checkout links (Stripe, PayPal, Mercado Pago…)." },
@@ -73,6 +73,7 @@ export const LINK_IN_BIO_COPY: Record<SiteLang, Copy> = {
       { href: "/blog/how-to-add-multiple-links-on-instagram", label: "How to add multiple links on Instagram" },
       { href: "/blog/how-to-add-a-link-in-tiktok-bio", label: "How to add a link to your TikTok bio" },
       { href: "/blog/free-linktree-alternatives", label: "Free Linktree alternatives" },
+      { href: "/blog/free-music-smart-link", label: "Free music smart link for every platform" },
     ],
   },
   es: {
@@ -86,7 +87,7 @@ export const LINK_IN_BIO_COPY: Record<SiteLang, Copy> = {
     featuresTitle: "Todo incluido, gratis",
     features: [
       { title: "Links y secciones ilimitados", text: "Agrupa tus links en secciones con título y muéstralos en lista o en grilla." },
-      { title: "Embeds", text: "Videos de YouTube y temas de Spotify que se reproducen en tu página." },
+      { title: "Smart links de música y embeds", text: "Pega el link de una canción: una tarjeta con Spotify, Apple Music, YouTube Music y Deezer y preview de 30 segundos. Los videos de YouTube se reproducen en tu página." },
       { title: "Estadísticas de clics", text: "Visitas, clics por link, orígenes, países y dispositivos, con exportación CSV." },
       { title: "Links cortos y QR", text: "Un link corto y un QR para cada campaña, con UTMs." },
       { title: "Vende con 0% de comisión", text: "Tarjetas de producto con link de pago (Mercado Pago, Stripe, PayPal…)." },
@@ -122,6 +123,7 @@ export const LINK_IN_BIO_COPY: Record<SiteLang, Copy> = {
       { href: "/es/blog/como-poner-varios-links-en-instagram", label: "Cómo poner varios links en Instagram" },
       { href: "/es/blog/como-poner-link-en-tiktok", label: "Cómo poner un link en TikTok" },
       { href: "/es/blog/alternativas-gratis-a-linktree", label: "Alternativas gratis a Linktree" },
+      { href: "/es/blog/smart-link-musica-gratis", label: "Smart link de música gratis" },
     ],
   },
   pt: {
@@ -135,7 +137,7 @@ export const LINK_IN_BIO_COPY: Record<SiteLang, Copy> = {
     featuresTitle: "Tudo incluído, de graça",
     features: [
       { title: "Links e seções ilimitados", text: "Agrupe seus links em seções com título e mostre em lista ou grade." },
-      { title: "Embeds", text: "Vídeos do YouTube e músicas do Spotify tocando na sua página." },
+      { title: "Smart links de música e embeds", text: "Cole o link de uma música: um card com Spotify, Apple Music, YouTube Music e Deezer e prévia de 30 segundos. Vídeos do YouTube tocam na sua página." },
       { title: "Estatísticas de cliques", text: "Visitas, cliques por link, origens, países e dispositivos, com exportação CSV." },
       { title: "Links curtos e QR code", text: "Um link curto e um QR code para cada campanha, com UTMs." },
       { title: "Venda com 0% de comissão", text: "Cards de produto com link de pagamento (Mercado Pago, Stripe, PayPal…)." },
@@ -171,6 +173,7 @@ export const LINK_IN_BIO_COPY: Record<SiteLang, Copy> = {
       { href: "/pt/blog/como-colocar-varios-links-no-instagram", label: "Como colocar mais de um link na bio do Instagram" },
       { href: "/pt/blog/como-colocar-2-links-no-story-do-instagram", label: "Como colocar 2 links no story do Instagram" },
       { href: "/pt/blog/alternativas-gratis-ao-linktree", label: "Alternativas grátis ao Linktree" },
+      { href: "/pt/blog/smart-link-musica-gratis", label: "Smart link de música grátis" },
     ],
   },
 };
