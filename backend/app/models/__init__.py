@@ -1,4 +1,5 @@
 from app.models.analytics import LinkClick, PageView
+from app.models.api_key import ApiKey
 from app.models.email_log import EmailLog
 from app.models.growth import GrowthCtaClick
 from app.models.link import Link
@@ -30,4 +31,5 @@ __all__ = [
     "VerificationRequest",
     "IdentityAlert",
     "EmailLog",
+    "ApiKey",
 ]
