@@ -173,6 +173,7 @@ def _build_user_detail(db: Session, user: User) -> AdminUserDetail:
         email=user.email,
         is_active=user.is_active,
         is_superuser=user.is_superuser,
+        api_access_enabled=bool(getattr(user, "api_access_enabled", False)),
         created_at=user.created_at,
         username=profile.username if profile else None,
         display_name=profile.display_name if profile else None,
@@ -523,6 +524,8 @@ def update_user(
         user.is_active = payload.is_active
     if payload.is_superuser is not None:
         user.is_superuser = payload.is_superuser
+    if payload.api_access_enabled is not None:
+        user.api_access_enabled = payload.api_access_enabled
 
     if (
         payload.is_verified is not None

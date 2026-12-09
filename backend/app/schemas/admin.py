@@ -163,6 +163,7 @@ class AdminUserDetail(BaseModel):
     email: EmailStr
     is_active: bool
     is_superuser: bool
+    api_access_enabled: bool = False
     created_at: datetime
     username: str | None = None
     display_name: str | None = None
@@ -190,6 +191,7 @@ class AdminUserDetail(BaseModel):
 class AdminUserUpdate(BaseModel):
     is_active: bool | None = None
     is_superuser: bool | None = None
+    api_access_enabled: bool | None = None
     is_verified: bool | None = None
     # Kind of verified account; also accepted alone to change the kind of an already verified profile.
     verification_type: Literal["creator", "public_figure", "brand", "organization"] | None = None
