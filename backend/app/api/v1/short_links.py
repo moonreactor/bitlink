@@ -6,7 +6,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.responses import RedirectResponse, Response as FastAPIResponse
-from sqlalchemy import Date, cast, func
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -20,8 +20,6 @@ from app.schemas.short_link import (
     PublicShortLinkCreate,
     PublicShortLinkOut,
     ShortenerEventIn,
-    ShortLinkDailyClicks,
-    ShortLinkStatCount,
     ShortLinkStatsOut,
     ShortLinkCheckOut,
     ShortLinkClaimOut,
@@ -36,22 +34,21 @@ from app.schemas.short_link import (
 from app.services.analytics import detect_device, hash_visitor, normalize_referrer
 from app.services.safe_browsing import UNSAFE_MESSAGE, find_unsafe_urls
 from app.services.qr import generate_profile_qr
+from app.services import short_link_ops as ops
 from app.services.verification import badge_color, verification_fields
 from app.services.short_links import (
     CODE_RE,
     RESERVED_CODES,
     allocate_code,
-    apply_utm,
     code_available,
     normalize_code,
-    pick_destination,
 )
 
 router = APIRouter(tags=["short-links"])
 
 
 def _short_url(code: str) -> str:
-    return f"{settings.short_base_url}/{code}"
+    return ops.short_url(code)
 
 
 def _final_url(
@@ -60,57 +57,7 @@ def _final_url(
     device: str | None = None,
     country: str | None = None,
 ) -> str:
-    base = pick_destination(
-        destination_url=link.destination_url,
-        rule_mobile_url=getattr(link, "rule_mobile_url", None),
-        rule_desktop_url=getattr(link, "rule_desktop_url", None),
-        geo_rules=getattr(link, "geo_rules", None),
-        device=device,
-        country=country,
-    )
-    return apply_utm(
-        base,
-        utm_source=link.utm_source,
-        utm_medium=link.utm_medium,
-        utm_campaign=link.utm_campaign,
-        utm_term=link.utm_term,
-        utm_content=link.utm_content,
-    )
-
-
-def _out(link: ShortLink, clicks: int = 0) -> ShortLinkOut:
-    return ShortLinkOut(
-        id=link.id,
-        code=link.code,
-        title=link.title,
-        destination_url=link.destination_url,
-        final_url=_final_url(link),
-        short_url=_short_url(link.code),
-        utm_source=link.utm_source,
-        utm_medium=link.utm_medium,
-        utm_campaign=link.utm_campaign,
-        utm_term=link.utm_term,
-        utm_content=link.utm_content,
-        rule_mobile_url=getattr(link, "rule_mobile_url", None),
-        rule_desktop_url=getattr(link, "rule_desktop_url", None),
-        geo_rules=getattr(link, "geo_rules", None),
-        is_active=link.is_active,
-        clicks=clicks,
-        created_at=link.created_at,
-        updated_at=link.updated_at,
-    )
-
-
-def _click_counts(db: Session, link_ids: list[UUID]) -> dict[UUID, int]:
-    if not link_ids:
-        return {}
-    rows = (
-        db.query(ShortLinkClick.short_link_id, func.count(ShortLinkClick.id))
-        .filter(ShortLinkClick.short_link_id.in_(link_ids))
-        .group_by(ShortLinkClick.short_link_id)
-        .all()
-    )
-    return {row[0]: row[1] for row in rows}
+    return ops.final_url(link, device=device, country=country)
 
 
 def _track_click(db: Session, link: ShortLink, request: Request) -> None:
@@ -129,11 +76,6 @@ def _track_click(db: Session, link: ShortLink, request: Request) -> None:
         )
     )
     db.commit()
-
-
-def _reject_unsafe(*urls: str | None) -> None:
-    if find_unsafe_urls([u for u in urls if u]):
-        raise HTTPException(status_code=400, detail=UNSAFE_MESSAGE)
 
 
 def _log_funnel(db: Session, event: str, source: str | None, request: Request) -> None:
@@ -283,14 +225,7 @@ def list_short_links(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> list[ShortLinkOut]:
-    links = (
-        db.query(ShortLink)
-        .filter(ShortLink.user_id == current_user.id)
-        .order_by(ShortLink.created_at.desc())
-        .all()
-    )
-    counts = _click_counts(db, [l.id for l in links])
-    return [_out(l, counts.get(l.id, 0)) for l in links]
+    return ops.list_for_user(db, current_user)
 
 
 @router.get("/me/short-links/check", response_model=ShortLinkCheckOut)
@@ -312,36 +247,7 @@ def create_short_link(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> ShortLinkOut:
-    _reject_unsafe(
-        payload.destination_url,
-        payload.rule_mobile_url,
-        payload.rule_desktop_url,
-        *(payload.geo_rules or {}).values(),
-    )
-    try:
-        code = allocate_code(db, payload.code)
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-    link = ShortLink(
-        user_id=current_user.id,
-        code=code,
-        title=payload.title,
-        destination_url=payload.destination_url,
-        utm_source=payload.utm_source,
-        utm_medium=payload.utm_medium,
-        utm_campaign=payload.utm_campaign,
-        utm_term=payload.utm_term,
-        utm_content=payload.utm_content,
-        rule_mobile_url=payload.rule_mobile_url,
-        rule_desktop_url=payload.rule_desktop_url,
-        geo_rules=payload.geo_rules,
-        is_active=payload.is_active,
-    )
-    db.add(link)
-    db.commit()
-    db.refresh(link)
-    return _out(link, 0)
+    return ops.create_for_user(db, current_user, payload)
 
 
 @router.patch("/me/short-links/{link_id}", response_model=ShortLinkOut)
@@ -351,70 +257,7 @@ def update_short_link(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> ShortLinkOut:
-    link = (
-        db.query(ShortLink)
-        .filter(ShortLink.id == link_id, ShortLink.user_id == current_user.id)
-        .first()
-    )
-    if link is None:
-        raise HTTPException(status_code=404, detail="Short link not found")
-
-    data = payload.model_dump(exclude_unset=True)
-    _reject_unsafe(
-        data.get("destination_url"),
-        data.get("rule_mobile_url"),
-        data.get("rule_desktop_url"),
-        *(data.get("geo_rules") or {}).values(),
-    )
-
-    if "code" in data and data["code"] and data["code"] != link.code:
-        if not code_available(db, data["code"], exclude_id=link.id):
-            raise HTTPException(status_code=400, detail="This code is already taken.")
-        link.code = data["code"]
-
-    if "destination_url" in data and data["destination_url"]:
-        link.destination_url = data["destination_url"]
-
-    if data.get("clear_title"):
-        link.title = None
-    elif "title" in data:
-        title = data["title"]
-        link.title = title.strip() if isinstance(title, str) and title.strip() else None
-
-    if data.get("clear_utm"):
-        link.utm_source = None
-        link.utm_medium = None
-        link.utm_campaign = None
-        link.utm_term = None
-        link.utm_content = None
-    else:
-        for field in ("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"):
-            if field in data:
-                value = data[field]
-                setattr(link, field, value.strip() if isinstance(value, str) and value.strip() else None)
-
-    if data.get("clear_rule_mobile_url"):
-        link.rule_mobile_url = None
-    elif "rule_mobile_url" in data:
-        link.rule_mobile_url = data["rule_mobile_url"]
-
-    if data.get("clear_rule_desktop_url"):
-        link.rule_desktop_url = None
-    elif "rule_desktop_url" in data:
-        link.rule_desktop_url = data["rule_desktop_url"]
-
-    if data.get("clear_geo_rules"):
-        link.geo_rules = None
-    elif "geo_rules" in data:
-        link.geo_rules = data["geo_rules"]
-
-    if "is_active" in data and data["is_active"] is not None:
-        link.is_active = data["is_active"]
-
-    db.commit()
-    db.refresh(link)
-    counts = _click_counts(db, [link.id])
-    return _out(link, counts.get(link.id, 0))
+    return ops.update_for_user(db, current_user, link_id, payload)
 
 
 @router.delete("/me/short-links/{link_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -423,15 +266,7 @@ def delete_short_link(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> None:
-    link = (
-        db.query(ShortLink)
-        .filter(ShortLink.id == link_id, ShortLink.user_id == current_user.id)
-        .first()
-    )
-    if link is None:
-        raise HTTPException(status_code=404, detail="Short link not found")
-    db.delete(link)
-    db.commit()
+    ops.delete_for_user(db, current_user, link_id)
 
 
 @router.get("/me/short-links/{link_id}/stats", response_model=ShortLinkStatsOut)
@@ -442,49 +277,7 @@ def short_link_stats(
     db: Session = Depends(get_db),
 ) -> ShortLinkStatsOut:
     """Click breakdown for one of the user's short links (country, device, referrer, daily)."""
-    link = (
-        db.query(ShortLink)
-        .filter(ShortLink.id == link_id, ShortLink.user_id == current_user.id)
-        .first()
-    )
-    if link is None:
-        raise HTTPException(status_code=404, detail="Short link not found")
-
-    now = datetime.now(timezone.utc)
-    since = (now - timedelta(days=days - 1)).replace(hour=0, minute=0, second=0, microsecond=0)
-    base = [ShortLinkClick.short_link_id == link.id, ShortLinkClick.created_at >= since]
-
-    total = db.query(func.count(ShortLinkClick.id)).filter(*base).scalar() or 0
-
-    day_col = cast(ShortLinkClick.created_at, Date)
-    per_day = {
-        str(d): n
-        for d, n in db.query(day_col, func.count(ShortLinkClick.id)).filter(*base).group_by(day_col).all()
-    }
-    daily = []
-    for i in range(days):
-        d = (since + timedelta(days=i)).date().isoformat()
-        daily.append(ShortLinkDailyClicks(date=d, clicks=per_day.get(d, 0)))
-
-    def top(column, empty_label: str, limit: int = 8) -> list[ShortLinkStatCount]:
-        rows = (
-            db.query(column, func.count(ShortLinkClick.id))
-            .filter(*base)
-            .group_by(column)
-            .order_by(func.count(ShortLinkClick.id).desc())
-            .limit(limit)
-            .all()
-        )
-        return [ShortLinkStatCount(label=(v or empty_label), count=n) for v, n in rows]
-
-    return ShortLinkStatsOut(
-        days=days,
-        total=total,
-        daily=daily,
-        countries=top(ShortLinkClick.country, "Unknown"),
-        devices=top(ShortLinkClick.device, "unknown"),
-        referrers=top(ShortLinkClick.referrer, "Direct"),
-    )
+    return ops.stats_for_user(db, current_user, link_id, days)
 
 
 @router.get("/me/short-links/{link_id}/qr")

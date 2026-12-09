@@ -6,6 +6,7 @@ import { useToast } from "@/components/Toast";
 import { authApi, domainApi, emailPrefsApi, linksApi, profileApi } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
 import type { DomainInfo, LinkItem, Profile } from "@/lib/types";
+import { ApiKeysSection } from "@/components/ApiKeysSection";
 import { VerificationSection } from "@/components/VerificationSection";
 import { VerifiedMark } from "@/components/VerifiedBadge";
 import { VERIFICATION_COPY, verificationType, verifiedSince } from "@/lib/verification";
@@ -16,6 +17,7 @@ const NAV = [
   { id: "domain", label: "Domain" },
   { id: "verification", label: "Verification" },
   { id: "security", label: "Security" },
+  { id: "api", label: "API" },
   { id: "emails", label: "Emails" },
   { id: "qr", label: "QR" },
 ] as const;
@@ -613,6 +615,8 @@ export default function SettingsPage() {
           </button>
         </form>
       </section>
+
+      <ApiKeysSection />
 
       <section id="emails" className="mu-dash-block scroll-mt-24">
         <header>

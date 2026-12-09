@@ -128,6 +128,13 @@ export default function AdminUserDetailPage() {
           >
             {user.is_superuser ? "Remove superuser" : "Make superuser"}
           </button>
+          <button
+            disabled={saving}
+            onClick={() => patch({ api_access_enabled: !user.api_access_enabled })}
+            className="rounded-xl border border-ink/10 px-4 py-2 text-sm font-medium hover:bg-ink/5 disabled:opacity-50"
+          >
+            {user.api_access_enabled ? "Disable API access" : "Enable API access"}
+          </button>
           {user.profile_id && !user.is_suspicious && (
             <input
               value={flagNote}
@@ -168,6 +175,7 @@ export default function AdminUserDetailPage() {
         <div className="mt-3 flex gap-2 text-xs">
           <Badge ok={user.is_active}>{user.is_active ? "Active" : "Disabled"}</Badge>
           {user.is_superuser && <Badge ok>Superuser</Badge>}
+          {user.api_access_enabled && <Badge ok>API access</Badge>}
           {user.is_verified && (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 font-medium text-emerald-800">
               <VerifiedMark type={user.verification_type} lang="en" size={12} />

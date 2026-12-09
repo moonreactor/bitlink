@@ -266,7 +266,20 @@ export type AuthUser = {
   email: string;
   is_active: boolean;
   is_superuser: boolean;
+  api_access_enabled: boolean;
   created_at: string;
+};
+
+export type ApiKeyItem = {
+  id: string;
+  name: string;
+  prefix: string;
+  last_used_at: string | null;
+  created_at: string;
+};
+
+export type ApiKeyCreated = ApiKeyItem & {
+  key: string;
 };
 
 export type AdminDailyStat = {
@@ -356,6 +369,7 @@ export type AdminUserDetail = {
   email: string;
   is_active: boolean;
   is_superuser: boolean;
+  api_access_enabled: boolean;
   created_at: string;
   username: string | null;
   display_name: string | null;

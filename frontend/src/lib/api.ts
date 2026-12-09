@@ -28,6 +28,8 @@ import type {
   Subscriber,
   TokenResponse,
   Release,
+  ApiKeyItem,
+  ApiKeyCreated,
 } from "./types";
 import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "./auth";
 
@@ -211,6 +213,7 @@ export const adminApi = {
     body: {
       is_active?: boolean;
       is_superuser?: boolean;
+      api_access_enabled?: boolean;
       is_verified?: boolean;
       verification_type?: VerificationType;
       verification_note?: string;
@@ -485,6 +488,18 @@ export const analyticsApi = {
     return request<AnalyticsSummary>(`/me/analytics/summary${qs ? `?${qs}` : ""}`, {}, token);
   },
   subscribers: (token: string) => request<Subscriber[]>("/me/subscribers", {}, token),
+};
+
+export const apiKeysApi = {
+  list: (token: string) => request<ApiKeyItem[]>("/me/api-keys", {}, token),
+  create: (token: string, name?: string) =>
+    request<ApiKeyCreated>(
+      "/me/api-keys",
+      { method: "POST", body: JSON.stringify({ name: name || undefined }) },
+      token,
+    ),
+  revoke: (token: string, id: string) =>
+    request<void>(`/me/api-keys/${id}`, { method: "DELETE" }, token),
 };
 
 export const shortLinksApi = {
