@@ -26,6 +26,10 @@ import comoCrearUnBitlink from "./como-crear-un-bitlink";
 import bitlyEsGratis from "./bitly-es-gratis";
 import dosLinksEnHistoria from "./como-poner-2-links-en-una-historia-de-instagram";
 import smartLinkMusica from "./smart-link-musica-gratis";
+import bitlyAnuncios from "./por-que-bitly-muestra-anuncios";
+import vistaPrevia from "./como-saber-a-donde-lleva-un-link-corto";
+import insigniaVerificado from "./insignia-de-verificado-en-bitlink";
+import linksInstagram from "./se-pueden-poner-links-en-publicaciones-y-reels-de-instagram";
 
 export const ARTICLES_ES: Article[] = [
   lanzamientoBitlink,
@@ -54,4 +58,8 @@ export const ARTICLES_ES: Article[] = [
   bitlyEsGratis,
   dosLinksEnHistoria,
   smartLinkMusica,
+  bitlyAnuncios,
+  vistaPrevia,
+  insigniaVerificado,
+  linksInstagram,
 ];

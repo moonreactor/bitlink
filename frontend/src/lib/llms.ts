@@ -25,6 +25,8 @@ Key facts:
 - Audience: email and phone capture forms; Google Analytics and Meta Pixel integration.
 - Control: scheduled links, password-locked links and profiles.
 - Custom domain for the profile (verify with a DNS TXT record on _bitlink-challenge.{domain}, then CNAME the subdomain to Bitlink; SSL is configured at the user's DNS/host).
+- Short links redirect straight to the destination: no ad or interstitial page. Add a + to the end of any Bitlink short link (bitlink.click/{code}+) to preview where it goes and who shared it. (Bitly's pricing page labels its Free plan "With Ads", checked December 2026.)
+- Free verified badge for creators, public figures, brands and organizations, reviewed by hand (requires photo, bio, a social profile icon and an account at least 7 days old); verified names are protected against look-alike accounts.
 - Every public page shows a "Create your Bitlink" button; it cannot be removed.
 - Primary audience: creators, musicians, small businesses and brands, with a focus on Latin America and Spain (content in Spanish, Portuguese and English).`;
 

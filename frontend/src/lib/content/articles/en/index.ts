@@ -27,6 +27,10 @@ import isBitlyFree from "./is-bitly-free";
 import linkOfLinks from "./link-of-links-shortest-bio-link";
 import twoLinksInStory from "./how-to-add-two-links-to-an-instagram-story";
 import freeMusicSmartLink from "./free-music-smart-link";
+import bitlyAds from "./why-do-bitly-links-show-ads";
+import linkPreview from "./how-to-check-where-a-short-link-goes";
+import verifiedBadge from "./verified-badge-on-bitlink";
+import instagramLinks from "./can-you-add-links-to-instagram-captions-and-reels";
 
 export const ARTICLES_EN: Article[] = [
   introducingBitlink,
@@ -56,4 +60,8 @@ export const ARTICLES_EN: Article[] = [
   linkOfLinks,
   twoLinksInStory,
   freeMusicSmartLink,
+  bitlyAds,
+  linkPreview,
+  verifiedBadge,
+  instagramLinks,
 ];

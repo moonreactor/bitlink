@@ -141,7 +141,7 @@ const article: Article = {
     { q: "What is the Bitlink shortener?", a: "The Bitlink shortener at bitlink.click/url-shortener is a free, independent URL shortener with unlimited short links, custom back-halves, QR codes and click analytics. It is not part of Bitly." },
     { q: "Is there a completely free alternative to Bitly?", a: "Yes. Bitlink is free with no paid plans and no monthly limits on short links, custom links or QR codes." },
   ],
-  related: ["bitlink-vs-bitly", "bitly-free-alternatives", "free-url-shortener-no-limits"],
+  related: ["why-do-bitly-links-show-ads", "bitlink-vs-bitly", "bitly-free-alternatives"],
 };
 
 export default article;

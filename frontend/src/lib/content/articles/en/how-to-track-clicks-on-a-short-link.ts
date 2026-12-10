@@ -81,7 +81,7 @@ const article: Article = {
     { q: "Can I track a link I already shared?", a: "Only if it's a Bitlink short link. The destination URL itself can't be counted; create a short link and use that from now on." },
     { q: "Is tracking free?", a: "Yes. Bitlink has no paid plans: click counts and their breakdown are included with every free account." },
   ],
-  related: ["shorten-a-link-without-signing-up", "link-in-bio-analytics", "what-are-utm-parameters"],
+  related: ["how-to-check-where-a-short-link-goes", "shorten-a-link-without-signing-up", "link-in-bio-analytics"],
 };
 
 export default article;

@@ -81,7 +81,7 @@ const article: Article = {
     { q: "Posso medir um link que já compartilhei?", a: "Só se for um link curto do Bitlink. A URL de destino sozinha não pode ser contada; crie um link curto e use esse daqui em diante." },
     { q: "Medir é grátis?", a: "Sim. O Bitlink não tem planos pagos: a contagem de cliques e o seu detalhamento vêm com qualquer conta grátis." },
   ],
-  related: ["encurtar-link-sem-cadastro", "metricas-link-na-bio", "o-que-sao-parametros-utm"],
+  related: ["como-saber-para-onde-um-link-curto-leva", "encurtar-link-sem-cadastro", "metricas-link-na-bio"],
 };
 
 export default article;

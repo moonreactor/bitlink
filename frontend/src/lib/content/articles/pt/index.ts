@@ -25,6 +25,10 @@ import comoCriarUmBitlink from "./como-criar-um-bitlink";
 import bitlyEGratis from "./bitly-e-gratis";
 import doisLinksNoStory from "./como-colocar-2-links-no-story-do-instagram";
 import smartLinkMusica from "./smart-link-musica-gratis";
+import bitlyAnuncios from "./por-que-o-bitly-mostra-anuncios";
+import previaLink from "./como-saber-para-onde-um-link-curto-leva";
+import seloVerificado from "./selo-de-verificado-no-bitlink";
+import linksInstagram from "./da-para-colocar-link-em-publicacao-e-reels-do-instagram";
 
 export const ARTICLES_PT: Article[] = [
   lancamentoBitlink,
@@ -53,4 +57,8 @@ export const ARTICLES_PT: Article[] = [
   bitlyEGratis,
   doisLinksNoStory,
   smartLinkMusica,
+  bitlyAnuncios,
+  previaLink,
+  seloVerificado,
+  linksInstagram,
 ];
