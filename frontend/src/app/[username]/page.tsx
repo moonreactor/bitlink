@@ -14,9 +14,31 @@ import {
   RESERVED,
 } from "@/lib/publicProfile";
 
+/**
+ * We resolve short links on the visitor's behalf, so pass along who they are: otherwise the
+ * API records our server's IP and user agent (no country, wrong device, no referrer).
+ */
+async function visitorHeaders(): Promise<Record<string, string>> {
+  const h = await headers();
+  const out: Record<string, string> = {};
+  // Railway's edge appends the address it saw as the last X-Forwarded-For entry.
+  const ip = h.get("cf-connecting-ip") || (h.get("x-forwarded-for") || "").split(",").pop()?.trim();
+  if (ip) out["x-visitor-ip"] = ip;
+  const country = h.get("cf-ipcountry") || h.get("x-vercel-ip-country");
+  if (country) out["x-country-code"] = country;
+  for (const name of ["user-agent", "referer", "accept-language"]) {
+    const v = h.get(name);
+    if (v) out[name] = v;
+  }
+  return out;
+}
+
 async function resolveShortLink(code: string): Promise<string | null> {
   try {
-    const res = await fetch(`${API}/api/v1/r/${encodeURIComponent(code)}`, { cache: "no-store" });
+    const res = await fetch(`${API}/api/v1/r/${encodeURIComponent(code)}`, {
+      cache: "no-store",
+      headers: await visitorHeaders(),
+    });
     if (res.status === 404) return null;
     if (!res.ok) return null;
     const data = (await res.json()) as { url?: string };

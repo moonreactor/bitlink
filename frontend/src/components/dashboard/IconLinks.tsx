@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SocialBrandIcon, detectSocialBrand } from "@/lib/socialBrands";
+import { MiniBtn, VisibleSwitch } from "@/components/dashboard/RowControls";
 import type { LinkItem } from "@/lib/types";
 
 /** The icon row at the top of the public page: same links as everywhere else, shown as icons. */
@@ -63,44 +64,65 @@ function IconRow({
   onRemove: (id: string) => void;
 }) {
   const [url, setUrl] = useState(link.url);
+  const [showMore, setShowMore] = useState(false);
   const brand = detectSocialBrand(link.url);
-  const btn =
-    "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-meetup-border px-2 text-xs font-semibold text-ink hover:bg-mist disabled:opacity-30";
   return (
-    <li className="flex flex-wrap items-center gap-2 py-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mist text-lg">
-        {brand ? <SocialBrandIcon brandId={brand.id} className="text-lg" /> : "🔗"}
-      </span>
-      <div className="min-w-0 flex-1 basis-40">
-        <p className={`truncate text-sm font-semibold ${link.is_active ? "text-ink" : "text-meetup-muted line-through"}`}>
-          {link.title}
-        </p>
-        <input
-          aria-label={`${link.title} URL`}
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          onBlur={() => url.trim() && url.trim() !== link.url && onSave(link, { url: url.trim() })}
-          className="mt-0.5 w-full truncate bg-transparent text-xs text-meetup-muted outline-none focus:text-ink"
-        />
+    <li className="py-3">
+      <div className="flex items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mist text-lg">
+          {brand ? <SocialBrandIcon brandId={brand.id} className="text-lg" /> : "🔗"}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className={`truncate text-sm font-semibold ${link.is_active ? "text-ink" : "text-meetup-muted line-through"}`}>
+            {link.title}
+          </p>
+          <input
+            aria-label={`${link.title} URL`}
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            onBlur={() => url.trim() && url.trim() !== link.url && onSave(link, { url: url.trim() })}
+            className="mt-0.5 w-full truncate bg-transparent text-xs text-meetup-muted outline-none focus:text-ink"
+          />
+        </div>
+        <div className="hidden shrink-0 items-center gap-1 sm:flex">
+          <MoveButtons first={first} last={last} onMove={onMove} />
+        </div>
       </div>
-      <div className="flex shrink-0 items-center gap-1">
-        <button type="button" className={btn} disabled={first} onClick={() => onMove(-1)} aria-label="Move earlier">
-          ←
-        </button>
-        <button type="button" className={btn} disabled={last} onClick={() => onMove(1)} aria-label="Move later">
-          →
-        </button>
-        <button type="button" className={btn} onClick={() => onToggleActive(link)}>
-          {link.is_active ? "Hide" : "Show"}
-        </button>
-        <button type="button" className={btn} onClick={() => onSave(link, { display: "button" })}>
-          Make button
-        </button>
-        <button type="button" className={`${btn} text-red-600`} onClick={() => onRemove(link.id)} aria-label="Delete">
-          ✕
-        </button>
+      <div className="mt-2.5 flex flex-wrap items-center gap-2 pl-[52px]">
+        <VisibleSwitch checked={link.is_active} onChange={() => onToggleActive(link)} label={link.title} />
+        <MiniBtn onClick={() => setShowMore((v) => !v)} ariaExpanded={showMore} ariaLabel="More actions">
+          <span aria-hidden className="text-base leading-none tracking-widest">
+            ⋯
+          </span>
+        </MiniBtn>
+        <span className="ml-auto flex gap-1 sm:hidden">
+          <MoveButtons first={first} last={last} onMove={onMove} />
+        </span>
+        {showMore && (
+          <div className="flex w-full flex-wrap gap-2">
+            <MiniBtn onClick={() => onSave(link, { display: "button" })}>Show as a button</MiniBtn>
+            <MiniBtn onClick={() => onRemove(link.id)} danger>
+              Delete
+            </MiniBtn>
+          </div>
+        )}
       </div>
     </li>
+  );
+}
+
+function MoveButtons({ first, last, onMove }: { first: boolean; last: boolean; onMove: (d: -1 | 1) => void }) {
+  const cls =
+    "inline-flex h-9 w-9 items-center justify-center rounded-full bg-mist text-ink hover:bg-meetup-lavender hover:text-meetup-purple disabled:opacity-30";
+  return (
+    <>
+      <button type="button" className={cls} disabled={first} onClick={() => onMove(-1)} aria-label="Move earlier">
+        ←
+      </button>
+      <button type="button" className={cls} disabled={last} onClick={() => onMove(1)} aria-label="Move later">
+        →
+      </button>
+    </>
   );
 }
 

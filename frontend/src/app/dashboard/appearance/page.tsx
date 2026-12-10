@@ -51,6 +51,7 @@ export default function AppearancePage() {
   const [mode, setMode] = useState<Mode>("themes");
   const [index, setIndex] = useState(0);
   const [saving, setSaving] = useState(false);
+  const [mobilePreview, setMobilePreview] = useState(false);
   useAllProfileFonts();
 
   /** A saved custom design stays reachable as the first slide. */
@@ -125,7 +126,7 @@ export default function AppearancePage() {
           <p className="mt-1 text-sm text-meetup-muted">
             {mode === "themes"
               ? "Swipe through themes. Each one is shown on your real page."
-              : "Fine-tune colors, buttons and fonts. Changes show live on the right."}
+              : "Fine-tune colors, buttons and fonts. Changes show live in the preview."}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -195,8 +196,15 @@ export default function AppearancePage() {
               onChange={(partial) => setDraft((d) => ({ ...d, ...partial, preset: "custom" }))}
             />
 
-            <div className="sticky bottom-4 z-20 flex items-center justify-between gap-3 rounded-full border border-meetup-border bg-white/95 py-2 pl-5 pr-2 shadow-meetup-lg backdrop-blur">
-              <span className="text-sm text-meetup-muted">
+            <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 flex items-center justify-between gap-2 rounded-full border border-meetup-border bg-white/95 py-2 pl-2 pr-2 shadow-meetup-lg backdrop-blur md:bottom-4 lg:pl-5">
+              <button
+                type="button"
+                onClick={() => setMobilePreview(true)}
+                className="mu-btn-ghost shrink-0 !px-3.5 lg:hidden"
+              >
+                Preview
+              </button>
+              <span className="hidden truncate text-sm text-meetup-muted sm:inline">
                 {dirty ? "Unsaved changes" : "All changes saved"}
               </span>
               <div className="flex gap-2">
@@ -217,13 +225,28 @@ export default function AppearancePage() {
             </div>
           </div>
 
-          <div className="lg:sticky lg:top-20 lg:self-start">
+          <div className="hidden lg:sticky lg:top-20 lg:block lg:self-start">
             <PhonePreview
               page={page}
               theme={draft}
               className="mx-auto h-[min(700px,calc(100vh-7rem))] min-h-[480px] w-full max-w-[360px] lg:w-[340px]"
             />
           </div>
+        </div>
+      )}
+
+      {mobilePreview && (
+        <div
+          className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-ink/80 p-4 backdrop-blur-sm lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Preview"
+          onClick={(e) => e.target === e.currentTarget && setMobilePreview(false)}
+        >
+          <PhonePreview page={page} theme={draft} className="h-[min(720px,calc(100dvh-7rem))] w-full max-w-[360px]" />
+          <button type="button" onClick={() => setMobilePreview(false)} className="mu-btn-ghost">
+            Close preview
+          </button>
         </div>
       )}
     </div>

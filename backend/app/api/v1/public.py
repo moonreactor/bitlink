@@ -21,6 +21,7 @@ from app.services.link_layout import public_blocks
 from app.services.analytics import detect_device, hash_visitor, normalize_referrer
 from app.services.domain import normalize_domain
 from app.services.embeds import public_embed_payload
+from app.services.geo import client_ip, visitor_country
 from app.services.releases import deezer_preview, platform_url, public_release
 from app.services.scheduling import is_link_visible
 from app.services.verification import verification_fields
@@ -81,13 +82,12 @@ def _public_products(profile: Profile) -> list[PublicProductOut]:
 
 def _client_meta(request: Request, referrer: str | None, visitor_id: str | None) -> dict:
     ua = request.headers.get("user-agent")
-    ip = request.client.host if request.client else None
-    country = request.headers.get("cf-ipcountry") or request.headers.get("x-country-code")
+    ip = client_ip(request)
     return {
         "visitor_hash": hash_visitor(visitor_id, ua, ip),
         "referrer": normalize_referrer(referrer or request.headers.get("referer")),
         "user_agent": ua,
-        "country": country[:2].upper() if country else None,
+        "country": visitor_country(request),
         "device": detect_device(ua),
     }
 

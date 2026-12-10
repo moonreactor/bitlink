@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     # Falls back to PUBLIC_WEB_URL when empty (local docker).
     PUBLIC_SHORT_BASE_URL: str = ""
     PUBLIC_API_URL: str = "http://localhost:8000"
+    # Offline IP -> country database (DB-IP Country Lite, .mmdb). Downloaded in the Docker build.
+    GEOIP_DB_PATH: str = "/app/geo/country.mmdb"
     MEDIA_ROOT: str = "/app/media"
     # When true, forgot-password responses include reset_url (local/dev only).
     EXPOSE_RESET_URL: bool = True
