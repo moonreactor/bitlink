@@ -35,6 +35,22 @@ class ThemeSchema(BaseModel):
     text_color: str = "#f8fafc"
     social_icon_style: str = "mono"
     social_icon_color: str = "#f8fafc"
+    background_gradient_to: str | None = None
+    button_variant: str = "solid"
+
+
+BUTTON_VARIANTS = {"solid", "outline", "glass", "hard"}
+
+
+def sanitize_theme(theme: dict[str, Any]) -> dict[str, Any]:
+    """Theme values end up in inline CSS: keep the newer fields to known-safe values."""
+    theme = dict(theme)
+    grad = theme.get("background_gradient_to")
+    if grad is not None and not (isinstance(grad, str) and HEX_COLOR_RE.match(grad)):
+        theme["background_gradient_to"] = None
+    if "button_variant" in theme and theme["button_variant"] not in BUTTON_VARIANTS:
+        theme["button_variant"] = "solid"
+    return theme
 
 
 class ProfileUpdate(BaseModel):
@@ -188,6 +204,8 @@ class ProfileOut(BaseModel):
     is_suspicious: bool = False
     suspicious_at: datetime | None = None
     suspicious_note: str | None = None
+    suspicious_reason: str | None = None
+    suspicious_reason_text: str | None = None
     created_at: datetime
     updated_at: datetime
 

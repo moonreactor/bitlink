@@ -32,6 +32,7 @@ from app.schemas.short_link import (
     ShortLinkVisitOut,
 )
 from app.services.analytics import detect_device, hash_visitor, normalize_referrer
+from app.services.geo import client_ip, proxied_client_ip, visitor_country
 from app.services.safe_browsing import UNSAFE_MESSAGE, find_unsafe_urls
 from app.services.qr import generate_profile_qr
 from app.services import short_link_ops as ops
@@ -62,8 +63,8 @@ def _final_url(
 
 def _track_click(db: Session, link: ShortLink, request: Request) -> None:
     ua = request.headers.get("user-agent")
-    ip = request.client.host if request.client else None
-    country = request.headers.get("cf-ipcountry") or request.headers.get("x-country-code")
+    ip = client_ip(request)
+    country = visitor_country(request)
     referrer = normalize_referrer(request.headers.get("referer"))
     db.add(
         ShortLinkClick(
@@ -71,7 +72,7 @@ def _track_click(db: Session, link: ShortLink, request: Request) -> None:
             visitor_hash=hash_visitor(None, ua, ip),
             referrer=referrer,
             user_agent=ua,
-            country=country[:2].upper() if country else None,
+            country=country,
             device=detect_device(ua),
         )
     )
@@ -93,14 +94,7 @@ def _sha256(value: str) -> str:
 
 
 def _client_ip(request: Request) -> str:
-    hops = settings.TRUSTED_PROXY_HOPS
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded and hops > 0:
-        parts = [p.strip() for p in forwarded.split(",") if p.strip()]
-        # Each trusted proxy appends the address it saw; anything left of that is client-supplied.
-        if len(parts) >= hops:
-            return parts[-hops]
-    return request.client.host if request.client else "unknown"
+    return proxied_client_ip(request) or "unknown"
 
 
 @router.post(
@@ -334,8 +328,7 @@ def resolve_short_link(
         raise HTTPException(status_code=404, detail="Short link not found")
 
     ua = request.headers.get("user-agent")
-    country_hdr = request.headers.get("cf-ipcountry") or request.headers.get("x-country-code")
-    country = country_hdr[:2].upper() if country_hdr else None
+    country = visitor_country(request)
     device = detect_device(ua)
     url = _final_url(link, device=device, country=country)
     _track_click(db, link, request)

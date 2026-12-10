@@ -147,7 +147,7 @@ const article: Article = {
     { q: "¿Bilty y Bitly son lo mismo?", a: "Sí, “bilty” es un error de tipeo frecuente de Bitly. Bitlink, en cambio, es un servicio distinto e independiente." },
     { q: "¿Cuál es la mejor alternativa gratis a Bitly?", a: "Si lo que te frena son los cupos, Bitlink: links cortos, links personalizados y QR ilimitados, con UTMs y estadísticas de clics, gratis." },
   ],
-  related: ["bitlink-vs-bitly", "alternativas-gratis-a-bitly", "acortador-de-links-gratis-sin-limite"],
+  related: ["por-que-bitly-muestra-anuncios", "bitlink-vs-bitly", "alternativas-gratis-a-bitly"],
 };
 
 export default article;

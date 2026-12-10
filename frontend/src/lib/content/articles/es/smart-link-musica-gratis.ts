@@ -96,7 +96,7 @@ const article: Article = {
       ],
     },
     { type: "p", text: "Más ideas para tu página en [link en bio para músicos](/es/blog/link-en-bio-para-musicos)." },
-    { type: "cta", title: "Tu smart link de música, gratis", text: "Pega tu link de Spotify y obtén una tarjeta con todas las plataformas y preview." },
+    { type: "cta", title: "Tu smart link de música, gratis", text: "Pega tu link de Spotify y obtén una tarjeta con todas las plataformas y preview.", href: "/es/soluciones/musicos", label: "Bitlink para músicos" },
   ],
   faqs: [
     { q: "¿Qué es un smart link de música?", a: "Un solo link que abre una canción o álbum en la plataforma de cada persona (Spotify, Apple Music, YouTube Music, Deezer…). En Bitlink se crea gratis pegando el link de la canción en tu link en bio." },

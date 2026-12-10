@@ -69,7 +69,7 @@ const article: Article = {
       type: "p",
       text: "Each scan is a click on the short link: you see scans per day, by location and by device type. If the window gets lots of scans after hours, put an online ordering button right at the top. More in [editable QR code](/blog/editable-dynamic-qr-code).",
     },
-    { type: "cta", title: "Your QR code menu, free", text: "Menu, bookings and delivery on one page, with an editable QR code." },
+    { type: "cta", title: "Your QR code menu, free", text: "Menu, bookings and delivery on one page, with an editable QR code.", href: "/solutions/restaurants", label: "Bitlink for restaurants" },
   ],
   faqs: [
     { q: "Is a PDF or a page better for a QR code menu?", a: "A page: it loads faster on phones, reads better and you can update it without creating a new file." },

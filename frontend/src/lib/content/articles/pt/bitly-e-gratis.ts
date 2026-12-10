@@ -113,7 +113,7 @@ const article: Article = {
     { q: "Qual é o melhor encurtador grátis sem limites?", a: "Se o problema são as cotas, o Bitlink: links curtos, links personalizados e QR codes ilimitados, com UTMs e estatísticas de cliques, grátis." },
     { q: "Bilty e Bitly são a mesma coisa?", a: "Sim, “bilty” é um erro de digitação comum de Bitly. Já o Bitlink é um serviço diferente e independente." },
   ],
-  related: ["bitlink-vs-bitly", "alternativas-gratis-ao-bitly", "encurtador-de-links-gratis-sem-limite"],
+  related: ["por-que-o-bitly-mostra-anuncios", "bitlink-vs-bitly", "alternativas-gratis-ao-bitly"],
 };
 
 export default article;

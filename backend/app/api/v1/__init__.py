@@ -13,6 +13,7 @@ from app.api.v1 import (
     products,
     profile,
     public,
+    qr_tool,
     reports,
     sections,
     short_links,
@@ -36,4 +37,5 @@ api_router.include_router(admin.router)
 api_router.include_router(emails.router)
 api_router.include_router(emails.admin)
 api_router.include_router(reports.router)
+api_router.include_router(qr_tool.router)
 api_router.include_router(public.router)

@@ -110,7 +110,7 @@ const article: Article = {
     { q: "Does Bitlink take a commission on sales?", a: "No. Products link to your own checkout and Bitlink takes 0%." },
     { q: "Can I move my existing Linktree to Bitlink?", a: "Yes, by copying your links over. It takes about 10 minutes, and you keep your followers; only the link in your bio changes." },
   ],
-  related: ["free-linktree-alternatives", "free-url-shortener-no-limits", "what-is-a-link-in-bio"],
+  related: ["best-linktree-alternatives-2027", "free-linktree-alternatives", "free-url-shortener-no-limits"],
 };
 
 export default article;

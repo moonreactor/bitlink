@@ -76,7 +76,7 @@ const article: Article = {
       ],
     },
     { type: "p", text: "Más ideas en [métricas de tu link en bio](/es/blog/metricas-link-en-bio)." },
-    { type: "cta", title: "Tu página de artista, gratis", text: "Reproductor, entradas, merch y newsletter en un solo link." },
+    { type: "cta", title: "Tu página de artista, gratis", text: "Reproductor, entradas, merch y newsletter en un solo link.", href: "/es/soluciones/musicos", label: "Bitlink para músicos" },
   ],
   faqs: [
     { q: "¿Puedo poner un reproductor de Spotify en mi link en bio?", a: "Sí. En Bitlink pegás el link de Spotify o YouTube y se muestra como reproductor dentro de tu página." },

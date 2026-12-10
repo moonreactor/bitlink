@@ -81,7 +81,7 @@ const article: Article = {
       type: "p",
       text: "En Bitlink ves cuántos clics recibe cada producto. Las ventas se ven en tu plataforma de pago. Si querés atribuir cada venta a un canal, agregá Google Analytics o Meta Pixel a tu página desde Settings y usá [UTMs](/es/blog/que-son-los-parametros-utm) en los links de pago.",
     },
-    { type: "cta", title: "Vendé desde tu link en bio", text: "Tarjetas de producto con checkout propio. 0% de comisión." },
+    { type: "cta", title: "Vendé desde tu link en bio", text: "Tarjetas de producto con checkout propio. 0% de comisión.", href: "/es/soluciones/tiendas-online", label: "Bitlink para tiendas" },
   ],
   faqs: [
     { q: "¿Bitlink cobra comisión por cada venta?", a: "No. El pago ocurre en tu plataforma (Mercado Pago, Stripe, PayPal, etc.) y el dinero va directo a tu cuenta." },

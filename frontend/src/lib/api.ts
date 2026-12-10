@@ -1,3 +1,4 @@
+import type { SuspiciousReason } from "./suspicious";
 import type { VerificationType } from "@/lib/verification";
 import type {
   AdminVerificationRequestItem,
@@ -219,6 +220,8 @@ export const adminApi = {
       verification_note?: string;
       is_suspicious?: boolean;
       suspicious_note?: string;
+      suspicious_reason?: SuspiciousReason;
+      suspicious_reason_text?: string;
     },
   ) =>
     request<AdminUserDetail>(
@@ -305,6 +308,8 @@ export const verificationApi = {
 
 export const profileApi = {
   get: (token: string) => request<Profile>("/me/profile", {}, token),
+  /** The public page as visitors see it (password gate skipped for the owner). */
+  preview: (token: string) => request<PublicProfile>("/me/profile/preview", {}, token),
   update: (token: string, body: Record<string, unknown>) =>
     request<Profile>("/me/profile", { method: "PATCH", body: JSON.stringify(body) }, token),
   qrUrl: () => `${BROWSER_API}/api/v1/me/qr`,
@@ -577,6 +582,15 @@ export const publicApi = {
     link_id?: string;
     short_code?: string;
   }) => request<void>("/public/reports", { method: "POST", body: JSON.stringify(body) }),
+  qr: async (body: { url: string; fmt: "png" | "svg"; fg: string; bg: string }) => {
+    const res = await fetch(`${BROWSER_API}/api/v1/public/qr`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    return res.blob();
+  },
   createShortLink: (destination_url: string, source?: string) =>
     request<{ code: string; short_url: string; destination_url: string; claim_token: string }>(
       "/public/short-links",

@@ -21,6 +21,7 @@ from app.services.link_layout import public_blocks
 from app.services.analytics import detect_device, hash_visitor, normalize_referrer
 from app.services.domain import normalize_domain
 from app.services.embeds import public_embed_payload
+from app.services.geo import client_ip, visitor_country
 from app.services.releases import deezer_preview, platform_url, public_release
 from app.services.scheduling import is_link_visible
 from app.services.verification import verification_fields
@@ -29,18 +30,38 @@ from app.services.youtube import extract_youtube_video_id
 router = APIRouter(prefix="/public", tags=["public"])
 
 
+def _profile_query(db: Session):
+    return db.query(Profile).options(
+        joinedload(Profile.links),
+        selectinload(Profile.sections),
+        joinedload(Profile.products),
+    )
+
+
+def load_profile_for_user(db: Session, user_id) -> Profile:
+    profile = _profile_query(db).filter(Profile.user_id == user_id).first()
+    if profile is None:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    return profile
+
+
 def _verified_domain(profile: Profile) -> str | None:
     return profile.custom_domain if profile.custom_domain and profile.custom_domain_verified else None
 
 
+def _suspicious_fields(profile: Profile) -> dict:
+    """The private note to the owner (`suspicious_note`) is deliberately left out."""
+    flagged = bool(profile.is_suspicious)
+    return {
+        "is_suspicious": flagged,
+        "suspicious_reason": profile.suspicious_reason if flagged else None,
+        "suspicious_reason_text": profile.suspicious_reason_text if flagged else None,
+    }
+
+
 def _get_profile(db: Session, username: str) -> Profile:
     profile = (
-        db.query(Profile)
-        .options(
-            joinedload(Profile.links),
-            selectinload(Profile.sections),
-            joinedload(Profile.products),
-        )
+        _profile_query(db)
         .filter(Profile.username == username.lower())
         .first()
     )
@@ -71,13 +92,12 @@ def _public_products(profile: Profile) -> list[PublicProductOut]:
 
 def _client_meta(request: Request, referrer: str | None, visitor_id: str | None) -> dict:
     ua = request.headers.get("user-agent")
-    ip = request.client.host if request.client else None
-    country = request.headers.get("cf-ipcountry") or request.headers.get("x-country-code")
+    ip = client_ip(request)
     return {
         "visitor_hash": hash_visitor(visitor_id, ua, ip),
         "referrer": normalize_referrer(referrer or request.headers.get("referer")),
         "user_agent": ua,
-        "country": country[:2].upper() if country else None,
+        "country": visitor_country(request),
         "device": detect_device(ua),
     }
 
@@ -173,11 +193,15 @@ def get_public_profile(
     db: Session = Depends(get_db),
 ) -> PublicProfileOut:
     profile = _get_profile(db, username)
-    is_locked = bool(profile.profile_password_hash)
     unlocked = False
-    if is_locked and unlock_token:
+    if profile.profile_password_hash and unlock_token:
         unlocked = verify_password(unlock_token, profile.profile_password_hash)
+    return build_public_profile(profile, unlocked=unlocked)
 
+
+def build_public_profile(profile: Profile, *, unlocked: bool = False) -> PublicProfileOut:
+    """What visitors see; `unlocked=True` skips the password gate (owner preview)."""
+    is_locked = bool(profile.profile_password_hash)
     if is_locked and not unlocked:
         return PublicProfileOut(
             username=profile.username,
@@ -190,6 +214,7 @@ def get_public_profile(
             remove_branding=profile.remove_branding,
             **verification_fields(profile),
             verified_domain=_verified_domain(profile),
+            **_suspicious_fields(profile),
             show_email_capture=False,
             show_phone_capture=False,
             tip_jar_enabled=False,
@@ -211,7 +236,8 @@ def get_public_profile(
 
     visible_links = [l for l in profile.links if is_link_visible(l)]
     redirect_url = None
-    if profile.redirect_link_id:
+    # A flagged page never auto-redirects: visitors must get to see the warning.
+    if profile.redirect_link_id and not profile.is_suspicious:
         for link in visible_links:
             if (
                 link.id == profile.redirect_link_id
@@ -245,6 +271,7 @@ def get_public_profile(
         remove_branding=profile.remove_branding,
         **verification_fields(profile),
         verified_domain=_verified_domain(profile),
+        **_suspicious_fields(profile),
         show_email_capture=profile.show_email_capture,
         show_phone_capture=bool(getattr(profile, "show_phone_capture", False)),
         tip_jar_enabled=bool(

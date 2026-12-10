@@ -1,5 +1,6 @@
 "use client";
 
+import { countryLabel, GEO_CREDIT } from "@/lib/countries";
 import { useEffect, useState } from "react";
 import { shortLinksApi } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
@@ -90,7 +91,22 @@ export function ShortLinkStats({ linkId }: { linkId: string }) {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-3">
-        <Breakdown title="Countries" rows={stats.countries} />
+        <div className="space-y-1.5">
+          <Breakdown
+            title="Countries"
+            rows={stats.countries.map((r) => ({ ...r, label: countryLabel(r.label) }))}
+          />
+          {stats.countries.length > 0 && (
+            <a
+              href={GEO_CREDIT.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-[11px] text-meetup-muted/80 hover:underline"
+            >
+              {GEO_CREDIT.label}
+            </a>
+          )}
+        </div>
         <Breakdown title="Devices" rows={stats.devices} />
         <Breakdown title="Sources" rows={stats.referrers} />
       </div>

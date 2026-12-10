@@ -38,6 +38,11 @@ export function aboutPath(lang: SiteLang): string {
   return { en: "/about", es: "/es/que-es-bitlink", pt: "/pt/o-que-e-bitlink" }[lang];
 }
 
+/** Hub with tools, features, solutions and guides. */
+export function resourcesPath(lang: SiteLang): string {
+  return { en: "/resources", es: "/es/recursos", pt: "/pt/recursos" }[lang];
+}
+
 /** In-page anchor on the home page of a language (e.g. /pt#faq). */
 export function homeAnchor(lang: SiteLang, id: string): string {
   return `${homePath(lang)}#${id}`;

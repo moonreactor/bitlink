@@ -69,7 +69,7 @@ const article: Article = {
       type: "p",
       text: "Cada escaneamento é um clique no link curto: você vê quantos escaneamentos houve por dia, de qual local e de que tipo de dispositivo. Se a vitrine traz muitos escaneamentos fora do horário, coloque um botão de pedido online bem no topo. Mais em [QR code editável](/pt/blog/codigo-qr-editavel).",
     },
-    { type: "cta", title: "Seu cardápio QR, de graça", text: "Cardápio, reservas e delivery em uma página, com QR code editável." },
+    { type: "cta", title: "Seu cardápio QR, de graça", text: "Cardápio, reservas e delivery em uma página, com QR code editável.", href: "/pt/solucoes/restaurantes", label: "Bitlink para restaurantes" },
   ],
   faqs: [
     { q: "É melhor um PDF ou uma página para o cardápio QR?", a: "Uma página: carrega mais rápido no celular, é mais fácil de ler e pode ser atualizada sem gerar um arquivo novo." },

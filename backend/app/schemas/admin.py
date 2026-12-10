@@ -179,6 +179,8 @@ class AdminUserDetail(BaseModel):
     is_suspicious: bool = False
     suspicious_at: datetime | None = None
     suspicious_note: str | None = None
+    suspicious_reason: str | None = None
+    suspicious_reason_text: str | None = None
     referred_by_username: str | None = None
     profile_id: UUID | None = None
     links_count: int = 0
@@ -200,6 +202,12 @@ class AdminUserUpdate(BaseModel):
     is_suspicious: bool | None = None
     # Shown to the owner in the warning banner; only used when flagging.
     suspicious_note: str | None = Field(default=None, max_length=500)
+    # Public: shown to visitors of the flagged page. "other" needs the custom text.
+    suspicious_reason: (
+        Literal["phishing", "scam", "impersonation", "malware", "spam", "adult", "illegal", "other"]
+        | None
+    ) = None
+    suspicious_reason_text: str | None = Field(default=None, max_length=200)
 
 
 class AdminLinkListResponse(BaseModel):

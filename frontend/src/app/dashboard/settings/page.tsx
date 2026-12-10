@@ -401,6 +401,7 @@ export default function SettingsPage() {
             <p className="text-xs text-meetup-muted -mt-2">Paste a YouTube link. Visitors can pause or mute.</p>
             <input
               className="mu-input"
+              autoComplete="off"
               placeholder="https://www.youtube.com/watch?v=…"
               value={profile.background_music_url || ""}
               onChange={(e) =>
@@ -452,6 +453,10 @@ export default function SettingsPage() {
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 type="password"
+                name="profile-lock-password"
+                autoComplete="new-password"
+                data-1p-ignore
+                data-lpignore="true"
                 placeholder="Set password"
                 value={profilePassword}
                 onChange={(e) => setProfilePassword(e.target.value)}
@@ -594,6 +599,7 @@ export default function SettingsPage() {
             <input
               type="password"
               required
+              autoComplete="current-password"
               className="mu-input"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
@@ -605,6 +611,7 @@ export default function SettingsPage() {
               type="password"
               required
               minLength={8}
+              autoComplete="new-password"
               className="mu-input"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
@@ -731,6 +738,10 @@ function Field({
         className="mu-input"
         value={value}
         placeholder={placeholder}
+        autoComplete="off"
+        data-1p-ignore
+        data-lpignore="true"
+        data-form-type="other"
         onChange={(e) => onChange(e.target.value)}
       />
     </label>

@@ -1,0 +1,75 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { shortenerPath, type SiteLang } from "@/lib/i18n/site";
+
+const FIELDS = ["source", "medium", "campaign", "term", "content"] as const;
+type Field = (typeof FIELDS)[number];
+
+const COPY: Record<SiteLang, { url: string; result: string; copy: string; copied: string; shorten: string; empty: string; labels: Record<Field, string> }> = {
+  en: { url: "Destination address", result: "Your campaign URL", copy: "Copy", copied: "Copied", shorten: "Shorten this URL", empty: "Fill in the address, source, medium and campaign.", labels: { source: "Source (instagram)", medium: "Medium (social)", campaign: "Campaign (spring_sale)", term: "Term (optional)", content: "Content (optional)" } },
+  es: { url: "Dirección de destino", result: "Tu URL de campaña", copy: "Copiar", copied: "Copiado", shorten: "Acortar esta URL", empty: "Completa la dirección, fuente, medio y campaña.", labels: { source: "Fuente (instagram)", medium: "Medio (social)", campaign: "Campaña (oferta_primavera)", term: "Término (opcional)", content: "Contenido (opcional)" } },
+  pt: { url: "Endereço de destino", result: "Sua URL de campanha", copy: "Copiar", copied: "Copiado", shorten: "Encurtar esta URL", empty: "Preencha o endereço, origem, mídia e campanha.", labels: { source: "Origem (instagram)", medium: "Mídia (social)", campaign: "Campanha (oferta_verao)", term: "Termo (opcional)", content: "Conteúdo (opcional)" } },
+};
+
+function buildUrl(base: string, values: Record<Field, string>): string | null {
+  if (!base.trim() || !values.source.trim() || !values.medium.trim() || !values.campaign.trim()) return null;
+  try {
+    const url = new URL(/^https?:\/\//i.test(base.trim()) ? base.trim() : `https://${base.trim()}`);
+    for (const f of FIELDS) {
+      const v = values[f].trim();
+      if (v) url.searchParams.set(`utm_${f}`, v);
+    }
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+export function UtmBuilder({ lang }: { lang: SiteLang }) {
+  const t = COPY[lang];
+  const [base, setBase] = useState("");
+  const [values, setValues] = useState<Record<Field, string>>({ source: "", medium: "", campaign: "", term: "", content: "" });
+  const [copied, setCopied] = useState("");
+  const result = buildUrl(base, values);
+
+  return (
+    <div className="mt-8 space-y-4">
+      <label className="block space-y-1.5">
+        <span className="text-sm font-medium">{t.url}</span>
+        <input className="mu-input w-full" value={base} onChange={(e) => setBase(e.target.value)} placeholder="https://" inputMode="url" />
+      </label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {FIELDS.map((f) => (
+          <label key={f} className="block space-y-1.5">
+            <span className="text-sm font-medium">{t.labels[f]}</span>
+            <input className="mu-input w-full" value={values[f]} onChange={(e) => setValues({ ...values, [f]: e.target.value })} />
+          </label>
+        ))}
+      </div>
+      <div className="rounded-2xl border border-ink/10 p-4" aria-live="polite">
+        <p className="text-sm font-medium">{t.result}</p>
+        {result ? (
+          <>
+            <p className="mt-1 break-all font-mono text-sm">{result}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                className="mu-btn-primary"
+                onClick={() => navigator.clipboard.writeText(result).then(() => setCopied(result))}
+              >
+                {copied === result ? t.copied : t.copy}
+              </button>
+              <Link href={shortenerPath(lang)} className="text-sm font-medium underline underline-offset-4">
+                {t.shorten}
+              </Link>
+            </div>
+          </>
+        ) : (
+          <p className="mt-1 text-sm text-meetup-muted">{t.empty}</p>
+        )}
+      </div>
+    </div>
+  );
+}

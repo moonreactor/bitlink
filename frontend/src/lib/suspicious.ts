@@ -1,0 +1,80 @@
+import type { SiteLang } from "./i18n/site";
+
+/** Same codes as the visitor report form, so a report can pre-fill the flag. */
+export const SUSPICIOUS_REASONS = [
+  "phishing",
+  "malware",
+  "scam",
+  "spam",
+  "adult",
+  "illegal",
+  "impersonation",
+  "other",
+] as const;
+
+export type SuspiciousReason = (typeof SUSPICIOUS_REASONS)[number];
+
+/** Warning shown to visitors of a flagged profile. */
+export const SUSPICIOUS_COPY: Record<
+  SiteLang,
+  {
+    title: string;
+    reasonLabel: string;
+    advice: string;
+    reasons: Record<Exclude<SuspiciousReason, "other">, string>;
+  }
+> = {
+  en: {
+    title: "This profile was flagged as suspicious",
+    reasonLabel: "Reason",
+    advice: "Be careful: don't share passwords, personal data or money through its links.",
+    reasons: {
+      phishing: "Possible phishing (attempts to steal data or passwords)",
+      malware: "Possible malware or harmful downloads",
+      scam: "Possible scam or fraud",
+      spam: "Spam or misleading content",
+      adult: "Undisclosed adult content",
+      illegal: "Possible illegal products or activities",
+      impersonation: "Possible impersonation of another person or brand",
+    },
+  },
+  es: {
+    title: "Este perfil fue marcado como sospechoso",
+    reasonLabel: "Motivo",
+    advice: "Ten cuidado: no compartas contraseñas, datos personales ni dinero a través de sus enlaces.",
+    reasons: {
+      phishing: "Posible phishing (intento de robar datos o contraseñas)",
+      malware: "Posible malware o descargas dañinas",
+      scam: "Posible estafa o fraude",
+      spam: "Spam o contenido engañoso",
+      adult: "Contenido para adultos sin advertencia",
+      illegal: "Posibles productos o actividades ilegales",
+      impersonation: "Posible suplantación de otra persona o marca",
+    },
+  },
+  pt: {
+    title: "Este perfil foi marcado como suspeito",
+    reasonLabel: "Motivo",
+    advice: "Cuidado: não compartilhe senhas, dados pessoais nem dinheiro por meio dos links dele.",
+    reasons: {
+      phishing: "Possível phishing (tentativa de roubar dados ou senhas)",
+      malware: "Possível malware ou downloads nocivos",
+      scam: "Possível golpe ou fraude",
+      spam: "Spam ou conteúdo enganoso",
+      adult: "Conteúdo adulto sem aviso",
+      illegal: "Possíveis produtos ou atividades ilegais",
+      impersonation: "Possível falsificação de identidade de pessoa ou marca",
+    },
+  },
+};
+
+/** The wording for a flag; null when it has no stated reason. */
+export function suspiciousReasonLabel(
+  lang: SiteLang,
+  reason: string | null | undefined,
+  custom: string | null | undefined,
+): string | null {
+  if (reason === "other") return custom || null;
+  const reasons: Record<string, string> = SUSPICIOUS_COPY[lang].reasons;
+  return (reason && reasons[reason]) || null;
+}

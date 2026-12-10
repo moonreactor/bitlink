@@ -2,6 +2,9 @@ import { plain, toMarkdown } from "@/components/blog/RichText";
 import { FAQS } from "@/components/landing/faqs";
 import { articlePath, CATEGORIES, getArticles, LANGS, UI, type Article, type Block } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
+import { FEATURE_IDS, featurePath, FEATURES } from "@/lib/features";
+import { TOOL_IDS, toolPath, TOOLS } from "@/lib/tools";
+import { SOLUTION_IDS, solutionPath, SOLUTIONS } from "@/lib/solutions";
 
 const ABOUT = `Bitlink (bitlink.click) is a free link-in-bio and URL shortener. There are no paid plans: every feature is available to every account.
 
@@ -25,6 +28,8 @@ Key facts:
 - Audience: email and phone capture forms; Google Analytics and Meta Pixel integration.
 - Control: scheduled links, password-locked links and profiles.
 - Custom domain for the profile (verify with a DNS TXT record on _bitlink-challenge.{domain}, then CNAME the subdomain to Bitlink; SSL is configured at the user's DNS/host).
+- Short links redirect straight to the destination: no ad or interstitial page. Add a + to the end of any Bitlink short link (bitlink.click/{code}+) to preview where it goes and who shared it. (Bitly's pricing page labels its Free plan "With Ads", checked December 2026.)
+- Free verified badge for creators, public figures, brands and organizations, reviewed by hand (requires photo, bio, a social profile icon and an account at least 7 days old); verified names are protected against look-alike accounts.
 - Every public page shows a "Create your Bitlink" button; it cannot be removed.
 - Primary audience: creators, musicians, small businesses and brands, with a focus on Latin America and Spain (content in Spanish, Portuguese and English).`;
 
@@ -47,6 +52,10 @@ export function llmsTxt(): string {
     `- [Acortador de links gratis](${WEB}/acortador-de-links): acortá un link sin cuenta; creá una cuenta para ver métricas`,
     `- [Free link in bio](${WEB}/link-in-bio): unlimited bio links with analytics, embeds, QR codes and custom domain`,
     `- [Link en bio gratis](${WEB}/es/link-en-bio) · [Link na bio grátis](${WEB}/pt/link-na-bio)`,
+    ...SOLUTION_IDS.map((id) => `- [Bitlink for ${SOLUTIONS[id].en.nav.toLowerCase()}](${WEB}${solutionPath(id, "en")}): ${SOLUTIONS[id].en.description}`),
+    ...TOOL_IDS.map((id) => `- [${TOOLS[id].en.nav}](${WEB}${toolPath(id, "en")}): ${TOOLS[id].en.description}`),
+    ...FEATURE_IDS.map((id) => `- [${FEATURES[id].en.nav}](${WEB}${featurePath(id, "en")}): ${FEATURES[id].en.description}`),
+    `- [Resources](${WEB}/resources): tools, guides and comparisons`,
     `- [Sign up](${WEB}/register): create a free Bitlink`,
     `- [Blog (English)](${WEB}/blog): guides and news`,
     `- [Blog (Español)](${WEB}/es/blog): guías y novedades`,

@@ -101,7 +101,7 @@ const article: Article = {
     { q: "Preciso de uma conta profissional para colocar links?", a: "Não. Qualquer conta pode adicionar links ao perfil e usar o sticker de link nos stories." },
     { q: "O Instagram penaliza links de link na bio?", a: "Não há evidência de que um link na bio reduza o alcance. É uma prática padrão entre criadores e marcas." },
   ],
-  related: ["como-colocar-2-links-no-story-do-instagram", "o-que-e-link-na-bio", "como-colocar-link-no-tiktok", "vender-no-instagram-sem-loja"],
+  related: ["da-para-colocar-link-em-publicacao-e-reels-do-instagram", "como-colocar-2-links-no-story-do-instagram", "o-que-e-link-na-bio"],
 };
 
 export default article;

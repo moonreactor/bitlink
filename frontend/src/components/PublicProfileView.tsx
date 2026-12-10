@@ -12,14 +12,15 @@ import { fontStack, googleFontsHref } from "@/lib/fonts";
 import { buildLinkBlocks } from "@/lib/linkBlocks";
 import { animationClass } from "@/lib/linkAnimations";
 import { brandColor, brandFromPlatform, detectSocialBrand } from "@/lib/socialBrands";
-import { buttonRadius, resolveSocialIconColor } from "@/lib/themes";
+import { buttonCss, pageBackground, resolveSocialIconColor } from "@/lib/themes";
 import { PROFILE_COPY, type ProfileCopy } from "@/lib/i18n/profile-copy";
 import { LANG_LABEL } from "@/lib/i18n/site";
 import { useSiteLang } from "@/lib/i18n/useSiteLang";
 import { sharePage } from "@/lib/share";
 import { ReportDialog } from "@/components/ReportDialog";
 import { REPORT_COPY } from "@/lib/i18n/report-copy";
-import type { PublicDirectoryItem, PublicLink, PublicProfile, SocialIconStyle } from "@/lib/types";
+import { SUSPICIOUS_COPY, suspiciousReasonLabel } from "@/lib/suspicious";
+import type { ButtonVariant, PublicDirectoryItem, PublicLink, PublicProfile, SocialIconStyle, Theme } from "@/lib/types";
 
 function visitorId() {
   if (typeof window === "undefined") return undefined;
@@ -36,10 +37,16 @@ export function PublicProfileView({
   initial,
   username,
   related = [],
+  preview = false,
+  themeOverride,
 }: {
   initial: PublicProfile;
   username: string;
   related?: PublicDirectoryItem[];
+  /** Owner preview (dashboard): renders inside a frame and never tracks, redirects or posts. */
+  preview?: boolean;
+  /** Unsaved theme edits to show instead of the stored one. */
+  themeOverride?: Theme;
 }) {
   const siteLang = useSiteLang();
   const lang = profileLang(initial.language, siteLang);
@@ -67,13 +74,16 @@ export function PublicProfileView({
       background_image: null as string | null,
       social_icon_style: "mono" as SocialIconStyle,
       social_icon_color: "#f8fafc",
+      background_gradient_to: null as string | null,
+      button_variant: "solid" as ButtonVariant,
     };
-    return { ...defaults, ...profile.theme_json };
-  }, [profile.theme_json]);
+    return { ...defaults, ...profile.theme_json, ...themeOverride };
+  }, [profile.theme_json, themeOverride]);
 
   useEffect(() => {
+    if (preview) return;
     if (initial.language) document.documentElement.lang = LANG_LABEL[initial.language].html;
-  }, [initial.language]);
+  }, [initial.language, preview]);
 
   useEffect(() => {
     if (!subscribeOpen) return;
@@ -97,6 +107,7 @@ export function PublicProfileView({
   }, [theme.font_family]);
 
   useEffect(() => {
+    if (preview) return;
     if (profile.redirect_url && !profile.is_locked) {
       window.location.href = profile.redirect_url;
       return;
@@ -104,7 +115,7 @@ export function PublicProfileView({
     if (!profile.is_locked) {
       publicApi.trackView(username, { referrer: document.referrer, visitor_id: visitorId() }).catch(() => {});
     }
-  }, [profile.is_locked, profile.redirect_url, username]);
+  }, [preview, profile.is_locked, profile.redirect_url, username]);
 
   async function unlockProfile(e: FormEvent) {
     e.preventDefault();
@@ -126,6 +137,7 @@ export function PublicProfileView({
 
   /** Regular links are real anchors; the click is only counted, never awaited. */
   function onLinkClick(linkId: string, platform?: string) {
+    if (preview) return;
     publicApi
       .click(username, linkId, { referrer: document.referrer, visitor_id: visitorId(), platform })
       .catch(() => {});
@@ -169,6 +181,10 @@ export function PublicProfileView({
       setSubMsg(t.addEmailOrPhone);
       return;
     }
+    if (preview) {
+      setSubMsg(t.thanks);
+      return;
+    }
     try {
       await publicApi.subscribe(username, body);
       setSubMsg(t.thanks);
@@ -183,24 +199,22 @@ export function PublicProfileView({
 
   return (
     <div
-      className="relative min-h-screen px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-10"
+      className={`relative px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-10 ${preview ? "min-h-full" : "min-h-screen"}`}
       style={{
-        backgroundColor: theme.background_color,
-        backgroundImage: theme.background_image ? `url(${theme.background_image})` : undefined,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
+        ...pageBackground(theme),
         color: theme.text_color,
         fontFamily: fontStack(theme.font_family),
       }}
     >
-      {!profile.is_locked && (
+      {!preview && !profile.is_locked && (
         <TrackingPixels
           googleAnalyticsId={profile.google_analytics_id}
           metaPixelId={profile.meta_pixel_id}
         />
       )}
 
-      {!profile.is_locked &&
+      {!preview &&
+        !profile.is_locked &&
         profile.background_music_enabled &&
         profile.background_music_video_id && (
           <BackgroundMusicPlayer videoId={profile.background_music_video_id} />
@@ -240,6 +254,7 @@ export function PublicProfileView({
             </svg>
           </button>
         </div>
+        {profile.is_suspicious && <SuspiciousWarning profile={profile} lang={lang} />}
         {profile.avatar_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -311,11 +326,7 @@ export function PublicProfileView({
             <button
               type="submit"
               className="w-full py-3 text-sm font-semibold"
-              style={{
-                background: theme.button_color,
-                color: theme.button_text_color,
-                borderRadius: buttonRadius(theme.button_style),
-              }}
+              style={buttonCss(theme)}
             >
               {t.unlock}
             </button>
@@ -368,11 +379,7 @@ export function PublicProfileView({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex w-full items-center gap-3 overflow-hidden px-3 py-3 text-left shadow-lg shadow-black/10 transition hover:scale-[1.01]"
-                    style={{
-                      background: theme.button_color,
-                      color: theme.button_text_color,
-                      borderRadius: buttonRadius(theme.button_style),
-                    }}
+                    style={buttonCss(theme)}
                   >
                     {product.thumbnail_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -406,11 +413,7 @@ export function PublicProfileView({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-bold shadow-lg shadow-black/10 transition hover:scale-[1.01]"
-                style={{
-                  background: theme.button_color,
-                  color: theme.button_text_color,
-                  borderRadius: buttonRadius(theme.button_style),
-                }}
+                style={buttonCss(theme)}
               >
                 <span aria-hidden>♡</span>
                 {profile.tip_jar_label && profile.tip_jar_label !== "Tip me" ? profile.tip_jar_label : t.tipDefault}
@@ -473,7 +476,11 @@ export function PublicProfileView({
         <div className="pointer-events-auto mx-auto w-full max-w-md">
           <a
             href={`/register?ref=${encodeURIComponent(username)}`}
-            onClick={() => {
+            onClick={(e) => {
+              if (preview) {
+                e.preventDefault();
+                return;
+              }
               try {
                 localStorage.setItem("bitlink_ref", username);
               } catch {
@@ -598,11 +605,7 @@ function ProfileLinkItem({
   onPreview,
 }: {
   link: PublicLink;
-  theme: {
-    button_color: string;
-    button_text_color: string;
-    button_style: string;
-  };
+  theme: Parameters<typeof buttonCss>[0];
   compact?: boolean;
   t: ProfileCopy;
   onClick: (id: string, platform?: string) => void;
@@ -667,11 +670,7 @@ function ProfileLinkItem({
         ? "min-h-[72px] px-4 py-4 text-base ring-2 ring-white/55"
         : "px-4 py-3 text-sm"
   }`;
-  const style = {
-    background: theme.button_color,
-    color: theme.button_text_color,
-    borderRadius: buttonRadius(theme.button_style),
-  };
+  const style = buttonCss(theme);
   const content = (
     <>
       <LinkVisual
@@ -764,5 +763,35 @@ function AboutAccount({
         )}
       </div>
     </details>
+  );
+}
+
+/** Solid colors on purpose: the warning must stay legible on any owner theme. */
+function SuspiciousWarning({ profile, lang }: { profile: PublicProfile; lang: keyof typeof SUSPICIOUS_COPY }) {
+  const copy = SUSPICIOUS_COPY[lang];
+  const reason = suspiciousReasonLabel(lang, profile.suspicious_reason, profile.suspicious_reason_text);
+  return (
+    <div role="alert" className="mb-6 w-full rounded-2xl bg-red-600 p-4 text-sm text-white shadow-lg">
+      <div className="flex items-start gap-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden className="mt-0.5 shrink-0">
+          <path
+            d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <div className="min-w-0 break-words">
+          <p className="font-semibold">{copy.title}</p>
+          {reason && (
+            <p className="mt-1">
+              <span className="font-semibold">{copy.reasonLabel}:</span> {reason}
+            </p>
+          )}
+          <p className="mt-1 text-white/90">{copy.advice}</p>
+        </div>
+      </div>
+    </div>
   );
 }

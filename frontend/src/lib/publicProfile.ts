@@ -7,6 +7,11 @@ export const API =
 
 export const RESERVED = new Set([
   "blog",
+  "solutions",
+  "qr-code-generator",
+  "utm-builder",
+  "features",
+  "resources",
   "dashboard",
   "login",
   "register",

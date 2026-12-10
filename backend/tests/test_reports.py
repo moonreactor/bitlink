@@ -134,3 +134,38 @@ def test_superadmin_flags_profile_and_owner_sees_it(client, db):
     client.patch(f"/api/v1/admin/users/{uid}", json={"is_suspicious": False}, headers=admin)
     mine = client.get("/api/v1/me/profile", headers=alice).json()
     assert mine["is_suspicious"] is False and mine["suspicious_note"] is None
+
+
+def test_visitors_see_why_a_profile_was_flagged(client, db):
+    alice = register(client, "alice")
+    admin = _admin(client, db)
+    uid = client.get("/api/v1/auth/me", headers=alice).json()["id"]
+    url = f"/api/v1/admin/users/{uid}"
+
+    assert client.get("/api/v1/public/alice").json()["is_suspicious"] is False
+
+    # "other" is meaningless without the custom text.
+    res = client.patch(url, json={"is_suspicious": True, "suspicious_reason": "other"}, headers=admin)
+    assert res.status_code == 400
+
+    client.patch(
+        url,
+        json={"is_suspicious": True, "suspicious_reason": "phishing", "suspicious_note": "private"},
+        headers=admin,
+    )
+    public = client.get("/api/v1/public/alice").json()
+    assert public["is_suspicious"] is True and public["suspicious_reason"] == "phishing"
+    assert "suspicious_note" not in public
+
+    # The reason can be changed while flagged.
+    client.patch(
+        url,
+        json={"is_suspicious": True, "suspicious_reason": "other", "suspicious_reason_text": " Fake raffle "},
+        headers=admin,
+    )
+    public = client.get("/api/v1/public/alice").json()
+    assert public["suspicious_reason"] == "other" and public["suspicious_reason_text"] == "Fake raffle"
+
+    client.patch(url, json={"is_suspicious": False}, headers=admin)
+    public = client.get("/api/v1/public/alice").json()
+    assert public["is_suspicious"] is False and public["suspicious_reason_text"] is None

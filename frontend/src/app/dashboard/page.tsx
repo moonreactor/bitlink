@@ -1,5 +1,6 @@
 "use client";
 
+import { countryLabel, GEO_CREDIT } from "@/lib/countries";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { QuickAddLink } from "@/components/dashboard/QuickAddLink";
@@ -7,7 +8,7 @@ import { SetupChecklist, type SetupStep } from "@/components/dashboard/SetupChec
 import { useToast } from "@/components/Toast";
 import { analyticsApi, linksApi, profileApi } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
-import { displayPageUrl, hasSharedPage, sharePage } from "@/lib/share";
+import { displayPageUrl, hasSharedPage, publicPageUrl, sharePage } from "@/lib/share";
 import type { AnalyticsSummary, LinkItem, Profile, Subscriber } from "@/lib/types";
 
 const PLATFORM_LABELS: Record<string, string> = {
@@ -200,9 +201,7 @@ export default function DashboardOverviewPage() {
           <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {profile ? `Hi, ${profile.display_name.split(" ")[0]}` : "Your page"}
           </h1>
-          <p className="mt-1 truncate text-sm text-meetup-muted">
-            {profile ? displayPageUrl(profile.username) : "Loading…"}
-          </p>
+          {!profile && <p className="mt-1 text-sm text-meetup-muted">Loading…</p>}
         </div>
         <div className="hidden flex-wrap gap-2 sm:flex">
           <Link href="/dashboard/links?add=1" className="mu-btn-primary">
@@ -213,6 +212,8 @@ export default function DashboardOverviewPage() {
           </Link>
         </div>
       </div>
+
+      {profile && <PageLinkCard username={profile.username} onShare={onShare} />}
 
       {links !== null && !hasLinks && (
         <section className="mu-dash-block !border-b-0 !pb-0">
@@ -294,7 +295,7 @@ export default function DashboardOverviewPage() {
       )}
 
       {showAnalytics && (tab === "overview" || tab === "clicks") && (
-        <DailyChart daily={stats?.daily || []} loading={loading} />
+        <DailyChart daily={stats?.daily || []} loading={loading} range={range} />
       )}
 
       {showAnalytics && (tab === "overview" || tab === "clicks") && (
@@ -362,7 +363,12 @@ export default function DashboardOverviewPage() {
           />
           <Breakdown
             title="Countries"
-            rows={(stats?.countries || []).map((d) => [d.country, d.count])}
+            rows={(stats?.countries || []).map((d) => [countryLabel(d.country), d.count])}
+            footer={
+              <a href={GEO_CREDIT.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {GEO_CREDIT.label}
+              </a>
+            }
           />
         </div>
       )}
@@ -425,14 +431,64 @@ function StatCard({
   );
 }
 
+const RANGE_DAYS: Record<RangeKey, number | null> = { "7d": 7, "30d": 30, "90d": 90, all: null };
+
+/** One entry per day of the range (days without visits are zero), oldest first. */
+function fillDays(
+  daily: { date: string; views: number; clicks: number }[],
+  range: RangeKey,
+): { date: string; views: number; clicks: number }[] {
+  const byDate = new Map(daily.map((d) => [d.date.slice(0, 10), d]));
+  const today = new Date();
+  today.setUTCHours(0, 0, 0, 0);
+  let days = RANGE_DAYS[range];
+  if (days === null) {
+    const first = daily.map((d) => d.date.slice(0, 10)).sort()[0];
+    if (!first) return [];
+    days = Math.min(365, Math.round((today.getTime() - Date.parse(first)) / 86_400_000) + 1);
+  }
+  const out = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(today);
+    d.setUTCDate(d.getUTCDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    out.push(byDate.get(key) ?? { date: key, views: 0, clicks: 0 });
+  }
+  return out;
+}
+
+function shortDate(iso: string) {
+  return new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** Every `every`-th day plus the last one, skipping any that would crowd the last label. */
+function showDateLabel(i: number, count: number, every: number) {
+  const last = count - 1;
+  if (i === last) return true;
+  return i % every === 0 && last - i >= every / 2;
+}
+
 function DailyChart({
   daily,
   loading,
+  range,
 }: {
   daily: { date: string; views: number; clicks: number }[];
   loading: boolean;
+  range: RangeKey;
 }) {
-  const max = Math.max(...daily.map((d) => Math.max(d.views, d.clicks)), 1);
+  const days = useMemo(() => fillDays(daily, range), [daily, range]);
+  const [picked, setPicked] = useState<number | null>(null);
+  useEffect(() => setPicked(null), [range]);
+  const max = Math.max(...days.map((d) => Math.max(d.views, d.clicks)), 1);
+  const hasData = daily.some((d) => d.views > 0 || d.clicks > 0);
+  // ~5 evenly spaced date labels whatever the range.
+  const labelEvery = Math.max(1, Math.ceil(days.length / 5));
+  const focus = picked !== null ? days[picked] : null;
 
   return (
     <section className="mu-dash-block">
@@ -448,42 +504,109 @@ function DailyChart({
         </div>
       </div>
       {loading ? (
-        <p className="mt-8 text-center text-sm text-meetup-muted">Loading…</p>
-      ) : daily.length === 0 ? (
+        <div className="mt-6 h-36 animate-pulse rounded-xl bg-mist" aria-busy="true" />
+      ) : !hasData ? (
         <p className="mt-8 text-center text-sm text-meetup-muted">No activity in this range yet.</p>
       ) : (
-        <div className="mt-6 flex h-40 items-end gap-1 overflow-x-auto pb-6 sm:gap-1.5">
-          {daily.map((d) => {
-            const viewsH = Math.max(4, Math.round((d.views / max) * 100));
-            const clicksH = Math.max(d.clicks > 0 ? 4 : 0, Math.round((d.clicks / max) * 100));
-            const label = d.date.slice(5);
-            return (
-              <div key={d.date} className="group flex min-w-[18px] flex-1 flex-col items-center gap-1">
-                <div className="flex h-28 w-full items-end justify-center gap-0.5">
-                  <div
-                    className="w-[45%] rounded-t bg-meetup-purple/80"
-                    style={{ height: `${viewsH}%` }}
-                    title={`${d.date}: ${d.views} views`}
-                  />
-                  <div
-                    className="w-[45%] rounded-t bg-meetup-pink/80"
-                    style={{ height: `${clicksH}%` }}
-                    title={`${d.date}: ${d.clicks} clicks`}
-                  />
-                </div>
-                <span className="rotate-[-45deg] text-[9px] tabular-nums text-meetup-muted sm:text-[10px]">
-                  {label}
-                </span>
-              </div>
-            );
-          })}
+        <div className="mt-4">
+          <p className="h-5 text-sm text-meetup-muted" aria-live="polite">
+            {focus ? (
+              <>
+                <span className="font-semibold text-ink">{shortDate(focus.date)}</span> · {focus.views} views ·{" "}
+                {focus.clicks} clicks
+              </>
+            ) : (
+              "Tap a day to see its numbers"
+            )}
+          </p>
+          <div
+            className={`mt-3 flex h-32 items-end ${days.length > 45 ? "gap-px" : "gap-[3px]"}`}
+            onMouseLeave={() => setPicked(null)}
+          >
+            {days.map((d, i) => {
+              const viewsH = d.views ? Math.max(3, Math.round((d.views / max) * 100)) : 0;
+              const clicksH = d.clicks ? Math.max(3, Math.round((d.clicks / max) * 100)) : 0;
+              const active = picked === i;
+              return (
+                <button
+                  key={d.date}
+                  type="button"
+                  onClick={() => setPicked(active ? null : i)}
+                  onMouseEnter={() => setPicked(i)}
+                  aria-label={`${shortDate(d.date)}: ${d.views} views, ${d.clicks} clicks`}
+                  className={`flex h-full min-w-0 flex-1 items-end justify-center gap-px rounded-sm transition ${
+                    active ? "bg-meetup-lavender" : picked !== null ? "opacity-60" : ""
+                  }`}
+                >
+                  <span className="w-1/2 rounded-t-sm bg-meetup-purple/85" style={{ height: `${viewsH}%` }} />
+                  <span className="w-1/2 rounded-t-sm bg-meetup-pink/85" style={{ height: `${clicksH}%` }} />
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-1.5 flex border-t border-meetup-border pt-1.5">
+            {days.map((d, i) => (
+              <span key={d.date} className="relative min-w-0 flex-1">
+                {showDateLabel(i, days.length, labelEvery) && (
+                  <span
+                    className={`absolute top-0 whitespace-nowrap text-[10px] tabular-nums text-meetup-muted ${
+                      i === days.length - 1 ? "right-0" : "left-0"
+                    }`}
+                  >
+                    {shortDate(d.date)}
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
+          <div className="h-4" />
         </div>
       )}
     </section>
   );
 }
 
-function Breakdown({ title, rows }: { title: string; rows: [string, number][] }) {
+function PageLinkCard({ username, onShare }: { username: string; onShare: () => void }) {
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(publicPageUrl(username));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      onShare();
+    }
+  }
+  return (
+    <div className="flex items-center gap-2 rounded-2xl border border-meetup-border bg-white p-2 pl-4">
+      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden title="Live" />
+      <a
+        href={`/${username}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="min-w-0 flex-1 truncate text-sm font-semibold text-ink hover:underline"
+      >
+        {displayPageUrl(username)}
+      </a>
+      <button type="button" onClick={copy} className="mu-btn-ghost min-h-[40px] shrink-0 !px-3.5">
+        {copied ? "Copied ✓" : "Copy"}
+      </button>
+      <button type="button" onClick={onShare} className="mu-btn-primary min-h-[40px] shrink-0 !px-4">
+        Share
+      </button>
+    </div>
+  );
+}
+
+function Breakdown({
+  title,
+  rows,
+  footer,
+}: {
+  title: string;
+  rows: [string, number][];
+  footer?: React.ReactNode;
+}) {
   return (
     <section className="space-y-4">
       <h2 className="mu-dash-h2">{title}</h2>
@@ -505,6 +628,7 @@ function Breakdown({ title, rows }: { title: string; rows: [string, number][] })
           );
         })}
       </ul>
+      {footer && rows.length > 0 && <p className="text-[11px] text-meetup-muted/80">{footer}</p>}
     </section>
   );
 }
