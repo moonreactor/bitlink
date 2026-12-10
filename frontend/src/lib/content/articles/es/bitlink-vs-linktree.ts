@@ -107,7 +107,7 @@ const article: Article = {
     { q: "¿Bitlink cobra comisión por mis ventas?", a: "No. Los productos enlazan a tu propio checkout y Bitlink cobra 0%." },
     { q: "¿Puedo pasar mi Linktree actual a Bitlink?", a: "Sí, copiando tus links. Lleva unos 10 minutos y no perdés seguidores: solo cambia el link de tu bio." },
   ],
-  related: ["alternativas-gratis-a-linktree", "acortador-de-links-gratis-sin-limite", "que-es-un-link-en-bio"],
+  related: ["mejores-alternativas-a-linktree-2027", "alternativas-gratis-a-linktree", "acortador-de-links-gratis-sin-limite"],
 };
 
 export default article;

@@ -99,7 +99,7 @@ const article: Article = {
     { q: "Will I lose followers if I change my link in bio?", a: "No. Only the link on your profile changes; your followers stay the same. Also update QR codes and email signatures." },
     { q: "Does Bitlink have an app?", a: "Bitlink works in the browser, on phone and desktop, with nothing to install." },
   ],
-  related: ["free-url-shortener-no-limits", "bitlink-vs-linktree", "what-is-a-link-in-bio"],
+  related: ["best-linktree-alternatives-2027", "free-url-shortener-no-limits", "bitlink-vs-linktree"],
 };
 
 export default article;

@@ -2,7 +2,10 @@ import Link from "next/link";
 import { BitlinkLogo } from "@/components/BitlinkLogo";
 import { LANDING } from "@/lib/i18n/landing-copy";
 import { REPORT_COPY } from "@/lib/i18n/report-copy";
+import { SOLUTION_IDS, solutionPath, SOLUTIONS } from "@/lib/solutions";
 import { aboutPath, homePath, linkInBioPath, shortenerPath, type SiteLang } from "@/lib/i18n/site";
+
+const SOLUTIONS_TITLE: Record<SiteLang, string> = { en: "Solutions", es: "Soluciones", pt: "Soluções" };
 
 type Column = { title: string; links: { href: string; label: string }[] };
 
@@ -100,7 +103,7 @@ export function SiteFooter({ lang = "en" }: { lang?: SiteLang }) {
   const f = LANDING[lang].footer;
   return (
     <footer className="bg-[#1a1a1a] px-5 py-12 text-white md:px-8">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
         <div>
           <BitlinkLogo onDark height={26} href={homePath(lang)} />
           <p className="mt-4 max-w-xs text-sm text-white/55">{f.tagline}</p>
@@ -113,7 +116,13 @@ export function SiteFooter({ lang = "en" }: { lang?: SiteLang }) {
             Instagram · @bitlink.click
           </a>
         </div>
-        {columns(lang).map((col) => (
+        {[
+          ...columns(lang),
+          {
+            title: SOLUTIONS_TITLE[lang],
+            links: SOLUTION_IDS.map((id) => ({ href: solutionPath(id, lang), label: SOLUTIONS[id][lang].nav })),
+          },
+        ].map((col) => (
           <nav key={col.title} aria-label={col.title}>
             <p className="text-xs font-bold uppercase tracking-wider text-white/40">{col.title}</p>
             <ul className="mt-3 space-y-2">

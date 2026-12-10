@@ -81,7 +81,7 @@ const article: Article = {
       type: "p",
       text: "Bitlink shows how many clicks each product gets. Sales show up in your payment platform. To attribute each sale to a channel, add Google Analytics or Meta Pixel to your page from Settings and use [UTMs](/blog/what-are-utm-parameters) on your payment links.",
     },
-    { type: "cta", title: "Sell from your link in bio", text: "Product cards with your own checkout. 0% commission." },
+    { type: "cta", title: "Sell from your link in bio", text: "Product cards with your own checkout. 0% commission.", href: "/solutions/online-shops", label: "Bitlink for online shops" },
   ],
   faqs: [
     { q: "Does Bitlink take a commission on each sale?", a: "No. Payment happens on your platform (Stripe, PayPal, Mercado Pago, etc.) and the money goes straight to your account." },

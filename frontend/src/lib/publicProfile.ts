@@ -7,6 +7,7 @@ export const API =
 
 export const RESERVED = new Set([
   "blog",
+  "solutions",
   "dashboard",
   "login",
   "register",

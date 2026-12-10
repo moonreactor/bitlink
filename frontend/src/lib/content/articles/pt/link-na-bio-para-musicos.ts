@@ -76,7 +76,7 @@ const article: Article = {
       ],
     },
     { type: "p", text: "Mais ideias em [métricas do seu link na bio](/pt/blog/metricas-link-na-bio)." },
-    { type: "cta", title: "Sua página de artista, de graça", text: "Player, ingressos, merch e newsletter em um único link." },
+    { type: "cta", title: "Sua página de artista, de graça", text: "Player, ingressos, merch e newsletter em um único link.", href: "/pt/solucoes/musicos", label: "Bitlink para músicos" },
   ],
   faqs: [
     { q: "Posso colocar um player do Spotify no meu link na bio?", a: "Sim. No Bitlink você cola o link do Spotify ou do YouTube e ele é exibido como player dentro da sua página." },

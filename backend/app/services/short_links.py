@@ -17,6 +17,7 @@ RESERVED_CODES = {
     "acortador-de-links",
     "url-shortener",
     "link-in-bio",
+    "solutions",
     "admin",
     "api",
     "appearance",

@@ -31,6 +31,7 @@ import bitlyAds from "./why-do-bitly-links-show-ads";
 import linkPreview from "./how-to-check-where-a-short-link-goes";
 import verifiedBadge from "./verified-badge-on-bitlink";
 import instagramLinks from "./can-you-add-links-to-instagram-captions-and-reels";
+import bestLinktree2027 from "./best-linktree-alternatives-2027";
 
 export const ARTICLES_EN: Article[] = [
   introducingBitlink,
@@ -64,4 +65,5 @@ export const ARTICLES_EN: Article[] = [
   linkPreview,
   verifiedBadge,
   instagramLinks,
+  bestLinktree2027,
 ];

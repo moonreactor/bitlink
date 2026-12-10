@@ -96,7 +96,7 @@ const article: Article = {
       ],
     },
     { type: "p", text: "More ideas in [link in bio for musicians](/blog/link-in-bio-for-musicians)." },
-    { type: "cta", title: "Your music smart link, free", text: "Paste your Spotify link and get a card with every platform and a preview." },
+    { type: "cta", title: "Your music smart link, free", text: "Paste your Spotify link and get a card with every platform and a preview.", href: "/solutions/musicians", label: "Bitlink for musicians" },
   ],
   faqs: [
     { q: "What is a music smart link?", a: "A single link that opens a song or album in each fan's platform (Spotify, Apple Music, YouTube Music, Deezer…). On Bitlink you create one for free by pasting the song link into your link in bio." },

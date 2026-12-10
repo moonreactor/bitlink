@@ -2,6 +2,7 @@ import { plain, toMarkdown } from "@/components/blog/RichText";
 import { FAQS } from "@/components/landing/faqs";
 import { articlePath, CATEGORIES, getArticles, LANGS, UI, type Article, type Block } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
+import { SOLUTION_IDS, solutionPath, SOLUTIONS } from "@/lib/solutions";
 
 const ABOUT = `Bitlink (bitlink.click) is a free link-in-bio and URL shortener. There are no paid plans: every feature is available to every account.
 
@@ -49,6 +50,7 @@ export function llmsTxt(): string {
     `- [Acortador de links gratis](${WEB}/acortador-de-links): acortá un link sin cuenta; creá una cuenta para ver métricas`,
     `- [Free link in bio](${WEB}/link-in-bio): unlimited bio links with analytics, embeds, QR codes and custom domain`,
     `- [Link en bio gratis](${WEB}/es/link-en-bio) · [Link na bio grátis](${WEB}/pt/link-na-bio)`,
+    ...SOLUTION_IDS.map((id) => `- [Bitlink for ${SOLUTIONS[id].en.nav.toLowerCase()}](${WEB}${solutionPath(id, "en")}): ${SOLUTIONS[id].en.description}`),
     `- [Sign up](${WEB}/register): create a free Bitlink`,
     `- [Blog (English)](${WEB}/blog): guides and news`,
     `- [Blog (Español)](${WEB}/es/blog): guías y novedades`,

@@ -76,6 +76,7 @@ class RegisterRequest(BaseModel):
             "pt",
             "directory",
             "report",
+            "solutions",
         }
         if v in reserved:
             raise ValueError("This username is reserved. Please choose another.")

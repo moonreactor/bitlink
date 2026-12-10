@@ -99,7 +99,7 @@ const article: Article = {
     { q: "¿Pierdo seguidores al cambiar de link en bio?", a: "No. Solo cambia el link de tu perfil; tus seguidores siguen igual. Actualizá también QR y firmas de email." },
     { q: "¿Bitlink tiene app?", a: "Bitlink funciona desde el navegador, en el celular y en la computadora, sin instalar nada." },
   ],
-  related: ["acortador-de-links-gratis-sin-limite", "bitlink-vs-linktree", "que-es-un-link-en-bio"],
+  related: ["mejores-alternativas-a-linktree-2027", "acortador-de-links-gratis-sin-limite", "bitlink-vs-linktree"],
 };
 
 export default article;

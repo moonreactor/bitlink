@@ -69,7 +69,7 @@ const article: Article = {
       type: "p",
       text: "Cada escaneo es un clic en el link corto: ves cuántos escaneos hubo por día, desde qué ubicación y desde qué tipo de dispositivo. Si la vidriera trae muchos escaneos fuera de horario, sumá un botón de pedido online bien arriba. Más en [código QR editable](/es/blog/codigo-qr-editable).",
     },
-    { type: "cta", title: "Tu menú QR, gratis", text: "Carta, reservas y delivery en una página, con QR editable." },
+    { type: "cta", title: "Tu menú QR, gratis", text: "Carta, reservas y delivery en una página, con QR editable.", href: "/es/soluciones/restaurantes", label: "Bitlink para restaurantes" },
   ],
   faqs: [
     { q: "¿Es mejor un PDF o una página para el menú QR?", a: "Una página: carga más rápido en el celular, se lee mejor y la podés actualizar sin generar un archivo nuevo." },
