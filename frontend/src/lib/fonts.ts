@@ -18,6 +18,16 @@ export const PROFILE_FONTS = [
     google: "Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700",
   },
   {
+    id: "Playfair Display",
+    stack: '"Playfair Display", Georgia, serif',
+    google: "Playfair+Display:wght@400;600;700",
+  },
+  {
+    id: "Space Mono",
+    stack: '"Space Mono", ui-monospace, monospace',
+    google: "Space+Mono:wght@400;700",
+  },
+  {
     id: "IBM Plex Sans",
     stack: '"IBM Plex Sans", system-ui, sans-serif',
     google: "IBM+Plex+Sans:wght@400;500;600;700",

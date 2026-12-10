@@ -76,9 +76,41 @@ export function MediaUploadField({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={value} alt="" className="h-14 w-14 rounded-xl object-cover ring-1 ring-ink/10" />
         ) : (
-          <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-dashed border-meetup-border text-[10px] text-meetup-muted">
-            Preview
-          </div>
+          <button
+            type="button"
+            disabled={uploading}
+            onClick={() => inputRef.current?.click()}
+            aria-label={`Upload ${label.toLowerCase()}`}
+            title="Upload image"
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-dashed border-meetup-border text-meetup-muted transition hover:border-meetup-purple/50 hover:text-meetup-purple disabled:opacity-60"
+          >
+            {uploading ? (
+              <span className="h-5 w-5 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />
+            ) : (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path
+                  d="M21 14v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h7"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="m3 16 4.6-4.6a1.5 1.5 0 0 1 2.1 0L16 17.7M14 15.7l1.6-1.6a1.5 1.5 0 0 1 2.1 0L21 17.4"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M18 2v7m0-7-2.5 2.5M18 2l2.5 2.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
+          </button>
         )}
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap gap-2">

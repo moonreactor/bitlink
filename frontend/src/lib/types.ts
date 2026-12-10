@@ -15,7 +15,13 @@ export type Theme = {
   social_icon_style: SocialIconStyle;
   /** Used when social_icon_style is mono */
   social_icon_color: string;
+  /** Second color: background becomes a gradient from background_color to this. */
+  background_gradient_to?: string | null;
+  button_variant?: ButtonVariant;
 };
+
+/** solid = filled; outline = border + text in button_color; glass = translucent blur; hard = offset shadow. */
+export type ButtonVariant = "solid" | "outline" | "glass" | "hard";
 
 export type LinkType = "url" | "youtube" | "spotify" | "header" | "contact" | "release";
 

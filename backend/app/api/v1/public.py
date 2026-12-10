@@ -29,18 +29,28 @@ from app.services.youtube import extract_youtube_video_id
 router = APIRouter(prefix="/public", tags=["public"])
 
 
+def _profile_query(db: Session):
+    return db.query(Profile).options(
+        joinedload(Profile.links),
+        selectinload(Profile.sections),
+        joinedload(Profile.products),
+    )
+
+
+def load_profile_for_user(db: Session, user_id) -> Profile:
+    profile = _profile_query(db).filter(Profile.user_id == user_id).first()
+    if profile is None:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    return profile
+
+
 def _verified_domain(profile: Profile) -> str | None:
     return profile.custom_domain if profile.custom_domain and profile.custom_domain_verified else None
 
 
 def _get_profile(db: Session, username: str) -> Profile:
     profile = (
-        db.query(Profile)
-        .options(
-            joinedload(Profile.links),
-            selectinload(Profile.sections),
-            joinedload(Profile.products),
-        )
+        _profile_query(db)
         .filter(Profile.username == username.lower())
         .first()
     )
@@ -173,11 +183,15 @@ def get_public_profile(
     db: Session = Depends(get_db),
 ) -> PublicProfileOut:
     profile = _get_profile(db, username)
-    is_locked = bool(profile.profile_password_hash)
     unlocked = False
-    if is_locked and unlock_token:
+    if profile.profile_password_hash and unlock_token:
         unlocked = verify_password(unlock_token, profile.profile_password_hash)
+    return build_public_profile(profile, unlocked=unlocked)
 
+
+def build_public_profile(profile: Profile, *, unlocked: bool = False) -> PublicProfileOut:
+    """What visitors see; `unlocked=True` skips the password gate (owner preview)."""
+    is_locked = bool(profile.profile_password_hash)
     if is_locked and not unlocked:
         return PublicProfileOut(
             username=profile.username,

@@ -7,7 +7,9 @@ from app.core.security import hash_password
 from app.db.session import get_db
 from app.models.profile import Profile
 from app.models.user import User
-from app.schemas.profile import ProfileOut, ProfileUpdate
+from app.api.v1.public import build_public_profile, load_profile_for_user
+from app.schemas.profile import ProfileOut, ProfileUpdate, sanitize_theme
+from app.schemas.public import PublicProfileOut
 from app.services.qr import generate_profile_qr
 from app.services.identity import (
     alert_owner,
@@ -78,6 +80,15 @@ def get_profile(
     db: Session = Depends(get_db),
 ) -> ProfileOut:
     return _profile_out(get_user_profile(db, current_user))
+
+
+@router.get("/profile/preview", response_model=PublicProfileOut)
+def get_profile_preview(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> PublicProfileOut:
+    """The public page exactly as visitors see it, without the password gate."""
+    return build_public_profile(load_profile_for_user(db, current_user.id), unlocked=True)
 
 
 @router.patch("/profile", response_model=ProfileOut)
@@ -170,7 +181,7 @@ def update_profile(
         theme = data["theme_json"]
         if hasattr(theme, "model_dump"):
             theme = theme.model_dump()
-        profile.theme_json = theme
+        profile.theme_json = sanitize_theme(theme)
 
     if data.get("clear_profile_password"):
         profile.profile_password_hash = None

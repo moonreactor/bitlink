@@ -305,6 +305,8 @@ export const verificationApi = {
 
 export const profileApi = {
   get: (token: string) => request<Profile>("/me/profile", {}, token),
+  /** The public page as visitors see it (password gate skipped for the owner). */
+  preview: (token: string) => request<PublicProfile>("/me/profile/preview", {}, token),
   update: (token: string, body: Record<string, unknown>) =>
     request<Profile>("/me/profile", { method: "PATCH", body: JSON.stringify(body) }, token),
   qrUrl: () => `${BROWSER_API}/api/v1/me/qr`,

@@ -14,6 +14,7 @@ export default async function OgImage({ params }: { params: Promise<{ username: 
 
   const theme = (profile?.theme_json || {}) as Record<string, string>;
   const bg = theme.background_color || "#0f172a";
+  const gradTo = /^#[0-9a-f]{6}$/i.test(theme.background_gradient_to || "") ? theme.background_gradient_to : null;
   const fg = theme.text_color || "#f8fafc";
   const name = profile?.display_name || "Bitlink";
   const bio = profile && !profile.is_locked ? profile.bio : null;
@@ -30,7 +31,7 @@ export default async function OgImage({ params }: { params: Promise<{ username: 
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: bg,
+          background: gradTo ? `linear-gradient(160deg, ${bg}, ${gradTo})` : bg,
           color: fg,
           fontFamily: "sans-serif",
           padding: 64,
