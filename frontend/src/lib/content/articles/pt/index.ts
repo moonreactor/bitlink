@@ -30,6 +30,8 @@ import previaLink from "./como-saber-para-onde-um-link-curto-leva";
 import seloVerificado from "./selo-de-verificado-no-bitlink";
 import linksInstagram from "./da-para-colocar-link-em-publicacao-e-reels-do-instagram";
 import melhoresLinktree2027 from "./melhores-alternativas-ao-linktree-2027";
+import bitlinkVsTinyurl from "./bitlink-vs-tinyurl";
+import bitlinkVsCuttly from "./bitlink-vs-cuttly";
 
 export const ARTICLES_PT: Article[] = [
   lancamentoBitlink,
@@ -63,4 +65,6 @@ export const ARTICLES_PT: Article[] = [
   seloVerificado,
   linksInstagram,
   melhoresLinktree2027,
+  bitlinkVsTinyurl,
+  bitlinkVsCuttly,
 ];

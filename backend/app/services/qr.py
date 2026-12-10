@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 
 import qrcode
 from PIL import Image, ImageDraw
-from qrcode.constants import ERROR_CORRECT_H
+from qrcode.constants import ERROR_CORRECT_H, ERROR_CORRECT_M
 from qrcode.image.pil import PilImage
 from qrcode.image.svg import SvgPathImage
 
@@ -152,4 +152,21 @@ def generate_profile_qr(
 
     buf = io.BytesIO()
     img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def generate_data_qr(data: str, *, fill_color: str, back_color: str, fmt: str = "png") -> bytes:
+    """Plain QR for any content (public QR tool): no logo, no badge, nothing stored."""
+    qr = qrcode.QRCode(version=None, box_size=12, border=2, error_correction=ERROR_CORRECT_M)
+    qr.add_data(data)
+    qr.make(fit=True)
+    buf = io.BytesIO()
+    if fmt == "svg":
+        # SvgPathImage ignores colors, so paint the path and add the background ourselves.
+        qr.make_image(image_factory=SvgPathImage).save(buf)
+        svg = buf.getvalue().decode()
+        svg = svg.replace('fill="#000000"', f'fill="{fill_color}"')
+        start = svg.index(">", svg.index("<svg")) + 1
+        return (svg[:start] + f'<rect width="100%" height="100%" fill="{back_color}"/>' + svg[start:]).encode()
+    qr.make_image(fill_color=fill_color, back_color=back_color).convert("RGB").save(buf, format="PNG")
     return buf.getvalue()

@@ -77,6 +77,10 @@ class RegisterRequest(BaseModel):
             "directory",
             "report",
             "solutions",
+            "qr-code-generator",
+            "utm-builder",
+            "features",
+            "resources",
         }
         if v in reserved:
             raise ValueError("This username is reserved. Please choose another.")

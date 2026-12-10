@@ -3,9 +3,14 @@ import { BitlinkLogo } from "@/components/BitlinkLogo";
 import { LANDING } from "@/lib/i18n/landing-copy";
 import { REPORT_COPY } from "@/lib/i18n/report-copy";
 import { SOLUTION_IDS, solutionPath, SOLUTIONS } from "@/lib/solutions";
-import { aboutPath, homePath, linkInBioPath, shortenerPath, type SiteLang } from "@/lib/i18n/site";
+import { FEATURE_IDS, featurePath, FEATURES } from "@/lib/features";
+import { TOOL_IDS, toolPath, TOOLS } from "@/lib/tools";
+import { aboutPath, homePath, linkInBioPath, resourcesPath, shortenerPath, type SiteLang } from "@/lib/i18n/site";
 
 const SOLUTIONS_TITLE: Record<SiteLang, string> = { en: "Solutions", es: "Soluciones", pt: "Soluções" };
+const FEATURES_TITLE: Record<SiteLang, string> = { en: "Features", es: "Funciones", pt: "Funcionalidades" };
+const TOOLS_TITLE: Record<SiteLang, string> = { en: "Free tools", es: "Herramientas", pt: "Ferramentas" };
+const RESOURCES_LABEL: Record<SiteLang, string> = { en: "All resources", es: "Todos los recursos", pt: "Todos os recursos" };
 
 type Column = { title: string; links: { href: string; label: string }[] };
 
@@ -103,7 +108,7 @@ export function SiteFooter({ lang = "en" }: { lang?: SiteLang }) {
   const f = LANDING[lang].footer;
   return (
     <footer className="bg-[#1a1a1a] px-5 py-12 text-white md:px-8">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 md:grid-cols-4">
         <div>
           <BitlinkLogo onDark height={26} href={homePath(lang)} />
           <p className="mt-4 max-w-xs text-sm text-white/55">{f.tagline}</p>
@@ -118,6 +123,17 @@ export function SiteFooter({ lang = "en" }: { lang?: SiteLang }) {
         </div>
         {[
           ...columns(lang),
+          {
+            title: FEATURES_TITLE[lang],
+            links: FEATURE_IDS.map((id) => ({ href: featurePath(id, lang), label: FEATURES[id][lang].nav })),
+          },
+          {
+            title: TOOLS_TITLE[lang],
+            links: [
+              ...TOOL_IDS.map((id) => ({ href: toolPath(id, lang), label: TOOLS[id][lang].nav })),
+              { href: resourcesPath(lang), label: RESOURCES_LABEL[lang] },
+            ],
+          },
           {
             title: SOLUTIONS_TITLE[lang],
             links: SOLUTION_IDS.map((id) => ({ href: solutionPath(id, lang), label: SOLUTIONS[id][lang].nav })),

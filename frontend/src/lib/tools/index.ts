@@ -1,0 +1,320 @@
+import type { SiteLang } from "@/lib/i18n/site";
+import type { Solution } from "@/lib/solutions";
+
+/** Free tools that work without an account. */
+export type ToolId = "qr" | "utm";
+
+export const TOOL_IDS: ToolId[] = ["qr", "utm"];
+
+export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
+  qr: {
+    en: {
+      slug: "qr-code-generator",
+      nav: "QR code generator",
+      title: "Free QR Code Generator: PNG and SVG, no sign-up | Bitlink",
+      description: "Create a QR code for any web address, pick the colors and download PNG or SVG. Free, no account, nothing saved.",
+      "h1": "Free QR code generator",
+      lead: "Paste a web address, choose your colors and download. No account needed.",
+      benefits: [
+        {
+          title: "No sign-up",
+          text: "Generate and download right away."
+        },
+        {
+          title: "Print ready",
+          text: "SVG scales to any size."
+        },
+        {
+          title: "Static code",
+          text: "The address is inside the code, so it doesn't depend on a short link."
+        },
+        {
+          title: "Need to edit it later?",
+          text: "Make a short link in a free account and get its QR code instead."
+        }
+      ],
+      steps: [
+        "Paste the full address, starting with https://.",
+        "Pick colors with strong contrast.",
+        "Download PNG or SVG.",
+        "Test it with your phone before printing."
+      ],
+      faqs: [
+        {
+          q: "Do these QR codes expire?",
+          a: "No. A static code contains the address itself, so it works while that page exists."
+        },
+        {
+          q: "Can I change the destination later?",
+          a: "Not with a static code. Use a short link from a free account for an editable one."
+        },
+        {
+          q: "Do you store my address?",
+          a: "The generator creates the image and doesn't save a link or record in an account."
+        }
+      ],
+      guides: [
+        {
+          slug: "editable-dynamic-qr-code",
+          label: "Static vs editable QR codes"
+        }
+      ]
+    },
+    es: {
+      slug: "generador-qr",
+      nav: "Generador de QR",
+      title: "Generador de códigos QR gratis: PNG y SVG, sin registro | Bitlink",
+      description: "Crea un código QR para cualquier dirección web, elige los colores y descárgalo en PNG o SVG. Gratis, sin cuenta y sin guardar nada.",
+      "h1": "Generador de códigos QR gratis",
+      lead: "Pega una dirección web, elige tus colores y descarga. No necesitas cuenta.",
+      benefits: [
+        {
+          title: "Sin registro",
+          text: "Genera y descarga al instante."
+        },
+        {
+          title: "Listo para imprimir",
+          text: "El SVG se agranda sin perder calidad."
+        },
+        {
+          title: "Código estático",
+          text: "La dirección va dentro del código, no depende de un link corto."
+        },
+        {
+          title: "¿Quieres editarlo después?",
+          text: "Crea un link corto con una cuenta gratis y usa su QR."
+        }
+      ],
+      steps: [
+        "Pega la dirección completa, que empiece con https://.",
+        "Elige colores con buen contraste.",
+        "Descarga en PNG o SVG.",
+        "Pruébalo con tu teléfono antes de imprimir."
+      ],
+      faqs: [
+        {
+          q: "¿Estos códigos QR vencen?",
+          a: "No. Un código estático contiene la dirección, así que funciona mientras la página exista."
+        },
+        {
+          q: "¿Puedo cambiar el destino después?",
+          a: "No con un código estático. Para uno editable usa un link corto de una cuenta gratis."
+        },
+        {
+          q: "¿Guardan mi dirección?",
+          a: "El generador crea la imagen y no guarda un link ni un registro en ninguna cuenta."
+        }
+      ],
+      guides: [
+        {
+          slug: "codigo-qr-editable",
+          label: "QR estático o editable"
+        }
+      ]
+    },
+    pt: {
+      slug: "gerador-de-qr-code",
+      nav: "Gerador de QR code",
+      title: "Gerador de QR code grátis: PNG e SVG, sem cadastro | Bitlink",
+      description: "Crie um QR code para qualquer endereço, escolha as cores e baixe em PNG ou SVG. Grátis, sem conta e sem salvar nada.",
+      "h1": "Gerador de QR code grátis",
+      lead: "Cole um endereço, escolha as cores e baixe. Não precisa de conta.",
+      benefits: [
+        {
+          title: "Sem cadastro",
+          text: "Gere e baixe na hora."
+        },
+        {
+          title: "Pronto para imprimir",
+          text: "O SVG aumenta sem perder qualidade."
+        },
+        {
+          title: "Código estático",
+          text: "O endereço fica dentro do código, sem depender de link curto."
+        },
+        {
+          title: "Quer editar depois?",
+          text: "Crie um link curto numa conta grátis e use o QR dele."
+        }
+      ],
+      steps: [
+        "Cole o endereço completo, começando com https://.",
+        "Escolha cores com bom contraste.",
+        "Baixe em PNG ou SVG.",
+        "Teste com o celular antes de imprimir."
+      ],
+      faqs: [
+        {
+          q: "Esses QR codes expiram?",
+          a: "Não. Um código estático contém o endereço, então funciona enquanto a página existir."
+        },
+        {
+          q: "Posso mudar o destino depois?",
+          a: "Não com um código estático. Para um editável, use um link curto de uma conta grátis."
+        },
+        {
+          q: "Vocês guardam o meu endereço?",
+          a: "O gerador cria a imagem e não salva link nem registro em nenhuma conta."
+        }
+      ],
+      guides: [
+        {
+          slug: "codigo-qr-editavel",
+          label: "QR estático ou editável"
+        }
+      ]
+    }
+  },
+  utm: {
+    en: {
+      slug: "utm-builder",
+      nav: "UTM builder",
+      title: "Free UTM Builder: campaign URL generator | Bitlink",
+      description: "Build campaign URLs with utm_source, utm_medium and utm_campaign. Free, runs in your browser, no account.",
+      "h1": "Free UTM builder",
+      lead: "Fill in the fields and copy your tagged URL. Everything happens in your browser.",
+      benefits: [
+        {
+          title: "Consistent names",
+          text: "Lowercase and underscores keep your reports tidy."
+        },
+        {
+          title: "Private",
+          text: "Nothing you type is sent to us."
+        },
+        {
+          title: "Keeps your URL",
+          text: "Existing parameters and anchors stay."
+        },
+        {
+          title: "Make it short",
+          text: "Shorten the result before sharing it."
+        }
+      ],
+      steps: [
+        "Paste the destination address.",
+        "Add source, medium and campaign.",
+        "Copy the generated URL.",
+        "Shorten it and share one per channel."
+      ],
+      faqs: [
+        {
+          q: "What are UTM parameters?",
+          a: "Tags at the end of a URL that tell your analytics tool where the visit came from."
+        },
+        {
+          q: "Which fields are required?",
+          a: "Source, medium and campaign are the usual minimum."
+        }
+      ],
+      guides: [
+        {
+          slug: "what-are-utm-parameters",
+          label: "What are UTM parameters"
+        }
+      ]
+    },
+    es: {
+      slug: "generador-utm",
+      nav: "Generador de UTM",
+      title: "Generador de UTM gratis para tus campañas | Bitlink",
+      description: "Arma URLs de campaña con utm_source, utm_medium y utm_campaign. Gratis, funciona en tu navegador y sin cuenta.",
+      "h1": "Generador de UTM gratis",
+      lead: "Completa los campos y copia tu URL etiquetada. Todo ocurre en tu navegador.",
+      benefits: [
+        {
+          title: "Nombres consistentes",
+          text: "Minúsculas y guiones bajos mantienen ordenados los reportes."
+        },
+        {
+          title: "Privado",
+          text: "Nada de lo que escribes se nos envía."
+        },
+        {
+          title: "Respeta tu URL",
+          text: "Se conservan los parámetros y anclas que ya tenía."
+        },
+        {
+          title: "Acórtala",
+          text: "Acorta el resultado antes de compartirlo."
+        }
+      ],
+      steps: [
+        "Pega la dirección de destino.",
+        "Agrega fuente, medio y campaña.",
+        "Copia la URL generada.",
+        "Acórtala y comparte una por canal."
+      ],
+      faqs: [
+        {
+          q: "¿Qué son los parámetros UTM?",
+          a: "Etiquetas al final de una URL que le dicen a tu herramienta de analítica de dónde vino la visita."
+        },
+        {
+          q: "¿Qué campos son obligatorios?",
+          a: "Fuente, medio y campaña son el mínimo habitual."
+        }
+      ],
+      guides: [
+        {
+          slug: "que-son-los-parametros-utm",
+          label: "Qué son los parámetros UTM"
+        }
+      ]
+    },
+    pt: {
+      slug: "gerador-utm",
+      nav: "Gerador de UTM",
+      title: "Gerador de UTM grátis para suas campanhas | Bitlink",
+      description: "Monte URLs de campanha com utm_source, utm_medium e utm_campaign. Grátis, roda no navegador e sem conta.",
+      "h1": "Gerador de UTM grátis",
+      lead: "Preencha os campos e copie a URL marcada. Tudo acontece no seu navegador.",
+      benefits: [
+        {
+          title: "Nomes consistentes",
+          text: "Minúsculas e underscores deixam os relatórios organizados."
+        },
+        {
+          title: "Privado",
+          text: "Nada do que você digita é enviado para nós."
+        },
+        {
+          title: "Mantém a sua URL",
+          text: "Parâmetros e âncoras existentes continuam."
+        },
+        {
+          title: "Encurte",
+          text: "Encurte o resultado antes de compartilhar."
+        }
+      ],
+      steps: [
+        "Cole o endereço de destino.",
+        "Adicione origem, mídia e campanha.",
+        "Copie a URL gerada.",
+        "Encurte e divulgue uma por canal."
+      ],
+      faqs: [
+        {
+          q: "O que são parâmetros UTM?",
+          a: "Marcações no fim da URL que dizem à ferramenta de análise de onde veio a visita."
+        },
+        {
+          q: "Quais campos são obrigatórios?",
+          a: "Origem, mídia e campanha são o mínimo usual."
+        }
+      ],
+      guides: [
+        {
+          slug: "o-que-sao-parametros-utm",
+          label: "O que são parâmetros UTM"
+        }
+      ]
+    }
+  }
+};
+
+const PREFIX: Record<SiteLang, string> = { en: "", es: "/es", pt: "/pt" };
+
+export function toolPath(id: ToolId, lang: SiteLang): string {
+  return `${PREFIX[lang]}/${TOOLS[id][lang].slug}`;
+}

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { defaultOgImages, siteUrl } from "@/lib/site";
 import { LANDING } from "./landing-copy";
+import { resourcesPath } from "./site";
+import { featurePath, FEATURES, type FeatureId } from "@/lib/features";
+import { toolPath, TOOLS, type ToolId } from "@/lib/tools";
 import { solutionPath, SOLUTIONS, type SolutionId } from "@/lib/solutions";
 import { ABOUT_COPY } from "@/components/about/AboutPage";
 import { LINK_IN_BIO_COPY } from "@/components/linkinbio/LinkInBioPage";
@@ -90,15 +93,40 @@ export function linkInBioMetadata(lang: SiteLang): Metadata {
   };
 }
 
-export function solutionMetadata(id: SolutionId, lang: SiteLang): Metadata {
-  const { title, description } = SOLUTIONS[id][lang];
-  const path = solutionPath(id, lang);
+function landingMetadata(
+  lang: SiteLang,
+  { title, description }: { title: string; description: string },
+  pathFor: (l: SiteLang) => string,
+): Metadata {
+  const path = pathFor(lang);
   const images = defaultOgImages();
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: path, languages: hreflangMap((l) => solutionPath(id, l)) },
+    alternates: { canonical: path, languages: hreflangMap(pathFor) },
     openGraph: { title, description, url: `${siteUrl()}${path}`, siteName: "Bitlink", type: "website", locale: LANG_LABEL[lang].og, images },
     twitter: { card: "summary_large_image", title, description, images: images.map((i) => i.url) },
   };
+}
+
+const RESOURCES_META: Record<SiteLang, { title: string; description: string }> = {
+  en: { title: "Resources: free tools, guides and comparisons | Bitlink", description: "Free QR and UTM tools, guides, comparisons and use cases for link in bio pages and short links." },
+  es: { title: "Recursos: herramientas gratis, guías y comparativas | Bitlink", description: "Herramientas gratis de QR y UTM, guías, comparativas y casos de uso para tu link en bio y tus links cortos." },
+  pt: { title: "Recursos: ferramentas grátis, guias e comparativos | Bitlink", description: "Ferramentas grátis de QR e UTM, guias, comparativos e casos de uso para link na bio e links curtos." },
+};
+
+export function resourcesMetadata(lang: SiteLang): Metadata {
+  return landingMetadata(lang, RESOURCES_META[lang], resourcesPath);
+}
+
+export function solutionMetadata(id: SolutionId, lang: SiteLang): Metadata {
+  return landingMetadata(lang, SOLUTIONS[id][lang], (l) => solutionPath(id, l));
+}
+
+export function featureMetadata(id: FeatureId, lang: SiteLang): Metadata {
+  return landingMetadata(lang, FEATURES[id][lang], (l) => featurePath(id, l));
+}
+
+export function toolMetadata(id: ToolId, lang: SiteLang): Metadata {
+  return landingMetadata(lang, TOOLS[id][lang], (l) => toolPath(id, l));
 }

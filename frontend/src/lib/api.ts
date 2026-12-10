@@ -579,6 +579,15 @@ export const publicApi = {
     link_id?: string;
     short_code?: string;
   }) => request<void>("/public/reports", { method: "POST", body: JSON.stringify(body) }),
+  qr: async (body: { url: string; fmt: "png" | "svg"; fg: string; bg: string }) => {
+    const res = await fetch(`${BROWSER_API}/api/v1/public/qr`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    return res.blob();
+  },
   createShortLink: (destination_url: string, source?: string) =>
     request<{ code: string; short_url: string; destination_url: string; claim_token: string }>(
       "/public/short-links",

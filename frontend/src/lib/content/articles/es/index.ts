@@ -31,6 +31,8 @@ import vistaPrevia from "./como-saber-a-donde-lleva-un-link-corto";
 import insigniaVerificado from "./insignia-de-verificado-en-bitlink";
 import linksInstagram from "./se-pueden-poner-links-en-publicaciones-y-reels-de-instagram";
 import mejoresLinktree2027 from "./mejores-alternativas-a-linktree-2027";
+import bitlinkVsTinyurl from "./bitlink-vs-tinyurl";
+import bitlinkVsCuttly from "./bitlink-vs-cuttly";
 
 export const ARTICLES_ES: Article[] = [
   lanzamientoBitlink,
@@ -64,4 +66,6 @@ export const ARTICLES_ES: Article[] = [
   insigniaVerificado,
   linksInstagram,
   mejoresLinktree2027,
+  bitlinkVsTinyurl,
+  bitlinkVsCuttly,
 ];
