@@ -6,6 +6,8 @@ import { useCallback, useEffect, useState } from "react";
 import { adminApi } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
 import { VerifiedMark } from "@/components/VerifiedBadge";
+import { isReasonComplete, SuspiciousReasonFields } from "@/components/SuspiciousReasonFields";
+import { suspiciousReasonLabel, type SuspiciousReason } from "@/lib/suspicious";
 import type { AdminUserDetail, AdminVerificationEvent } from "@/lib/types";
 import {
   VERIFICATION_COPY,
@@ -27,6 +29,8 @@ export default function AdminUserDetailPage() {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [flagNote, setFlagNote] = useState("");
+  const [flagReason, setFlagReason] = useState<SuspiciousReason | "">("");
+  const [flagReasonText, setFlagReasonText] = useState("");
   const [verifyType, setVerifyType] = useState<VerificationType>("creator");
   const [verifyNote, setVerifyNote] = useState("");
 
@@ -36,6 +40,9 @@ export default function AdminUserDetailPage() {
     try {
       const data = await adminApi.user(token, params.id);
       setUser(data);
+      setFlagReason((data.suspicious_reason as SuspiciousReason | null) ?? "");
+      setFlagReasonText(data.suspicious_reason_text ?? "");
+      setFlagNote(data.suspicious_note ?? "");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load user");
     }
@@ -95,6 +102,11 @@ export default function AdminUserDetailPage() {
         <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
           <p className="font-semibold">Profile flagged as suspicious</p>
           <p className="mt-1">
+            Reason shown to visitors:{" "}
+            {suspiciousReasonLabel("en", user.suspicious_reason, user.suspicious_reason_text) ??
+              "none (generic warning)"}
+          </p>
+          <p className="mt-1">
             {user.suspicious_at ? `Since ${new Date(user.suspicious_at).toLocaleString()}. ` : ""}
             {user.suspicious_note ? `Note shown to the user: “${user.suspicious_note}”` : "No note."}
           </p>
@@ -135,32 +147,6 @@ export default function AdminUserDetailPage() {
           >
             {user.api_access_enabled ? "Disable API access" : "Enable API access"}
           </button>
-          {user.profile_id && !user.is_suspicious && (
-            <input
-              value={flagNote}
-              onChange={(e) => setFlagNote(e.target.value)}
-              placeholder="Note for the user (optional)"
-              maxLength={500}
-              className="min-w-[220px] rounded-xl border border-ink/10 bg-white px-3 py-2 text-sm"
-            />
-          )}
-          <button
-            disabled={saving || !user.profile_id}
-            onClick={() =>
-              patch(
-                user.is_suspicious
-                  ? { is_suspicious: false }
-                  : { is_suspicious: true, suspicious_note: flagNote.trim() || undefined },
-              )
-            }
-            className={`rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-50 ${
-              user.is_suspicious
-                ? "border border-ink/10 hover:bg-ink/5"
-                : "bg-red-600 text-white hover:bg-red-700"
-            }`}
-          >
-            {user.is_suspicious ? "Clear suspicious flag" : "Flag as suspicious"}
-          </button>
           {user.username && (
             <a
               href={`/${user.username}`}
@@ -172,6 +158,54 @@ export default function AdminUserDetailPage() {
             </a>
           )}
         </div>
+        {user.profile_id && (
+          <div className="mt-5 border-t border-ink/10 pt-4">
+            <p className="text-sm font-semibold">Suspicious flag</p>
+            <p className="mt-0.5 text-xs text-ink/55">
+              The reason is shown on the public profile; the note is only seen by the user.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <SuspiciousReasonFields
+                reason={flagReason}
+                text={flagReasonText}
+                onChange={(reason, text) => {
+                  setFlagReason(reason);
+                  setFlagReasonText(text);
+                }}
+              />
+              <input
+                value={flagNote}
+                onChange={(e) => setFlagNote(e.target.value)}
+                placeholder="Private note for the user (optional)"
+                maxLength={500}
+                className="min-w-[240px] flex-1 rounded-lg border border-ink/10 bg-white px-3 py-2 text-sm"
+              />
+              <button
+                disabled={saving || !isReasonComplete(flagReason, flagReasonText)}
+                onClick={() =>
+                  patch({
+                    is_suspicious: true,
+                    suspicious_reason: flagReason || undefined,
+                    suspicious_reason_text: flagReasonText.trim() || undefined,
+                    suspicious_note: flagNote.trim() || undefined,
+                  })
+                }
+                className="rounded-xl bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+              >
+                {user.is_suspicious ? "Update reason" : "Flag as suspicious"}
+              </button>
+              {user.is_suspicious && (
+                <button
+                  disabled={saving}
+                  onClick={() => patch({ is_suspicious: false })}
+                  className="rounded-xl border border-ink/10 px-4 py-2 text-sm font-medium hover:bg-ink/5 disabled:opacity-50"
+                >
+                  Clear suspicious flag
+                </button>
+              )}
+            </div>
+          </div>
+        )}
         <div className="mt-3 flex gap-2 text-xs">
           <Badge ok={user.is_active}>{user.is_active ? "Active" : "Disabled"}</Badge>
           {user.is_superuser && <Badge ok>Superuser</Badge>}

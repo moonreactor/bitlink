@@ -23,6 +23,10 @@ class PublicProfileOut(BaseModel):
     verified_at: datetime | None = None
     # Custom domain the owner proved they control (shown with the badge, used as `sameAs`).
     verified_domain: str | None = None
+    # Warning for visitors of a profile flagged by a superadmin.
+    is_suspicious: bool = False
+    suspicious_reason: str | None = None
+    suspicious_reason_text: str | None = None
     show_email_capture: bool
     show_phone_capture: bool = False
     tip_jar_enabled: bool = False

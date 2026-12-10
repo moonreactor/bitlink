@@ -5,6 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 import { adminApi } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
 import type { AdminReportItem, ReportStatus } from "@/lib/types";
+import { isReasonComplete, SuspiciousReasonFields } from "@/components/SuspiciousReasonFields";
+import type { SuspiciousReason } from "@/lib/suspicious";
 
 const TABS: { key: ReportStatus | "all"; label: string }[] = [
   { key: "pending", label: "Pending" },
@@ -37,6 +39,10 @@ const REASON_LABEL: Record<string, string> = {
 };
 
 export default function AdminReportsPage() {
+  // Public reason per report; defaults to what the visitor reported.
+  const [reasons, setReasons] = useState<Record<string, { reason: SuspiciousReason | ""; text: string }>>({});
+  const flagReason = (r: AdminReportItem) =>
+    reasons[r.id] ?? { reason: r.reason === "other" ? ("" as const) : (r.reason as SuspiciousReason), text: "" };
   const [tab, setTab] = useState<ReportStatus | "all">("pending");
   const [items, setItems] = useState<AdminReportItem[]>([]);
   const [total, setTotal] = useState(0);
@@ -105,6 +111,8 @@ export default function AdminReportsPage() {
       await adminApi.updateUser(token, r.owner_user_id, {
         is_suspicious: true,
         suspicious_note: notes[r.id] || undefined,
+        suspicious_reason: flagReason(r).reason || undefined,
+        suspicious_reason_text: flagReason(r).text.trim() || undefined,
       });
       await act(r, "resolved");
     } catch (err) {
@@ -260,8 +268,14 @@ export default function AdminReportsPage() {
                 </button>
               )}
               {r.owner_user_id && r.status === "pending" && (
+                <SuspiciousReasonFields
+                  {...flagReason(r)}
+                  onChange={(reason, text) => setReasons((all) => ({ ...all, [r.id]: { reason, text } }))}
+                />
+              )}
+              {r.owner_user_id && r.status === "pending" && (
                 <button
-                  disabled={busyId === r.id}
+                  disabled={busyId === r.id || !isReasonComplete(flagReason(r).reason, flagReason(r).text)}
                   onClick={() => flagOwner(r)}
                   className="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
                 >

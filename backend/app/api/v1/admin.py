@@ -202,6 +202,8 @@ def _build_user_detail(db: Session, user: User) -> AdminUserDetail:
         is_suspicious=bool(profile.is_suspicious) if profile else False,
         suspicious_at=profile.suspicious_at if profile else None,
         suspicious_note=profile.suspicious_note if profile else None,
+        suspicious_reason=profile.suspicious_reason if profile else None,
+        suspicious_reason_text=profile.suspicious_reason_text if profile else None,
         referred_by_username=getattr(user, "referred_by_username", None),
         profile_id=profile.id if profile else None,
         links_count=links_count,
@@ -562,16 +564,23 @@ def update_user(
         if profile is None:
             raise HTTPException(status_code=400, detail="User has no profile to flag")
         if payload.is_suspicious:
+            reason_text = (payload.suspicious_reason_text or "").strip() or None
+            if payload.suspicious_reason == "other" and reason_text is None:
+                raise HTTPException(status_code=400, detail="Write the custom reason")
             # A flagged profile cannot keep the badge (no review request: it needs a fresh look).
             revoke_verification(db, profile, actor_id=None, note="Flagged as suspicious")
             profile.is_suspicious = True
             if profile.suspicious_at is None:
                 profile.suspicious_at = datetime.now(timezone.utc)
             profile.suspicious_note = (payload.suspicious_note or "").strip() or None
+            profile.suspicious_reason = payload.suspicious_reason
+            profile.suspicious_reason_text = reason_text if payload.suspicious_reason == "other" else None
         else:
             profile.is_suspicious = False
             profile.suspicious_at = None
             profile.suspicious_note = None
+            profile.suspicious_reason = None
+            profile.suspicious_reason_text = None
 
     db.commit()
     db.refresh(user)

@@ -19,6 +19,7 @@ import { useSiteLang } from "@/lib/i18n/useSiteLang";
 import { sharePage } from "@/lib/share";
 import { ReportDialog } from "@/components/ReportDialog";
 import { REPORT_COPY } from "@/lib/i18n/report-copy";
+import { SUSPICIOUS_COPY, suspiciousReasonLabel } from "@/lib/suspicious";
 import type { ButtonVariant, PublicDirectoryItem, PublicLink, PublicProfile, SocialIconStyle, Theme } from "@/lib/types";
 
 function visitorId() {
@@ -253,6 +254,7 @@ export function PublicProfileView({
             </svg>
           </button>
         </div>
+        {profile.is_suspicious && <SuspiciousWarning profile={profile} lang={lang} />}
         {profile.avatar_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -761,5 +763,35 @@ function AboutAccount({
         )}
       </div>
     </details>
+  );
+}
+
+/** Solid colors on purpose: the warning must stay legible on any owner theme. */
+function SuspiciousWarning({ profile, lang }: { profile: PublicProfile; lang: keyof typeof SUSPICIOUS_COPY }) {
+  const copy = SUSPICIOUS_COPY[lang];
+  const reason = suspiciousReasonLabel(lang, profile.suspicious_reason, profile.suspicious_reason_text);
+  return (
+    <div role="alert" className="mb-6 w-full rounded-2xl bg-red-600 p-4 text-sm text-white shadow-lg">
+      <div className="flex items-start gap-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden className="mt-0.5 shrink-0">
+          <path
+            d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <div className="min-w-0 break-words">
+          <p className="font-semibold">{copy.title}</p>
+          {reason && (
+            <p className="mt-1">
+              <span className="font-semibold">{copy.reasonLabel}:</span> {reason}
+            </p>
+          )}
+          <p className="mt-1 text-white/90">{copy.advice}</p>
+        </div>
+      </div>
+    </div>
   );
 }

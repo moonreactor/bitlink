@@ -79,6 +79,9 @@ class Profile(Base):
     )
     suspicious_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     suspicious_note: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    # Shown to visitors of the public page: a code, plus the superadmin's own wording for "other".
+    suspicious_reason: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    suspicious_reason_text: Mapped[str | None] = mapped_column(String(200), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

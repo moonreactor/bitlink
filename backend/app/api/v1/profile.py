@@ -62,6 +62,8 @@ def _profile_out(profile: Profile) -> ProfileOut:
         is_suspicious=bool(profile.is_suspicious),
         suspicious_at=profile.suspicious_at,
         suspicious_note=profile.suspicious_note,
+        suspicious_reason=profile.suspicious_reason,
+        suspicious_reason_text=profile.suspicious_reason_text,
         created_at=profile.created_at,
         updated_at=profile.updated_at,
     )

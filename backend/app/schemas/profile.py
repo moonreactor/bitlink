@@ -204,6 +204,8 @@ class ProfileOut(BaseModel):
     is_suspicious: bool = False
     suspicious_at: datetime | None = None
     suspicious_note: str | None = None
+    suspicious_reason: str | None = None
+    suspicious_reason_text: str | None = None
     created_at: datetime
     updated_at: datetime
 

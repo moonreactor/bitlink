@@ -49,6 +49,16 @@ def _verified_domain(profile: Profile) -> str | None:
     return profile.custom_domain if profile.custom_domain and profile.custom_domain_verified else None
 
 
+def _suspicious_fields(profile: Profile) -> dict:
+    """The private note to the owner (`suspicious_note`) is deliberately left out."""
+    flagged = bool(profile.is_suspicious)
+    return {
+        "is_suspicious": flagged,
+        "suspicious_reason": profile.suspicious_reason if flagged else None,
+        "suspicious_reason_text": profile.suspicious_reason_text if flagged else None,
+    }
+
+
 def _get_profile(db: Session, username: str) -> Profile:
     profile = (
         _profile_query(db)
@@ -204,6 +214,7 @@ def build_public_profile(profile: Profile, *, unlocked: bool = False) -> PublicP
             remove_branding=profile.remove_branding,
             **verification_fields(profile),
             verified_domain=_verified_domain(profile),
+            **_suspicious_fields(profile),
             show_email_capture=False,
             show_phone_capture=False,
             tip_jar_enabled=False,
@@ -225,7 +236,8 @@ def build_public_profile(profile: Profile, *, unlocked: bool = False) -> PublicP
 
     visible_links = [l for l in profile.links if is_link_visible(l)]
     redirect_url = None
-    if profile.redirect_link_id:
+    # A flagged page never auto-redirects: visitors must get to see the warning.
+    if profile.redirect_link_id and not profile.is_suspicious:
         for link in visible_links:
             if (
                 link.id == profile.redirect_link_id
@@ -259,6 +271,7 @@ def build_public_profile(profile: Profile, *, unlocked: bool = False) -> PublicP
         remove_branding=profile.remove_branding,
         **verification_fields(profile),
         verified_domain=_verified_domain(profile),
+        **_suspicious_fields(profile),
         show_email_capture=profile.show_email_capture,
         show_phone_capture=bool(getattr(profile, "show_phone_capture", False)),
         tip_jar_enabled=bool(

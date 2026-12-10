@@ -1,5 +1,6 @@
 "use client";
 
+import { suspiciousReasonLabel } from "@/lib/suspicious";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -43,7 +44,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
   const [username, setUsername] = useState<string | null>(null);
   const [displayName, setDisplayName] = useState<string>("");
   const [isSuperuser, setIsSuperuser] = useState(false);
-  const [flag, setFlag] = useState<{ note: string | null } | null>(null);
+  const [flag, setFlag] = useState<{ note: string | null; reason: string | null } | null>(null);
   const [unseenAlerts, setUnseenAlerts] = useState(0);
   const [ready, setReady] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -59,7 +60,14 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         setUsername(p.username);
         setDisplayName(p.display_name || p.username);
         setIsSuperuser(user.is_superuser);
-        setFlag(p.is_suspicious ? { note: p.suspicious_note } : null);
+        setFlag(
+          p.is_suspicious
+            ? {
+                note: p.suspicious_note,
+                reason: suspiciousReasonLabel("en", p.suspicious_reason, p.suspicious_reason_text),
+              }
+            : null,
+        );
         setReady(true);
         if (p.is_verified) {
           verificationApi
@@ -154,6 +162,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
                 Your profile was flagged as suspicious of not complying with our usage policies.
               </p>
               <p className="mt-0.5 text-white/90">
+                {flag.reason ? `Reason shown to visitors: ${flag.reason}. ` : ""}
                 {flag.note ? `${flag.note} ` : ""}
                 Review your links and content. If you think this is a mistake, contact support.
               </p>

@@ -1,3 +1,4 @@
+import type { SuspiciousReason } from "./suspicious";
 import type { VerificationType } from "@/lib/verification";
 import type {
   AdminVerificationRequestItem,
@@ -219,6 +220,8 @@ export const adminApi = {
       verification_note?: string;
       is_suspicious?: boolean;
       suspicious_note?: string;
+      suspicious_reason?: SuspiciousReason;
+      suspicious_reason_text?: string;
     },
   ) =>
     request<AdminUserDetail>(

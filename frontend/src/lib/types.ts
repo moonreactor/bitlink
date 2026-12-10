@@ -85,6 +85,8 @@ export type Profile = {
   is_suspicious: boolean;
   suspicious_at: string | null;
   suspicious_note: string | null;
+  suspicious_reason: string | null;
+  suspicious_reason_text: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -192,6 +194,9 @@ export type PublicProfile = {
   tip_jar_label: string;
   google_analytics_id: string | null;
   meta_pixel_id: string | null;
+  is_suspicious?: boolean;
+  suspicious_reason?: string | null;
+  suspicious_reason_text?: string | null;
   is_locked: boolean;
   redirect_url: string | null;
   background_music_enabled: boolean;
@@ -391,6 +396,8 @@ export type AdminUserDetail = {
   is_suspicious: boolean;
   suspicious_at: string | null;
   suspicious_note: string | null;
+  suspicious_reason: string | null;
+  suspicious_reason_text: string | null;
   referred_by_username: string | null;
   profile_id: string | null;
   links_count: number;
