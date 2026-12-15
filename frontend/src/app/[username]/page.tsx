@@ -33,9 +33,10 @@ async function visitorHeaders(): Promise<Record<string, string>> {
   return out;
 }
 
-async function resolveShortLink(code: string): Promise<string | null> {
+async function resolveShortLink(code: string, src?: string): Promise<string | null> {
   try {
-    const res = await fetch(`${API}/api/v1/r/${encodeURIComponent(code)}`, {
+    const query = src && /^[a-z0-9_-]{1,24}$/i.test(src) ? `?src=${encodeURIComponent(src.toLowerCase())}` : "";
+    const res = await fetch(`${API}/api/v1/r/${encodeURIComponent(code)}${query}`, {
       cache: "no-store",
       headers: await visitorHeaders(),
     });
@@ -130,10 +131,13 @@ export async function generateMetadata({
 
 export default async function PublicUsernamePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ username: string }>;
+  searchParams: Promise<{ src?: string | string[] }>;
 }) {
   const { username } = await params;
+  const { src } = await searchParams;
   const code = previewCode(username);
   if (code) {
     const preview = await fetchShortLinkPreview(code);
@@ -159,7 +163,7 @@ export default async function PublicUsernamePage({
   }
 
   // Profiles win on collision; otherwise treat as short link.
-  const destination = await resolveShortLink(slug);
+  const destination = await resolveShortLink(slug, typeof src === "string" ? src : undefined);
   if (destination) {
     redirect(destination);
   }

@@ -7,11 +7,14 @@ from pydantic import BaseModel, EmailStr, Field
 class TrackMeta(BaseModel):
     referrer: str | None = None
     visitor_id: str | None = None
+    # `?src=` tag on the shared link (for example "whatsapp"); wins over the referrer.
+    source: str | None = Field(default=None, max_length=24)
 
 
 class ClickRequest(BaseModel):
     referrer: str | None = None
     visitor_id: str | None = None
+    source: str | None = Field(default=None, max_length=24)
     unlock_code: str | None = None
     # Release links: the store button the visitor tapped.
     platform: str | None = Field(default=None, max_length=24)

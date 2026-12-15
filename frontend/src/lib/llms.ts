@@ -56,6 +56,8 @@ export function llmsTxt(): string {
     ...TOOL_IDS.map((id) => `- [${TOOLS[id].en.nav}](${WEB}${toolPath(id, "en")}): ${TOOLS[id].en.description}`),
     ...FEATURE_IDS.map((id) => `- [${FEATURES[id].en.nav}](${WEB}${featurePath(id, "en")}): ${FEATURES[id].en.description}`),
     `- [Resources](${WEB}/resources): tools, guides and comparisons`,
+    `- [Examples](${WEB}/examples): verified profiles that accepted showcase consent`,
+    `- [Success stories](${WEB}/success-stories): published only from real questionnaire answers`,
     `- [Sign up](${WEB}/register): create a free Bitlink`,
     `- [Blog (English)](${WEB}/blog): guides and news`,
     `- [Blog (Español)](${WEB}/es/blog): guías y novedades`,

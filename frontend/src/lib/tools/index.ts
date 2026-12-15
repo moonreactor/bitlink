@@ -1,10 +1,12 @@
 import type { SiteLang } from "@/lib/i18n/site";
 import type { Solution } from "@/lib/solutions";
+import { CHECKER_TOOL } from "./checker";
+import { WHATSAPP_TOOL } from "./whatsapp";
 
 /** Free tools that work without an account. */
-export type ToolId = "qr" | "utm";
+export type ToolId = "qr" | "utm" | "whatsapp" | "checker";
 
-export const TOOL_IDS: ToolId[] = ["qr", "utm"];
+export const TOOL_IDS: ToolId[] = ["qr", "utm", "whatsapp", "checker"];
 
 export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
   qr: {
@@ -310,7 +312,9 @@ export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
         }
       ]
     }
-  }
+  },
+  whatsapp: WHATSAPP_TOOL,
+  checker: CHECKER_TOOL
 };
 
 const PREFIX: Record<SiteLang, string> = { en: "", es: "/es", pt: "/pt" };

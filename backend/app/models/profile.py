@@ -82,6 +82,10 @@ class Profile(Base):
     # Shown to visitors of the public page: a code, plus the superadmin's own wording for "other".
     suspicious_reason: Mapped[str | None] = mapped_column(String(30), nullable=True)
     suspicious_reason_text: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    # The owner's answer to "can Bitlink feature you on its landing and promotion?" (asked in the
+    # "you're verified" email): accepted | declined | NULL (not answered). History: showcase_consents.
+    showcase_consent: Mapped[str | None] = mapped_column(String(10), nullable=True, index=True)
+    showcase_consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

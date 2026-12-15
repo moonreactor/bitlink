@@ -1,6 +1,8 @@
 import type { SuspiciousReason } from "./suspicious";
 import type { VerificationType } from "@/lib/verification";
 import type {
+  AdminShowcaseList,
+  ShowcaseAnswer,
   AdminVerificationRequestItem,
   AdminVerificationRequestList,
   MyVerification,
@@ -272,6 +274,18 @@ export const adminApi = {
       { method: "PATCH", body: JSON.stringify(body) },
       token,
     ),
+  showcase: (
+    token: string,
+    params?: { answer?: ShowcaseAnswer | "unanswered"; q?: string; page?: number; page_size?: number },
+  ) => {
+    const sp = new URLSearchParams();
+    if (params?.answer) sp.set("answer", params.answer);
+    if (params?.q) sp.set("q", params.q);
+    if (params?.page) sp.set("page", String(params.page));
+    if (params?.page_size) sp.set("page_size", String(params.page_size));
+    const qs = sp.toString();
+    return request<AdminShowcaseList>(`/admin/showcase${qs ? `?${qs}` : ""}`, {}, token);
+  },
   recheckVerificationProof: (token: string, id: string) =>
     request<AdminVerificationRequestItem>(
       `/admin/verification-requests/${id}/check`,
@@ -582,6 +596,15 @@ export const publicApi = {
     link_id?: string;
     short_code?: string;
   }) => request<void>("/public/reports", { method: "POST", body: JSON.stringify(body) }),
+  shortLinkPreview: (code: string) =>
+    request<{
+      code: string;
+      url: string;
+      host: string;
+      title: string | null;
+      created_at: string;
+      owner: { username: string; display_name: string } | null;
+    }>(`/r/${encodeURIComponent(code)}/preview`),
   qr: async (body: { url: string; fmt: "png" | "svg"; fg: string; bg: string }) => {
     const res = await fetch(`${BROWSER_API}/api/v1/public/qr`, {
       method: "POST",
@@ -605,12 +628,12 @@ export const publicApi = {
     request<PublicProfile>(`/public/${username}`, {
       headers: unlockToken ? { "X-Profile-Unlock": unlockToken } : {},
     }),
-  trackView: (username: string, body?: { referrer?: string; visitor_id?: string }) =>
+  trackView: (username: string, body?: { referrer?: string; visitor_id?: string; source?: string }) =>
     request<void>(`/public/${username}/view`, {
       method: "POST",
       body: JSON.stringify(body || {}),
     }),
-  trackCtaClick: (username: string, body?: { referrer?: string; visitor_id?: string }) =>
+  trackCtaClick: (username: string, body?: { referrer?: string; visitor_id?: string; source?: string }) =>
     request<void>(`/public/${username}/cta-click`, {
       method: "POST",
       body: JSON.stringify(body || {}),
@@ -618,7 +641,7 @@ export const publicApi = {
   click: (
     username: string,
     linkId: string,
-    body?: { referrer?: string; visitor_id?: string; unlock_code?: string; platform?: string },
+    body?: { referrer?: string; visitor_id?: string; unlock_code?: string; platform?: string; source?: string },
   ) =>
     request<{ url: string }>(`/public/${username}/links/${linkId}/click`, {
       method: "POST",

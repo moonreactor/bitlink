@@ -7,10 +7,78 @@ import { shortenerPath, type SiteLang } from "@/lib/i18n/site";
 const FIELDS = ["source", "medium", "campaign", "term", "content"] as const;
 type Field = (typeof FIELDS)[number];
 
-const COPY: Record<SiteLang, { url: string; result: string; copy: string; copied: string; shorten: string; empty: string; labels: Record<Field, string> }> = {
-  en: { url: "Destination address", result: "Your campaign URL", copy: "Copy", copied: "Copied", shorten: "Shorten this URL", empty: "Fill in the address, source, medium and campaign.", labels: { source: "Source (instagram)", medium: "Medium (social)", campaign: "Campaign (spring_sale)", term: "Term (optional)", content: "Content (optional)" } },
-  es: { url: "Dirección de destino", result: "Tu URL de campaña", copy: "Copiar", copied: "Copiado", shorten: "Acortar esta URL", empty: "Completa la dirección, fuente, medio y campaña.", labels: { source: "Fuente (instagram)", medium: "Medio (social)", campaign: "Campaña (oferta_primavera)", term: "Término (opcional)", content: "Contenido (opcional)" } },
-  pt: { url: "Endereço de destino", result: "Sua URL de campanha", copy: "Copiar", copied: "Copiado", shorten: "Encurtar esta URL", empty: "Preencha o endereço, origem, mídia e campanha.", labels: { source: "Origem (instagram)", medium: "Mídia (social)", campaign: "Campanha (oferta_verao)", term: "Termo (opcional)", content: "Conteúdo (opcional)" } },
+const COPY: Record<
+  SiteLang,
+  {
+    url: string;
+    result: string;
+    copy: string;
+    copied: string;
+    shorten: string;
+    empty: string;
+    labels: Record<Field, string>;
+    inviteTitle: string;
+    inviteText: string;
+    inviteCta: string;
+  }
+> = {
+  en: {
+    url: "Destination address",
+    result: "Your campaign URL",
+    copy: "Copy",
+    copied: "Copied",
+    shorten: "Shorten this URL",
+    empty: "Fill in the address, source, medium and campaign.",
+    labels: {
+      source: "Source (instagram)",
+      medium: "Medium (social)",
+      campaign: "Campaign (spring_sale)",
+      term: "Term (optional)",
+      content: "Content (optional)",
+    },
+    inviteTitle: "Want to see which campaign works?",
+    inviteText:
+      "Shorten your tagged URL in a free account and see clicks by country, device and source.",
+    inviteCta: "Create my free account",
+  },
+  es: {
+    url: "Dirección de destino",
+    result: "Tu URL de campaña",
+    copy: "Copiar",
+    copied: "Copiado",
+    shorten: "Acortar esta URL",
+    empty: "Completa la dirección, fuente, medio y campaña.",
+    labels: {
+      source: "Fuente (instagram)",
+      medium: "Medio (social)",
+      campaign: "Campaña (oferta_primavera)",
+      term: "Término (opcional)",
+      content: "Contenido (opcional)",
+    },
+    inviteTitle: "¿Quieres ver qué campaña funciona?",
+    inviteText:
+      "Acorta tu URL etiquetada en una cuenta gratis y mira clics por país, dispositivo y origen.",
+    inviteCta: "Crear mi cuenta gratis",
+  },
+  pt: {
+    url: "Endereço de destino",
+    result: "Sua URL de campanha",
+    copy: "Copiar",
+    copied: "Copiado",
+    shorten: "Encurtar esta URL",
+    empty: "Preencha o endereço, origem, mídia e campanha.",
+    labels: {
+      source: "Origem (instagram)",
+      medium: "Mídia (social)",
+      campaign: "Campanha (oferta_verao)",
+      term: "Termo (opcional)",
+      content: "Conteúdo (opcional)",
+    },
+    inviteTitle: "Quer ver qual campanha funciona?",
+    inviteText:
+      "Encurte a URL marcada numa conta grátis e veja cliques por país, dispositivo e origem.",
+    inviteCta: "Criar minha conta grátis",
+  },
 };
 
 function buildUrl(base: string, values: Record<Field, string>): string | null {
@@ -70,6 +138,15 @@ export function UtmBuilder({ lang }: { lang: SiteLang }) {
           <p className="mt-1 text-sm text-meetup-muted">{t.empty}</p>
         )}
       </div>
+      {result && (
+        <aside className="rounded-2xl bg-mist p-5">
+          <p className="font-display text-lg font-bold">{t.inviteTitle}</p>
+          <p className="mt-1 text-meetup-muted">{t.inviteText}</p>
+          <Link href="/register" className="mu-btn-primary mt-4 inline-block">
+            {t.inviteCta}
+          </Link>
+        </aside>
+      )}
     </div>
   );
 }

@@ -61,11 +61,11 @@ def _final_url(
     return ops.final_url(link, device=device, country=country)
 
 
-def _track_click(db: Session, link: ShortLink, request: Request) -> None:
+def _track_click(db: Session, link: ShortLink, request: Request, source: str | None = None) -> None:
     ua = request.headers.get("user-agent")
     ip = client_ip(request)
     country = visitor_country(request)
-    referrer = normalize_referrer(request.headers.get("referer"))
+    referrer = normalize_referrer(request.headers.get("referer"), source)
     db.add(
         ShortLinkClick(
             short_link_id=link.id,
@@ -320,6 +320,7 @@ def resolve_short_link(
     code: str,
     request: Request,
     db: Session = Depends(get_db),
+    src: str | None = Query(default=None, max_length=24),
 ) -> ShortLinkVisitOut:
     """Resolve a short link and record a click (JSON for Next.js server redirect)."""
     normalized = normalize_code(code)
@@ -331,7 +332,7 @@ def resolve_short_link(
     country = visitor_country(request)
     device = detect_device(ua)
     url = _final_url(link, device=device, country=country)
-    _track_click(db, link, request)
+    _track_click(db, link, request, src)
     return ShortLinkVisitOut(code=link.code, url=url, title=link.title)
 
 
@@ -374,7 +375,8 @@ def redirect_short_link(
     code: str,
     request: Request,
     db: Session = Depends(get_db),
+    src: str | None = Query(default=None, max_length=24),
 ) -> RedirectResponse:
     """HTTP 302 redirect with click tracking (useful for API-only sharing)."""
-    result = resolve_short_link(code, request, db)
+    result = resolve_short_link(code, request, db, src)
     return RedirectResponse(url=result.url, status_code=302)

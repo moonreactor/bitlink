@@ -16,7 +16,7 @@ import { buttonCss, pageBackground, resolveSocialIconColor } from "@/lib/themes"
 import { PROFILE_COPY, type ProfileCopy } from "@/lib/i18n/profile-copy";
 import { LANG_LABEL } from "@/lib/i18n/site";
 import { useSiteLang } from "@/lib/i18n/useSiteLang";
-import { sharePage } from "@/lib/share";
+import { sharePage, trackSource } from "@/lib/share";
 import { ReportDialog } from "@/components/ReportDialog";
 import { REPORT_COPY } from "@/lib/i18n/report-copy";
 import { SUSPICIOUS_COPY, suspiciousReasonLabel } from "@/lib/suspicious";
@@ -113,7 +113,7 @@ export function PublicProfileView({
       return;
     }
     if (!profile.is_locked) {
-      publicApi.trackView(username, { referrer: document.referrer, visitor_id: visitorId() }).catch(() => {});
+      publicApi.trackView(username, { referrer: document.referrer, visitor_id: visitorId(), source: trackSource() }).catch(() => {});
     }
   }, [preview, profile.is_locked, profile.redirect_url, username]);
 
@@ -139,7 +139,7 @@ export function PublicProfileView({
   function onLinkClick(linkId: string, platform?: string) {
     if (preview) return;
     publicApi
-      .click(username, linkId, { referrer: document.referrer, visitor_id: visitorId(), platform })
+      .click(username, linkId, { referrer: document.referrer, visitor_id: visitorId(), platform, source: trackSource() })
       .catch(() => {});
   }
 
@@ -163,6 +163,7 @@ export function PublicProfileView({
       const res = await publicApi.click(username, lockPrompt.id, {
         referrer: document.referrer,
         visitor_id: visitorId(),
+        source: trackSource(),
         unlock_code: linkCode,
       });
       setLockPrompt(null);
@@ -490,6 +491,7 @@ export function PublicProfileView({
                 .trackCtaClick(username, {
                   referrer: typeof document !== "undefined" ? document.referrer : undefined,
                   visitor_id: visitorId(),
+                  source: trackSource(),
                 })
                 .catch(() => {});
             }}

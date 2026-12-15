@@ -1,13 +1,64 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { publicApi } from "@/lib/api";
 import type { SiteLang } from "@/lib/i18n/site";
 
-const COPY: Record<SiteLang, Record<string, string>> = {
-  en: { url: "Web address", fg: "QR color", bg: "Background", make: "Create QR code", busy: "Creating…", error: "Could not create the code. Check the address and try again.", alt: "Your QR code" },
-  es: { url: "Dirección web", fg: "Color del QR", bg: "Fondo", make: "Crear código QR", busy: "Creando…", error: "No pudimos crear el código. Revisa la dirección e intenta de nuevo.", alt: "Tu código QR" },
-  pt: { url: "Endereço web", fg: "Cor do QR", bg: "Fundo", make: "Criar QR code", busy: "Criando…", error: "Não foi possível criar o código. Confira o endereço e tente de novo.", alt: "Seu QR code" },
+const COPY: Record<
+  SiteLang,
+  {
+    url: string;
+    fg: string;
+    bg: string;
+    make: string;
+    busy: string;
+    error: string;
+    alt: string;
+    inviteTitle: string;
+    inviteText: string;
+    inviteCta: string;
+  }
+> = {
+  en: {
+    url: "Web address",
+    fg: "QR color",
+    bg: "Background",
+    make: "Create QR code",
+    busy: "Creating…",
+    error: "Could not create the code. Check the address and try again.",
+    alt: "Your QR code",
+    inviteTitle: "Want a QR code you can edit later?",
+    inviteText:
+      "Create a free Bitlink short link and its QR code keeps working when you change the destination. You also see how many people scan it.",
+    inviteCta: "Create my free account",
+  },
+  es: {
+    url: "Dirección web",
+    fg: "Color del QR",
+    bg: "Fondo",
+    make: "Crear código QR",
+    busy: "Creando…",
+    error: "No pudimos crear el código. Revisa la dirección e intenta de nuevo.",
+    alt: "Tu código QR",
+    inviteTitle: "¿Quieres un QR que puedas editar después?",
+    inviteText:
+      "Crea un link corto gratis en Bitlink y su QR sigue funcionando aunque cambies el destino. Además ves cuánta gente lo escanea.",
+    inviteCta: "Crear mi cuenta gratis",
+  },
+  pt: {
+    url: "Endereço web",
+    fg: "Cor do QR",
+    bg: "Fundo",
+    make: "Criar QR code",
+    busy: "Criando…",
+    error: "Não foi possível criar o código. Confira o endereço e tente de novo.",
+    alt: "Seu QR code",
+    inviteTitle: "Quer um QR code que dá para editar depois?",
+    inviteText:
+      "Crie um link curto grátis no Bitlink e o QR continua funcionando mesmo que você mude o destino. Você também vê quantas pessoas escaneiam.",
+    inviteCta: "Criar minha conta grátis",
+  },
 };
 
 export function QrGenerator({ lang }: { lang: SiteLang }) {
@@ -87,18 +138,27 @@ export function QrGenerator({ lang }: { lang: SiteLang }) {
         </p>
       )}
       {preview && (
-        <div className="flex flex-wrap items-center gap-5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={preview.src} alt={t.alt} className="w-48 rounded-lg ring-1 ring-ink/10" />
-          <div className="flex gap-2">
-            <button type="button" className="mu-btn-primary" onClick={() => download("png")}>
-              PNG
-            </button>
-            <button type="button" className="mu-btn-ghost" onClick={() => download("svg")}>
-              SVG
-            </button>
+        <>
+          <div className="flex flex-wrap items-center gap-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={preview.src} alt={t.alt} className="w-48 rounded-lg ring-1 ring-ink/10" />
+            <div className="flex gap-2">
+              <button type="button" className="mu-btn-primary" onClick={() => download("png")}>
+                PNG
+              </button>
+              <button type="button" className="mu-btn-ghost" onClick={() => download("svg")}>
+                SVG
+              </button>
+            </div>
           </div>
-        </div>
+          <aside className="rounded-2xl bg-mist p-5">
+            <p className="font-display text-lg font-bold">{t.inviteTitle}</p>
+            <p className="mt-1 text-meetup-muted">{t.inviteText}</p>
+            <Link href="/register" className="mu-btn-primary mt-4 inline-block">
+              {t.inviteCta}
+            </Link>
+          </aside>
+        </>
       )}
     </div>
   );

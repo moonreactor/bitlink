@@ -132,6 +132,28 @@ def unsubscribe_url(user: User, language: str) -> str:
     return f"{settings.public_api_base}/api/v1/email/unsubscribe?{query}"
 
 
+# ---------------------------------------------------------------- showcase consent links
+
+
+def showcase_token(user_id: uuid.UUID | str) -> str:
+    msg = f"showcase:{user_id}".encode()
+    return hmac.new(settings.SECRET_KEY.encode(), msg, hashlib.sha256).hexdigest()[:32]
+
+
+def valid_showcase_token(user_id: uuid.UUID | str, token: str) -> bool:
+    return hmac.compare_digest(showcase_token(user_id), token or "")
+
+
+def showcase_url(user: User, answer: str, language: str) -> str:
+    """Opens a confirmation page (GET never records: mail scanners open every link)."""
+    query = urlencode({"u": str(user.id), "t": showcase_token(user.id), "a": answer, "l": language})
+    return f"{settings.public_api_base}/api/v1/email/showcase?{query}"
+
+
+# Kinds that carry the "can we feature you?" question with an accept and a decline button.
+SHOWCASE_KINDS = frozenset({"verification_approved"})
+
+
 # ---------------------------------------------------------------- sending
 
 
@@ -168,6 +190,11 @@ def send_email(
     if profile:
         context.update(username=profile.username, profile_url=profile_url(profile).split("://")[-1])
     context.update(ctx or {})
+    if kind in SHOWCASE_KINDS:
+        context.update(
+            showcase_accept_url=showcase_url(user, "accepted", lang),
+            showcase_decline_url=showcase_url(user, "declined", lang),
+        )
 
     unsub = unsubscribe_url(user, lang) if kind in MARKETING_KINDS else None
     rendered = render(kind, lang, context, cta_url=cta_url or web_url(cta_path or "/dashboard"), unsubscribe_url=unsub)

@@ -1,6 +1,8 @@
 import { MarketingPage } from "@/components/marketing/MarketingPage";
 import { QrGenerator } from "@/components/tools/QrGenerator";
 import { UtmBuilder } from "@/components/tools/UtmBuilder";
+import { ShortLinkChecker } from "@/components/tools/ShortLinkChecker";
+import { WhatsappLinkGenerator } from "@/components/tools/WhatsappLinkGenerator";
 import { shortenerPath, SITE_LANGS, type SiteLang } from "@/lib/i18n/site";
 import { TOOL_IDS, toolPath, TOOLS, type ToolId } from "@/lib/tools";
 
@@ -8,6 +10,38 @@ const OTHERS: Record<SiteLang, [string, string]> = {
   en: ["More free tools", "URL shortener"],
   es: ["Más herramientas gratis", "Acortador de links"],
   pt: ["Mais ferramentas grátis", "Encurtador de links"],
+};
+
+/** Sign-up invite under tools that don't show one after a successful result (QR/UTM do). */
+const AFTER: Partial<Record<ToolId, Record<SiteLang, { title: string; text: string }>>> = {
+  whatsapp: {
+    en: {
+      title: "Want to know how many people tap it?",
+      text: "Shorten the link in a free account, or put all your links on one Bitlink page for your WhatsApp Business profile.",
+    },
+    es: {
+      title: "¿Quieres saber cuánta gente lo toca?",
+      text: "Acorta el link en una cuenta gratis, o pon todos tus links en una página Bitlink para tu perfil de WhatsApp Business.",
+    },
+    pt: {
+      title: "Quer saber quantas pessoas tocam?",
+      text: "Encurte o link numa conta grátis, ou coloque todos os seus links numa página Bitlink para o perfil do WhatsApp Business.",
+    },
+  },
+  checker: {
+    en: {
+      title: "Want links people can trust?",
+      text: "Create your own short links and add a verified badge to your profile for free.",
+    },
+    es: {
+      title: "¿Quieres links en los que se pueda confiar?",
+      text: "Crea tus propios links cortos y pide gratis la insignia de verificado para tu perfil.",
+    },
+    pt: {
+      title: "Quer links em que as pessoas possam confiar?",
+      text: "Crie seus próprios links curtos e peça grátis o selo de verificado para o seu perfil.",
+    },
+  },
 };
 
 export function ToolPage({ id, lang }: { id: ToolId; lang: SiteLang }) {
@@ -18,13 +52,14 @@ export function ToolPage({ id, lang }: { id: ToolId; lang: SiteLang }) {
       content={TOOLS[id][lang]}
       path={toolPath(id, lang)}
       alternates={Object.fromEntries(SITE_LANGS.map((l) => [l, toolPath(id, l)])) as Record<SiteLang, string>}
+      afterTool={AFTER[id]?.[lang]}
       othersTitle={title}
       others={[
         ...TOOL_IDS.filter((o) => o !== id).map((o) => ({ href: toolPath(o, lang), label: TOOLS[o][lang].nav })),
         { href: shortenerPath(lang), label: shortener },
       ]}
     >
-      {id === "qr" ? <QrGenerator lang={lang} /> : <UtmBuilder lang={lang} />}
+      {id === "qr" ? <QrGenerator lang={lang} /> : id === "utm" ? <UtmBuilder lang={lang} /> : id === "whatsapp" ? <WhatsappLinkGenerator lang={lang} /> : <ShortLinkChecker lang={lang} />}
     </MarketingPage>
   );
 }

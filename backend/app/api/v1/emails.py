@@ -80,8 +80,9 @@ _UNSUB_COPY = {
 }
 
 
-def _page(lang: str, message: str, form: str = "") -> HTMLResponse:
-    c = _UNSUB_COPY[lang]
+def _page(lang: str, message: str, form: str = "", title: str | None = None) -> HTMLResponse:
+    """A minimal branded page for links opened from emails (no login)."""
+    c = {**_UNSUB_COPY[lang], **({"title": title} if title else {})}
     return HTMLResponse(
         f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
@@ -475,7 +476,14 @@ def preview_email(
     _: User = Depends(get_current_superuser),
 ) -> HTMLResponse:
     """Render an email with sample data (nothing is sent)."""
-    ctx = {"name": "Lucía", "username": "lucia", "profile_url": "bitlink.click/lucia", **_SAMPLE_CTX}
+    ctx = {
+        "name": "Lucía",
+        "username": "lucia",
+        "profile_url": "bitlink.click/lucia",
+        "showcase_accept_url": web_url("/#showcase-accept"),
+        "showcase_decline_url": web_url("/#showcase-decline"),
+        **_SAMPLE_CTX,
+    }
     rendered = render(_kind(kind), lang, ctx, cta_url=web_url("/dashboard"), unsubscribe_url=web_url("/#unsubscribe"))
     return HTMLResponse(rendered.html)
 

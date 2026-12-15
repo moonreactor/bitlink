@@ -90,12 +90,12 @@ def _public_products(profile: Profile) -> list[PublicProductOut]:
     ]
 
 
-def _client_meta(request: Request, referrer: str | None, visitor_id: str | None) -> dict:
+def _client_meta(request: Request, referrer: str | None, visitor_id: str | None, source: str | None = None) -> dict:
     ua = request.headers.get("user-agent")
     ip = client_ip(request)
     return {
         "visitor_hash": hash_visitor(visitor_id, ua, ip),
-        "referrer": normalize_referrer(referrer or request.headers.get("referer")),
+        "referrer": normalize_referrer(referrer or request.headers.get("referer"), source),
         "user_agent": ua,
         "country": visitor_country(request),
         "device": detect_device(ua),
@@ -156,6 +156,22 @@ def resolve_by_domain(host: str, db: Session = Depends(get_db)) -> PublicDomainR
     return PublicDomainResolveOut(username=profile.username, custom_domain=profile.custom_domain)
 
 
+def _directory_items(rows: list[Profile]) -> list[PublicDirectoryItem]:
+    return [
+        PublicDirectoryItem(
+            username=p.username,
+            display_name=p.display_name,
+            bio=p.bio,
+            avatar_url=p.avatar_url,
+            language=p.language,
+            is_verified=bool(p.is_verified),
+            verification_type=verification_fields(p)["verification_type"],
+            updated_at=p.updated_at,
+        )
+        for p in rows
+    ]
+
+
 @router.get("/directory", response_model=list[PublicDirectoryItem])
 def public_directory(
     limit: int = Query(default=12, ge=1, le=5000),
@@ -171,19 +187,24 @@ def public_directory(
         q = q.filter(Profile.language == lang)
     # Verified profiles first (a perk of the badge), then the most recently updated.
     rows = q.order_by(Profile.is_verified.desc(), Profile.updated_at.desc()).limit(limit).all()
-    return [
-        PublicDirectoryItem(
-            username=p.username,
-            display_name=p.display_name,
-            bio=p.bio,
-            avatar_url=p.avatar_url,
-            language=p.language,
-            is_verified=bool(p.is_verified),
-            verification_type=verification_fields(p)["verification_type"],
-            updated_at=p.updated_at,
-        )
-        for p in rows
-    ]
+    return _directory_items(rows)
+
+
+@router.get("/showcase", response_model=list[PublicDirectoryItem])
+def public_showcase(
+    limit: int = Query(default=24, ge=1, le=100),
+    lang: str | None = Query(default=None, pattern="^(en|es|pt)$"),
+    db: Session = Depends(get_db),
+) -> list[PublicDirectoryItem]:
+    """Marketing gallery: only unlocked profiles that accepted showcase consent."""
+    q = db.query(Profile).filter(
+        Profile.showcase_consent == "accepted",
+        Profile.profile_password_hash.is_(None),
+    )
+    if lang:
+        q = q.filter(Profile.language == lang)
+    rows = q.order_by(Profile.showcase_consent_at.desc().nulls_last(), Profile.updated_at.desc()).limit(limit).all()
+    return _directory_items(rows)
 
 
 @router.get("/{username}", response_model=PublicProfileOut)
@@ -333,6 +354,7 @@ def track_view(
         request,
         payload.referrer if payload else None,
         payload.visitor_id if payload else None,
+        payload.source if payload else None,
     )
     db.add(PageView(profile_id=profile.id, **meta))
     db.commit()
@@ -355,6 +377,7 @@ def track_create_cta_click(
         request,
         payload.referrer if payload else None,
         payload.visitor_id if payload else None,
+        payload.source if payload else None,
     )
     ua = meta.get("user_agent")
     referrer = meta.get("referrer")
@@ -399,7 +422,7 @@ def track_click(
         if found:
             target, platform = found, payload.platform
 
-    meta = _client_meta(request, payload.referrer, payload.visitor_id)
+    meta = _client_meta(request, payload.referrer, payload.visitor_id, payload.source)
     db.add(LinkClick(link_id=link.id, profile_id=profile.id, platform=platform, **meta))
     db.commit()
     return ClickResponse(url=target, unlocked=True)
