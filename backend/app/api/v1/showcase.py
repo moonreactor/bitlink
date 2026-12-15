@@ -85,6 +85,20 @@ _COPY = {
         "done_declined": "Tercatat: kami tidak akan menampilkan profilmu di situs maupun promosi kami. Berubah pikiran? Buka lagi link di email.",
         "invalid": "Link ini tidak valid.",
     },
+    "fr": {
+        "title": "Apparaître sur Bitlink",
+        "ask": (
+            "Nous aimerions présenter ton profil vérifié sur le site de Bitlink et dans notre promotion "
+            "(réseaux sociaux, publicités, newsletters) : ton nom, ta photo de profil et un lien vers ta page. "
+            "C’est une façon de plus pour de nouvelles personnes de te trouver."
+        ),
+        "accepted": "Oui, vous pouvez me présenter",
+        "declined": "Non, je préfère que non",
+        "current": "Ta réponse actuelle : {answer}.",
+        "done_accepted": "Merci ! Nous avons noté que nous pouvons présenter ton profil. Tu as changé d’avis ? Rouvre le lien de l’e-mail et choisis l’autre option.",
+        "done_declined": "C’est noté : nous ne présenterons pas ton profil sur notre site ni dans notre promotion. Tu as changé d’avis ? Rouvre le lien de l’e-mail.",
+        "invalid": "Ce lien n’est pas valide.",
+    },
 }
 
 _BUTTON = (

@@ -1,4 +1,5 @@
 import { LatestPosts } from "@/components/blog/LatestPosts";
+import type { Lang } from "@/lib/content/types";
 import { faqLd, JsonLd, organizationLd, siteNavigationLd, softwareLd, websiteLd } from "@/lib/jsonld";
 import { LANDING } from "@/lib/i18n/landing-copy";
 import { aboutPath, hasBlog, homePath, resourcesPath, shortenerPath, type SiteLang } from "@/lib/i18n/site";
@@ -28,7 +29,7 @@ export function HomePage({ lang }: { lang: SiteLang }) {
           ],
         }}
       />
-      <LandingPage lang={lang} latestPosts={hasBlog(lang) ? <LatestPosts lang={lang} /> : undefined} />
+      <LandingPage lang={lang} latestPosts={hasBlog(lang) ? <LatestPosts lang={lang as Lang} /> : undefined} />
     </>
   );
 }

@@ -7,14 +7,14 @@ PROFILE = "/api/v1/me/profile"
 
 @pytest.mark.parametrize(
     ("sent", "stored"),
-    [("es", "es"), ("pt", "pt"), ("en", "en"), ("id", "id"), ("ES", "es"), ("es-AR", "es"), ("pt-BR", "pt"), ("id-ID", "id")],
+    [("es", "es"), ("pt", "pt"), ("en", "en"), ("id", "id"), ("ES", "es"), ("es-AR", "es"), ("pt-BR", "pt"), ("id-ID", "id"), ("fr", "fr"), ("fr-FR", "fr")],
 )
 def test_register_stores_the_signup_language(client, sent, stored):
     headers = register(client, "alice", language=sent)
     assert client.get(PROFILE, headers=headers).json()["language"] == stored
 
 
-@pytest.mark.parametrize("sent", [None, "", "fr", "zz", "  "])
+@pytest.mark.parametrize("sent", [None, "", "de", "zz", "  "])
 def test_register_ignores_unsupported_language(client, sent):
     body = {} if sent is None else {"language": sent}
     headers = register(client, "alice", **body)
@@ -36,7 +36,7 @@ def test_update_language(client):
 
 def test_update_language_rejects_unknown_values(client):
     headers = register(client, "alice", language="es")
-    res = client.patch(PROFILE, json={"language": "fr"}, headers=headers)
+    res = client.patch(PROFILE, json={"language": "de"}, headers=headers)
     assert res.status_code == 422
     assert client.get(PROFILE, headers=headers).json()["language"] == "es"
 

@@ -152,6 +152,49 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    fr: {
+      "slug": "qr-codes",
+      "nav": "QR codes",
+      "title": "QR codes dynamiques pour tes liens courts, gratuits | Bitlink",
+      "description": "Transforme n’importe quel lien court Bitlink en QR code que tu pourras rediriger plus tard. PNG ou SVG, tes couleurs, statistiques de scan incluses. Gratuit.",
+      "h1": "Des QR codes qui survivent à un changement de plan",
+      "lead": "Chaque code pointe vers un lien court : tu peux changer la destination après l’impression et voir combien de personnes l’ont utilisé.",
+      "benefits": [
+        {
+          "title": "Destination modifiable",
+          "text": "Change la destination du lien court ; le code imprimé reste le même."
+        },
+        {
+          "title": "PNG et SVG",
+          "text": "SVG pour l’impression à toutes les tailles, PNG pour les écrans."
+        },
+        {
+          "title": "Tes couleurs et ta photo",
+          "text": "Choisis les couleurs et ajoute ta photo de profil au centre (PNG)."
+        },
+        {
+          "title": "Statistiques",
+          "text": "Clics par jour, pays, appareil et source."
+        }
+      ],
+      "steps": [
+        "Crée un lien court dans ton tableau de bord.",
+        "Ouvre QR codes et sélectionne le lien.",
+        "Choisis les couleurs et télécharge le PNG ou le SVG.",
+        "Modifie la destination quand tu en as besoin."
+      ],
+      "faqs": [
+        {
+          "q": "Les codes expirent-ils ?",
+          "a": "Les codes des liens de ton compte n’expirent pas à cause d’une offre : il n’y a pas d’offres payantes."
+        },
+        {
+          "q": "Quelle différence avec le générateur de QR code gratuit ?",
+          "a": "Le générateur crée un code statique qui contient l’adresse elle-même. Celui de ton tableau de bord passe par un lien court : il peut donc être modifié et mesuré."
+        }
+      ],
+      "guides": []
+    },
     id: {
       "slug": "kode-qr",
       "nav": "Kode QR",
@@ -351,6 +394,51 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
           slug: "o-que-sao-parametros-utm",
           label: "O que são parâmetros UTM"
         }
+      ]
+    },
+    fr: {
+      "slug": "statistiques",
+      "nav": "Statistiques",
+      "title": "Statistiques gratuites de liens et de page de bio avec export CSV | Bitlink",
+      "description": "Vois les vues, clics, pays, appareils et sources de ta page et de tes liens courts. Export en CSV. Gratuit, sans offre payante.",
+      "h1": "Sache quel lien mérite le clic",
+      "lead": "Les vues et les clics de ton profil, avec le détail de chaque lien court.",
+      "benefits": [
+        {
+          "title": "Vues et clics",
+          "text": "Compare le nombre de personnes qui arrivent avec le nombre de celles qui cliquent."
+        },
+        {
+          "title": "D’où ils viennent",
+          "text": "Sources de trafic, pays et appareils."
+        },
+        {
+          "title": "Par plateforme de sortie",
+          "text": "Vois si tes fans choisissent Spotify, Apple Music, YouTube Music ou Deezer."
+        },
+        {
+          "title": "Export CSV",
+          "text": "Emporte les clics et les abonnés dans un tableur."
+        }
+      ],
+      "steps": [
+        "Publie ta page ou crée un lien court.",
+        "Partage-la avec un lien court différent par canal.",
+        "Ouvre le tableau de bord et choisis une période.",
+        "Remonte ton meilleur lien et exporte le rapport."
+      ],
+      "faqs": [
+        {
+          "q": "Les statistiques avancées sont-elles payantes ?",
+          "a": "Non. Bitlink n’a pas d’offres payantes."
+        },
+        {
+          "q": "Puis-je aussi utiliser Google Analytics ou Meta Pixel ?",
+          "a": "Oui, tu peux les ajouter à ta page."
+        }
+      ],
+      "guides": [
+        { "slug": "parametres-utm-definition-et-exemples", "label": "Les paramètres UTM expliqués" }
       ]
     },
     id: {
@@ -554,6 +642,53 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    fr: {
+      "slug": "domaine-personnalise",
+      "nav": "Domaine personnalisé",
+      "title": "Lien en bio sur ton propre domaine, gratuit | Bitlink",
+      "description": "Publie ta page Bitlink sur liens.tamarque.fr avec un enregistrement TXT et un CNAME. Bitlink ne facture rien pour ça.",
+      "h1": "Ta page, sur ton propre domaine",
+      "lead": "Utilise un sous-domaine que tu possèdes déjà pour que les gens voient ta marque dans la barre d’adresse.",
+      "benefits": [
+        {
+          "title": "Ta marque",
+          "text": "liens.tamarque.fr plutôt qu’une adresse générique."
+        },
+        {
+          "title": "Vérification simple",
+          "text": "Un enregistrement TXT prouve la propriété, un CNAME pointe le sous-domaine."
+        },
+        {
+          "title": "Sans frais en plus",
+          "text": "Bitlink ne facture rien ; tu ne paies que le domaine chez ton registrar."
+        },
+        {
+          "title": "Il reste à toi",
+          "text": "Le domaine t’appartient même si tu changes d’outil."
+        }
+      ],
+      "steps": [
+        "Saisis le sous-domaine dans Paramètres, Domaine personnalisé.",
+        "Crée l’enregistrement TXT indiqué.",
+        "Crée le CNAME et active le HTTPS chez ton fournisseur DNS ou d’hébergement.",
+        "Clique sur vérifier."
+      ],
+      "faqs": [
+        {
+          "q": "Bitlink me fournit-il un domaine ?",
+          "a": "Non. Tu apportes un domaine que tu possèdes déjà."
+        },
+        {
+          "q": "Qui configure le HTTPS ?",
+          "a": "Tu actives le certificat chez ton fournisseur DNS ou d’hébergement."
+        },
+        {
+          "q": "Cela s’applique-t-il aux liens courts ?",
+          "a": "Le domaine personnalisé est pour ta page de profil."
+        }
+      ],
+      "guides": []
+    },
     id: {
       "slug": "domain-sendiri",
       "nav": "Domain sendiri",
@@ -747,6 +882,49 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    fr: {
+      "slug": "smart-link-musique",
+      "nav": "Smart link musical",
+      "title": "Smart link musical avec extraits et clics par plateforme | Bitlink",
+      "description": "Une seule carte pour ta sortie avec Spotify, Apple Music, YouTube Music et Deezer, un extrait de 30 secondes et les clics par plateforme. Gratuit.",
+      "h1": "Une carte de sortie, toutes les plateformes",
+      "lead": "Ajoute ton morceau ou ton album à ta page et laisse chaque fan écouter là où il est déjà.",
+      "benefits": [
+        {
+          "title": "Quatre plateformes",
+          "text": "Spotify, Apple Music, YouTube Music et Deezer."
+        },
+        {
+          "title": "Extrait de 30 secondes",
+          "text": "Les fans peuvent écouter avant de choisir."
+        },
+        {
+          "title": "Clics par plateforme",
+          "text": "Vois quel service utilise ton public."
+        },
+        {
+          "title": "Sur ta page",
+          "text": "Billets, merch et vidéos sont à côté de la sortie."
+        }
+      ],
+      "steps": [
+        "Crée ta page.",
+        "Ajoute une carte de sortie pour ton morceau ou ton album.",
+        "Vérifie les liens de chaque plateforme.",
+        "Partage ta page et regarde les clics."
+      ],
+      "faqs": [
+        {
+          "q": "C’est gratuit ?",
+          "a": "Oui, sans offres payantes."
+        },
+        {
+          "q": "Puis-je le programmer ?",
+          "a": "Tu peux programmer des liens pour qu’ils apparaissent le jour de la sortie."
+        }
+      ],
+      "guides": []
+    },
     id: {
       "slug": "smart-link-musik",
       "nav": "Smart link musik",
@@ -793,7 +971,7 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
   }
 };
 
-const BASE: Record<SiteLang, string> = { en: "/features", es: "/es/funciones", pt: "/pt/funcionalidades", id: "/id/fitur" };
+const BASE: Record<SiteLang, string> = { en: "/features", es: "/es/funciones", pt: "/pt/funcionalidades", id: "/id/fitur", fr: "/fr/fonctionnalites" };
 
 export function featurePath(id: FeatureId, lang: SiteLang): string {
   return `${BASE[lang]}/${FEATURES[id][lang].slug}`;

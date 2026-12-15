@@ -226,6 +226,56 @@ export const LINK_IN_BIO_COPY: Record<SiteLang, Copy> = {
       { href: "/id/buat-link-whatsapp", label: "Buat link WhatsApp (wa.me) gratis" },
     ],
   },
+  fr: {
+    title: "Lien en bio gratuit : liens illimités avec statistiques | Bitlink",
+    description:
+      "Crée une page de lien en bio gratuite en quelques minutes : liens illimités, sections, intégrations YouTube et Spotify, QR codes et statistiques de clics. Sans abonnement, sans carte bancaire.",
+    h1: "Lien en bio gratuit, avec des liens illimités",
+    lead: "Un seul lien court — bitlink.click/tonnom — qui ouvre une page avec tout ce que tu partages : boutique, musique, vidéos, WhatsApp, réservations. Colle-le dans ta bio Instagram, TikTok ou YouTube.",
+    cta: "Créer mon lien en bio",
+    ctaNote: "Gratuit pour toujours. Sans abonnement, sans carte bancaire.",
+    featuresTitle: "Tout est inclus, gratuitement",
+    features: [
+      { title: "Liens et sections illimités", text: "Regroupe tes liens en sections titrées et affiche-les en liste ou en grille." },
+      { title: "Smart links musicaux et intégrations", text: "Colle un lien de morceau : une carte avec Spotify, Apple Music, YouTube Music et Deezer, et un extrait de 30 secondes. Les vidéos YouTube se lisent directement sur ta page." },
+      { title: "Statistiques de clics", text: "Vues, clics par lien, sources, pays et appareils, avec export CSV." },
+      { title: "Liens courts et QR codes", text: "Un lien court et un QR code pour chaque campagne, avec UTM." },
+      { title: "Vends avec 0 % de commission", text: "Des cartes produit avec des liens de paiement (Stripe, PayPal…)." },
+      { title: "Ton propre domaine", text: "Pointe un domaine que tu possèdes vers ta page pour le lien en bio le plus court." },
+    ],
+    compareTitle: "Bitlink vs les offres gratuites habituelles",
+    compareHead: ["", "Bitlink", "Offre gratuite habituelle"],
+    compareRows: [
+      ["Liens sur ta page", "Illimités", "Souvent limités"],
+      ["Statistiques de clics", "Incluses", "Souvent payantes"],
+      ["Liens courts + QR codes", "Illimités", "Non inclus ou plafonnés"],
+      ["Domaine personnalisé", "Gratuit", "Payant"],
+      ["Prix", "0 €", "0 € avec des options payantes"],
+    ],
+    stepsTitle: "Comment créer ton lien en bio",
+    steps: [
+      "Inscris-toi gratuitement et réserve bitlink.click/tonnom.",
+      "Ajoute tes liens, sections et intégrations ; mets ton objectif principal en premier.",
+      "Choisis un thème, des couleurs et des polices.",
+      "Colle le lien dans tes bios Instagram, TikTok et YouTube.",
+    ],
+    faqTitle: "Questions fréquentes",
+    faqs: [
+      { q: "Qu’est-ce qu’un lien en bio ?", a: "Une URL unique que tu mets dans la bio de tes réseaux sociaux et qui ouvre une page avec tous tes liens. On parle aussi de « bio link », de « lien de liens » ou de hub de liens." },
+      { q: "Le lien en bio de Bitlink est-il vraiment gratuit ?", a: "Oui. Toutes les fonctionnalités sont gratuites : liens illimités, statistiques, liens courts, QR codes et domaines personnalisés. Il n’y a aucun abonnement." },
+      { q: "Ça marche pour Instagram et TikTok ?", a: "Oui. Colle bitlink.click/tonnom dans le champ site web de ton profil Instagram, TikTok, YouTube, X ou Threads." },
+      { q: "Puis-je voir qui clique sur mon lien en bio ?", a: "Tu vois des statistiques anonymes : vues, clics par lien, pays, appareils et sources de trafic." },
+      { q: "Bitlink, c’est la même chose que Bitly ou Linktree ?", a: "Non. Bitlink est un produit indépendant. C’est une alternative gratuite à Linktree pour les pages de bio et à Bitly pour les liens courts." },
+    ],
+    guidesTitle: "Outils gratuits",
+    guides: [
+      { href: "/fr/generateur-lien-whatsapp", label: "Créer un lien WhatsApp (wa.me) gratuit" },
+      { href: "/fr/generateur-de-qr-code", label: "Créer un QR code avec logo" },
+      { href: "/fr/generateur-utm", label: "Créer un lien avec paramètres UTM" },
+      { href: "/raccourcisseur-de-liens", label: "Raccourcisseur d’URL gratuit" },
+      { href: "/fr/verificateur-de-liens-courts", label: "Vérifier où mène un lien court" },
+    ],
+  },
 };
 
 export function LinkInBioPage({ lang }: { lang: SiteLang }) {

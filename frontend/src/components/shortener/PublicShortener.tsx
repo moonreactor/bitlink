@@ -88,6 +88,26 @@ const COPY: Record<SiteLang, Record<string, string>> = {
     back: "Edit link",
     invalidEmail: "Masukkan email yang valid.",
   },
+  fr: {
+    placeholder: "Colle ton lien long…",
+    button: "Raccourcir",
+    loading: "Raccourcissement…",
+    copy: "Copier",
+    copied: "Copié",
+    note: "Les liens sans compte sont supprimés au bout de 60 jours. Crée un compte gratuit pour les garder pour toujours et voir combien de personnes cliquent.",
+    cta: "Crée un compte gratuit pour suivre les clics",
+    login: "J’ai déjà un compte",
+    error: "Impossible de raccourcir ce lien. Réessaie.",
+    label: "URL longue",
+    askTitle: "Tu veux suivre ce lien ?",
+    askBody: "Saisis ton e-mail pour créer un compte gratuit, voir les clics par pays, appareil et source, et garder le lien pour toujours. Les liens sans compte sont supprimés au bout de 60 jours.",
+    emailLabel: "Ton e-mail",
+    emailPlaceholder: "toi@email.com",
+    withAccount: "Créer un compte et suivre",
+    anonymous: "Continuer sans compte",
+    back: "Modifier le lien",
+    invalidEmail: "Saisis une adresse e-mail valide.",
+  },
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

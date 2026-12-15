@@ -13,6 +13,7 @@ const OTHERS: Record<SiteLang, string> = {
   es: "Bitlink para otros usos",
   pt: "Bitlink para outros usos",
   id: "Bitlink untuk kebutuhan lain",
+  fr: "Bitlink pour d’autres usages",
 };
 
 export function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteLang }) {

@@ -5,14 +5,29 @@ import { REPORT_COPY } from "@/lib/i18n/report-copy";
 import { SOLUTION_IDS, solutionPath, SOLUTIONS } from "@/lib/solutions";
 import { FEATURE_IDS, featurePath, FEATURES } from "@/lib/features";
 import { TOOL_IDS, toolPath, TOOLS } from "@/lib/tools";
-import { aboutPath, examplesPath, homePath, linkInBioPath, resourcesPath, shortenerPath, successStoriesPath, type SiteLang } from "@/lib/i18n/site";
+import { aboutPath, examplesPath, hasBlog, homePath, linkInBioPath, resourcesPath, SITE_LANGS, shortenerPath, successStoriesPath, type SiteLang } from "@/lib/i18n/site";
 
-const SOLUTIONS_TITLE: Record<SiteLang, string> = { en: "Solutions", es: "Soluciones", pt: "Soluções", id: "Solusi" };
-const FEATURES_TITLE: Record<SiteLang, string> = { en: "Features", es: "Funciones", pt: "Funcionalidades", id: "Fitur" };
-const TOOLS_TITLE: Record<SiteLang, string> = { en: "Free tools", es: "Herramientas", pt: "Ferramentas", id: "Alat gratis" };
-const RESOURCES_LABEL: Record<SiteLang, string> = { en: "All resources", es: "Todos los recursos", pt: "Todos os recursos", id: "Semua sumber daya" };
-const EXAMPLES_LABEL: Record<SiteLang, string> = { en: "Examples", es: "Ejemplos", pt: "Exemplos", id: "Contoh" };
-const STORIES_LABEL: Record<SiteLang, string> = { en: "Success stories", es: "Casos de éxito", pt: "Casos de sucesso", id: "Kisah sukses" };
+const SOLUTIONS_TITLE: Record<SiteLang, string> = { en: "Solutions", es: "Soluciones", pt: "Soluções", id: "Solusi", fr: "Solutions" };
+const FEATURES_TITLE: Record<SiteLang, string> = { en: "Features", es: "Funciones", pt: "Funcionalidades", id: "Fitur", fr: "Fonctionnalités" };
+const TOOLS_TITLE: Record<SiteLang, string> = { en: "Free tools", es: "Herramientas", pt: "Ferramentas", id: "Alat gratis", fr: "Outils gratuits" };
+const RESOURCES_LABEL: Record<SiteLang, string> = { en: "All resources", es: "Todos los recursos", pt: "Todos os recursos", id: "Semua sumber daya", fr: "Toutes les ressources" };
+const EXAMPLES_LABEL: Record<SiteLang, string> = { en: "Examples", es: "Ejemplos", pt: "Exemplos", id: "Contoh", fr: "Exemples" };
+const STORIES_LABEL: Record<SiteLang, string> = { en: "Success stories", es: "Casos de éxito", pt: "Casos de sucesso", id: "Kisah sukses", fr: "Histoires de réussite" };
+
+/** Each language's own name for its blog, shown to visitors of every other language. */
+const BLOG_LINK_LABEL: Record<SiteLang, string> = {
+  en: "Blog in English",
+  es: "Blog en español",
+  pt: "Blog em português",
+  id: "Blog dalam Bahasa Indonesia",
+  fr: "Blog en français",
+};
+
+const blogBase = (l: SiteLang) => (l === "en" ? "/blog" : `/${l}/blog`);
+
+/** Links to the blogs in the other languages, so every language is reachable from every footer. */
+const otherBlogs = (lang: SiteLang) =>
+  SITE_LANGS.filter((l) => l !== lang && hasBlog(l)).map((l) => ({ href: blogBase(l), label: BLOG_LINK_LABEL[l] }));
 
 type Column = { title: string; links: { href: string; label: string }[] };
 
@@ -24,16 +39,8 @@ function columns(lang: SiteLang): Column[] {
       { href: aboutPath(lang), label: f.about },
       { href: linkInBioPath(lang), label: f.linkInBio },
       { href: shortenerPath(lang), label: f.freeShortener },
-      // Cross-language entry points keep the other shorteners discoverable for SEO.
-      ...(lang === "en"
-        ? [
-            { href: shortenerPath("es"), label: "Acortador de links gratis" },
-            { href: shortenerPath("pt"), label: "Encurtador de links grátis" },
-            { href: shortenerPath("id"), label: "Pemendek link gratis" },
-          ]
-        : lang === "es"
-          ? [{ href: shortenerPath("pt"), label: "Encurtador de links grátis" }]
-          : [{ href: shortenerPath("es"), label: "Acortador de links gratis" }]),
+      // Cross-language entry points: every language links to the other shorteners (SEO + discovery).
+      ...SITE_LANGS.filter((l) => l !== lang).map((l) => ({ href: shortenerPath(l), label: LANDING[l].footer.freeShortener })),
       { href: "/register", label: f.signUp },
       { href: "/login", label: f.login },
     ],
@@ -55,10 +62,27 @@ function columns(lang: SiteLang): Column[] {
         title: f.blog,
         links: [
           { href: "/id/blog", label: "Blog Bitlink" },
-          { href: "/blog", label: "Blog in English" },
-          { href: "/es/blog", label: "Blog en español" },
-          { href: "/pt/blog", label: "Blog em português" },
+          ...otherBlogs(lang),
         ],
+      },
+    ];
+  }
+
+  if (lang === "fr") {
+    return [
+      product,
+      {
+        title: f.guides,
+        links: [
+          { href: "/fr/blog/qu-est-ce-qu-un-lien-en-bio", label: "Qu’est-ce qu’un lien en bio" },
+          { href: "/fr/blog/plusieurs-liens-dans-la-bio-instagram", label: "Plusieurs liens sur Instagram" },
+          { href: "/fr/blog/creer-un-lien-whatsapp", label: "Créer un lien WhatsApp" },
+          { href: "/fr/blog", label: "Tous les articles" },
+        ],
+      },
+      {
+        title: f.blog,
+        links: [{ href: "/fr/blog", label: "Blog Bitlink" }, ...otherBlogs(lang)],
       },
     ];
   }
@@ -77,8 +101,7 @@ function columns(lang: SiteLang): Column[] {
         title: f.blog,
         links: [
           { href: "/pt/blog", label: "Blog do Bitlink" },
-          { href: "/blog", label: "Blog in English" },
-          { href: "/es/blog", label: "Blog en español" },
+          ...otherBlogs(lang),
         ],
       },
     ];
@@ -98,8 +121,7 @@ function columns(lang: SiteLang): Column[] {
         title: f.blog,
         links: [
           { href: "/es/blog", label: "Blog de Bitlink" },
-          { href: "/blog", label: "Blog in English" },
-          { href: "/pt/blog", label: "Blog em português" },
+          ...otherBlogs(lang),
         ],
       },
     ];
@@ -123,9 +145,10 @@ function columns(lang: SiteLang): Column[] {
         { href: "/blog", label: "All articles" },
         { href: "/blog/category/news", label: "News" },
         { href: "/blog/link-in-bio-glossary", label: "Glossary" },
-        { href: "/es/blog", label: "Blog en español" },
+        ...otherBlogs(lang),
         { href: "/es/blog/que-es-un-link-en-bio", label: "Qué es un link en bio" },
-        { href: "/pt/blog", label: "Blog em português" },
+        { href: "/id/blog/apa-itu-link-di-bio", label: "Apa itu link di bio" },
+        { href: "/fr/blog/qu-est-ce-qu-un-lien-en-bio", label: "Qu’est-ce qu’un lien en bio" },
       ],
     },
   ];

@@ -61,7 +61,7 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
       ["Website", "bitlink.click"],
       ["Category", "Link-in-bio tool and URL shortener"],
       ["Price", "Free (no paid plans)"],
-      ["Languages", "English, Spanish, Brazilian Portuguese, Indonesian"],
+      ["Languages", "English, Spanish, Brazilian Portuguese, Indonesian, French"],
       ["Launched", "November 2026"],
       ["Affiliated with Bitly?", "No"],
     ],
@@ -126,7 +126,7 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
       ["Sitio web", "bitlink.click"],
       ["Categoría", "Link en bio y acortador de links"],
       ["Precio", "Gratis (sin planes pagos)"],
-      ["Idiomas", "Español, inglés, portugués de Brasil e indonesio"],
+      ["Idiomas", "Español, inglés, portugués de Brasil, indonesio y francés"],
       ["Lanzamiento", "Noviembre de 2026"],
       ["¿Está afiliado a Bitly?", "No"],
     ],
@@ -191,7 +191,7 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
       ["Site", "bitlink.click"],
       ["Categoria", "Link na bio e encurtador de links"],
       ["Preço", "Grátis (sem planos pagos)"],
-      ["Idiomas", "Português do Brasil, espanhol, inglês e indonésio"],
+      ["Idiomas", "Português do Brasil, espanhol, inglês, indonésio e francês"],
       ["Lançamento", "Novembro de 2026"],
       ["É afiliado ao Bitly?", "Não"],
     ],
@@ -256,7 +256,7 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
       ["Situs", "bitlink.click"],
       ["Kategori", "Link di bio dan pemendek link"],
       ["Harga", "Gratis (tanpa paket berbayar)"],
-      ["Bahasa", "Bahasa Indonesia, Inggris, Spanyol, dan Portugis (Brasil)"],
+      ["Bahasa", "Bahasa Indonesia, Inggris, Spanyol, Portugis (Brasil), dan Prancis"],
       ["Diluncurkan", "November 2026"],
       ["Berafiliasi dengan Bitly?", "Tidak"],
     ],
@@ -284,6 +284,71 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
       },
     ],
     cta: { shortener: "Pendekkan link gratis", signUp: "Buat Bitlink kamu", compare: "Perbandingan Bitlink vs Bitly (bahasa Inggris)", compareHref: "/blog/bitlink-vs-bitly" },
+  },
+  fr: {
+    title: "Bitlink : lien en bio et raccourcisseur d’URL gratuits — ce que c’est (pas Bitly)",
+    description:
+      "Bitlink (bitlink.click) est un lien en bio et un raccourcisseur d’URL gratuits, avec statistiques, QR codes et UTM. Ce n’est pas Bitly : un « bitlink » est le nom que Bitly donne à ses liens bit.ly.",
+    h1: "Qu’est-ce que Bitlink ?",
+    definition:
+      "Bitlink est une page de lien en bio et un raccourcisseur d’URL gratuits sur bitlink.click. Avec un seul compte, tu obtiens un profil sur bitlink.click/ton-nom et des liens courts illimités sur bitlink.click/code, avec statistiques de clics, QR codes, paramètres UTM, routage par appareil et par pays, domaines personnalisés et cartes produit. Il n’y a ni abonnement ni plafond mensuel.",
+    disambiguationTitle: "Bitlink vs « un bitlink » chez Bitly",
+    disambiguation: [
+      "Le mot « bitlink » désigne deux choses différentes sur le web. **Bitlink** (avec un B majuscule, sur bitlink.click) est le produit décrit sur cette page. Un **bitlink** (en minuscules) est le nom que Bitly donne à chaque lien court créé sur sa plateforme, ceux qui commencent par bit.ly/.",
+      "Bitlink est un produit indépendant : ce n’est pas Bitly, il n’appartient pas à Bitly et n’est pas affilié à Bitly. Si tu cherches de l’aide pour un lien bit.ly, rends-toi sur bitly.com. Si tu veux une alternative gratuite sans limite mensuelle, tu es au bon endroit.",
+    ],
+    table: {
+      head: ["", "Bitlink (bitlink.click)", "« un bitlink » (Bitly)"],
+      rows: [
+        ["Ce que c’est", "Un produit : lien en bio + raccourcisseur d’URL", "Un lien court créé sur Bitly"],
+        ["Adresse", "bitlink.click/nom et bitlink.click/code", "bit.ly/code"],
+        ["Prix", "Gratuit, sans abonnement", "Bitly Free : 5 liens par mois ; offres payantes à partir de 10 USD/mois"],
+        ["Page de lien en bio", "Incluse", "Produit séparé"],
+      ],
+    },
+    whatTitle: "Ce que tu peux faire avec Bitlink",
+    what: [
+      "**Lien en bio :** une page avec tous tes liens, des titres, des collections, des intégrations YouTube et Spotify, des thèmes, des polices et des arrière-plans.",
+      "**Liens courts :** illimités, avec alias personnalisés, champs UTM, destinations distinctes pour mobile et ordinateur, et destinations par pays.",
+      "**QR codes :** couleurs personnalisées et ton logo au centre, téléchargement PNG et SVG, destination modifiable.",
+      "**Statistiques :** vues, clics par lien, sources, pays et appareils, avec export CSV.",
+      "**Vente :** cartes produit avec ton propre lien de paiement (Stripe, PayPal…) et 0 % de commission, plus un bouton de pourboire.",
+      "**Raccourcisseur d’URL gratuit sans compte :** colle un lien et obtiens-en un court instantanément.",
+    ],
+    factsTitle: "Bitlink en bref",
+    facts: [
+      ["Nom", "Bitlink"],
+      ["Site web", "bitlink.click"],
+      ["Catégorie", "Outil de lien en bio et raccourcisseur d’URL"],
+      ["Prix", "Gratuit (sans abonnement)"],
+      ["Langues", "Anglais, espagnol, portugais brésilien, indonésien, français"],
+      ["Lancement", "Novembre 2026"],
+      ["Affilié à Bitly ?", "Non"],
+    ],
+    faqTitle: "Questions fréquentes",
+    faqs: [
+      {
+        q: "Bitlink, c’est la même chose que Bitly ?",
+        a: "Non. Bitlink (bitlink.click) est un lien en bio et un raccourcisseur d’URL indépendants. Bitly est une autre entreprise ; elle emploie le mot « bitlink » pour les liens courts créés sur bit.ly.",
+      },
+      {
+        q: "Qu’est-ce qu’un bitlink ?",
+        a: "Chez Bitly, un bitlink est un lien court créé sur bit.ly. Bitlink avec un B majuscule est un produit gratuit distinct, sur bitlink.click, qui crée des liens courts sur bitlink.click et des pages de lien en bio.",
+      },
+      {
+        q: "Bitlink est-il gratuit ?",
+        a: "Oui. Toutes les fonctionnalités sont gratuites pour chaque compte et il n’y a aucune limite mensuelle sur les liens, les QR codes ou les alias personnalisés.",
+      },
+      {
+        q: "Quel est le site de Bitlink ?",
+        a: "bitlink.click. Les profils sont sur bitlink.click/nomdutilisateur et les liens courts sur bitlink.click/code.",
+      },
+      {
+        q: "Puis-je transférer mes liens de Bitly vers Bitlink ?",
+        a: "Tu peux les recréer gratuitement sur Bitlink. Tes liens bit.ly existants continuent de pointer là où ils pointent chez Bitly ; Bitlink ne peut pas modifier les liens hébergés sur bit.ly.",
+      },
+    ],
+    cta: { shortener: "Raccourcir un lien gratuitement", signUp: "Créer mon Bitlink", compare: "Bitlink vs Bitly, comparés", compareHref: "/blog/bitlink-vs-bitly" },
   },
 };
 

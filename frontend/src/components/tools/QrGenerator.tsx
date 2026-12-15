@@ -72,6 +72,19 @@ const COPY: Record<
       "Buat link pendek gratis di Bitlink dan QR tetap berfungsi meski kamu mengganti tujuannya. Kamu juga bisa melihat berapa orang yang memindainya.",
     inviteCta: "Buat akun gratis saya",
   },
+  fr: {
+    url: "Adresse web",
+    fg: "Couleur du QR code",
+    bg: "Arrière-plan",
+    make: "Créer le QR code",
+    busy: "Création…",
+    error: "Impossible de créer le code. Vérifie l’adresse et réessaie.",
+    alt: "Ton QR code",
+    inviteTitle: "Tu veux un QR code que tu pourras modifier plus tard ?",
+    inviteText:
+      "Crée un lien court Bitlink gratuit : son QR code continue de fonctionner quand tu changes la destination. Tu vois aussi combien de personnes le scannent.",
+    inviteCta: "Créer mon compte gratuit",
+  },
 };
 
 export function QrGenerator({ lang }: { lang: SiteLang }) {

@@ -1,4 +1,4 @@
-"""Copy and HTML for every email, in the profile's language (en / es / pt / id).
+"""Copy and HTML for every email, in the profile's language (en / es / pt / id / fr).
 
 Each kind has a subject, a preheader (inbox preview), a heading, paragraphs and one CTA.
 Values in ``{braces}`` come from the context passed to :func:`render`; they are HTML-escaped.
@@ -9,7 +9,7 @@ from __future__ import annotations
 import html
 from dataclasses import dataclass
 
-LANGUAGES = ("en", "es", "pt", "id")
+LANGUAGES = ("en", "es", "pt", "id", "fr")
 DEFAULT_LANGUAGE = "en"
 
 # Kinds that respect the "tips & summaries" opt-out. The rest are about the account itself.
@@ -610,6 +610,154 @@ COPY: dict[str, dict[str, dict]] = {
     },
 }
 
+# French copy (informal "tu", like the other languages), merged into COPY below.
+_FR_COPY: dict[str, dict] = {
+    "welcome": {
+        "subject": "Bienvenue sur Bitlink, {name} 👋",
+        "preheader": "Ta page est en ligne. Voici comment la rendre irrésistible.",
+        "heading": "Ta page est en ligne !",
+        "body": [
+            "Salut {name}, bienvenue sur Bitlink. Ta page est déjà en ligne à l’adresse <b>{profile_url}</b>.",
+            "Trois petites choses la rendent prête à partager : ajoute une photo, écris une bio d’une ligne et ajoute tes liens les plus importants.",
+            "Colle ensuite ton lien dans ta bio Instagram, TikTok ou YouTube, et c’est tout.",
+        ],
+        "cta": "Configurer ma page",
+    },
+    "password_reset": {
+        "subject": "Réinitialise ton mot de passe Bitlink",
+        "preheader": "Ce lien est valable 1 heure.",
+        "heading": "Réinitialise ton mot de passe",
+        "body": [
+            "Quelqu’un (on espère que c’est toi) a demandé la réinitialisation du mot de passe de ton compte Bitlink.",
+            "Le bouton ci-dessous est valable 1 heure. Si ce n’était pas toi, ignore cet e-mail : ton mot de passe reste le même.",
+        ],
+        "cta": "Choisir un nouveau mot de passe",
+    },
+    "complete_profile": {
+        "subject": "{name}, ta page est presque prête",
+        "preheader": "Quelques détails et elle est prête à être partagée.",
+        "heading": "Ta page est presque prête",
+        "body": [
+            "Les pages avec une photo, une courte bio et quelques liens sont bien plus visitées et cliquées. Il manque encore à la tienne :",
+            "{missing}",
+            "Une fois complète, tu pourras aussi demander le <b>badge de vérification</b> ✓.",
+        ],
+        "cta": "Terminer ma page",
+        "missing": {"avatar": "Une photo de profil", "bio": "Une courte bio", "links": "Ton premier lien"},
+    },
+    "share_link": {
+        "subject": "{name}, as-tu déjà partagé ton Bitlink ?",
+        "preheader": "Un seul lien pour tout ce que tu fais : mets-le partout.",
+        "heading": "Mets ton lien partout",
+        "body": [
+            "Ta page <b>{profile_url}</b> contient déjà tes liens. Reste l’étape qui la rend utile : y amener du monde.",
+            "L’idée est simple : un seul lien qui rassemble tout ce que tu fais. Ajoute-le partout où tu es :",
+            "{places}",
+            "Quand quelque chose change, mets-le à jour une seule fois dans Bitlink et c’est modifié partout, sans retoucher chaque bio.",
+        ],
+        "cta": "Partager ma page",
+        "places": [
+            "Ta bio Instagram et TikTok",
+            "La description de ta chaîne YouTube",
+            "Ton statut et ton profil WhatsApp",
+            "X, Threads, Facebook et LinkedIn",
+            "Ton site web et ta signature d’e-mail",
+            "Un QR code dans ta boutique, sur tes cartes de visite ou tes emballages",
+        ],
+    },
+    "add_links": {
+        "subject": "Tu as autre chose à partager, {name} ?",
+        "preheader": "Des idées pour ton prochain lien.",
+        "heading": "Tu as autre chose à partager ?",
+        "body": [
+            "Ta page compte {link_count} lien(s). Chaque lien est une façon de plus pour ton public de te trouver.",
+            "Idées : ta dernière vidéo ou publication, une playlist, ta boutique ou un produit, un bouton de contact WhatsApp ou e-mail, ou un événement.",
+            "Astuce : utilise les <b>sections</b> pour les regrouper et mets en avant le plus important.",
+        ],
+        "cta": "Ajouter un lien",
+    },
+    "verification_invite": {
+        "subject": "Tu peux maintenant demander le badge de vérification ✓",
+        "preheader": "Montre aux visiteurs que c’est bien toi.",
+        "heading": "Ta page peut être vérifiée",
+        "body": [
+            "Bonne nouvelle, {name} : ta page remplit les conditions du <b>badge de vérification</b>.",
+            "Le badge montre aux visiteurs que ta page est la bonne, apparaît sur tes QR codes et protège ton nom : nous bloquons les pseudos trop proches du tien et t’alertons si quelqu’un tente de se faire passer pour toi.",
+            "La demande prend une minute, et nous examinons chaque demande à la main.",
+        ],
+        "cta": "Demander la vérification",
+    },
+    "verification_approved": {
+        "subject": "Te voilà vérifié(e) ✓",
+        "preheader": "Ton badge est maintenant visible sur ta page.",
+        "heading": "Te voilà vérifié(e) !",
+        "body": [
+            "Félicitations, {name}. Ta page affiche désormais le badge de vérification, tout comme tes QR codes.",
+            "Dès maintenant, nous bloquons les pseudos qui ressemblent au tien et nous te prévenons si quelqu’un tente de se faire passer pour toi.",
+        ],
+        "cta": "Voir ma page",
+        "showcase": {
+            "heading": "Pouvons-nous te mettre en avant sur Bitlink ?",
+            "text": "Nous aimerions présenter des profils vérifiés sur notre site et dans notre promotion, avec ton nom, ta photo et un lien vers ta page. C’est une façon de plus pour de nouvelles personnes de te trouver. As-tu notre autorisation ?",
+            "accept": "Oui, j’accepte",
+            "decline": "Non, merci",
+            "note": "Tu peux changer ta réponse à tout moment avec ces mêmes boutons.",
+        },
+    },
+    "showcase_invite": {
+        "subject": "{name}, pouvons-nous te mettre en avant sur Bitlink ?",
+        "preheader": "Nous aimerions présenter ta page vérifiée.",
+        "heading": "Nous aimerions mettre ta page en avant",
+        "body": [
+            "Salut {name}, ta page <b>{profile_url}</b> a le badge de vérification et nous aimerions la présenter comme l’un des profils de référence de Bitlink.",
+        ],
+        "showcase": {
+            "heading": "As-tu notre autorisation ?",
+            "text": "Nous présenterions des profils vérifiés sur notre site et dans notre promotion (réseaux sociaux, publicités, newsletters), avec ton nom, ta photo et un lien vers ta page. C’est une façon de plus pour de nouvelles personnes de te trouver.",
+            "accept": "Oui, j’accepte",
+            "decline": "Non, merci",
+            "note": "Tu peux changer ta réponse à tout moment avec ces mêmes boutons.",
+        },
+    },
+    "verification_rejected": {
+        "subject": "À propos de ta demande de vérification",
+        "preheader": "Nous n’avons pas pu l’approuver cette fois.",
+        "heading": "Nous n’avons pas pu vérifier ta page cette fois",
+        "body": [
+            "Salut {name}, nous avons examiné ta demande de badge de vérification et n’avons pas pu l’approuver pour l’instant.",
+            "{note}",
+            "Tu pourras la redéposer dans 14 jours. Des liens vers des profils officiels qui mentionnent ta page Bitlink aident beaucoup.",
+        ],
+        "cta": "Revoir les conditions",
+        "note_label": "Note du relecteur :",
+    },
+    "identity_alert": {
+        "subject": "Quelqu’un tente peut-être de se faire passer pour toi",
+        "preheader": "{alert_count} nouvelle(s) alerte(s) d’usurpation sur ton compte.",
+        "heading": "Usurpation possible",
+        "body": [
+            "Salut {name}, nous avons détecté {alert_count} nouvelle(s) tentative(s) d’utiliser un nom proche du tien sur Bitlink (par exemple <b>{subject}</b>).",
+            "Nous avons déjà bloqué les pseudos trop proches. Consulte les détails et signale toute page qui te copie.",
+        ],
+        "cta": "Voir les alertes",
+    },
+    "weekly_summary": {
+        "subject": "Ta semaine sur Bitlink : {views} visites",
+        "preheader": "{views} visites et {clicks} clics sur les 7 derniers jours.",
+        "heading": "Tes 7 derniers jours",
+        "body": [
+            "Salut {name}, voici les résultats de ta page cette semaine :",
+            "{stats}",
+            "{top_link}",
+        ],
+        "cta": "Voir les statistiques",
+        "stats": {"views": "visites", "clicks": "clics sur les liens"},
+        "top_link": "Ton lien le plus cliqué : <b>{title}</b>.",
+    },
+}
+for _kind, _copy in _FR_COPY.items():
+    COPY[_kind]["fr"] = _copy
+
 FOOTER = {
     "en": {
         "marketing": "You get these tips because you have a Bitlink account.",
@@ -630,6 +778,11 @@ FOOTER = {
         "marketing": "Kamu menerima tips ini karena kamu punya akun Bitlink.",
         "unsubscribe": "Berhenti berlangganan tips dan ringkasan",
         "service": "Ini adalah email layanan tentang akunmu di Bitlink.",
+    },
+    "fr": {
+        "marketing": "Tu reçois ces conseils parce que tu as un compte Bitlink.",
+        "unsubscribe": "Ne plus recevoir les conseils et résumés",
+        "service": "Ceci est un e-mail de service concernant ton compte Bitlink.",
     },
 }
 

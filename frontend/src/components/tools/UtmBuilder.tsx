@@ -98,6 +98,25 @@ const COPY: Record<
       "Pendekkan URL yang sudah ditandai di akun gratis dan lihat klik per negara, perangkat, dan sumber.",
     inviteCta: "Buat akun gratis saya",
   },
+  fr: {
+    url: "Adresse de destination",
+    result: "L’URL de ta campagne",
+    copy: "Copier",
+    copied: "Copié",
+    shorten: "Raccourcir cette URL",
+    empty: "Renseigne l’adresse, la source, le support et la campagne.",
+    labels: {
+      source: "Source (instagram)",
+      medium: "Support (social)",
+      campaign: "Campagne (soldes_ete)",
+      term: "Terme (facultatif)",
+      content: "Contenu (facultatif)",
+    },
+    inviteTitle: "Tu veux voir quelle campagne fonctionne ?",
+    inviteText:
+      "Raccourcis ton URL balisée dans un compte gratuit et vois les clics par pays, appareil et source.",
+    inviteCta: "Créer mon compte gratuit",
+  },
 };
 
 function buildUrl(base: string, values: Record<Field, string>): string | null {

@@ -166,6 +166,53 @@ export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    fr: {
+      "slug": "generateur-de-qr-code",
+      "nav": "Générateur de QR code",
+      "title": "Générateur de QR code gratuit : PNG et SVG, sans inscription | Bitlink",
+      "description": "Crée un QR code pour n’importe quelle adresse web, choisis les couleurs et télécharge-le en PNG ou SVG. Gratuit, sans compte, rien n’est enregistré.",
+      "h1": "Générateur de QR code gratuit",
+      "lead": "Colle une adresse web, choisis tes couleurs et télécharge. Aucun compte nécessaire.",
+      "benefits": [
+        {
+          "title": "Sans inscription",
+          "text": "Génère et télécharge tout de suite."
+        },
+        {
+          "title": "Prêt à imprimer",
+          "text": "Le SVG s’adapte à toutes les tailles sans perdre en qualité."
+        },
+        {
+          "title": "Code statique",
+          "text": "L’adresse est dans le code lui-même : il ne dépend d’aucun lien court."
+        },
+        {
+          "title": "Besoin de le modifier plus tard ?",
+          "text": "Crée un lien court dans un compte gratuit et utilise son QR code à la place."
+        }
+      ],
+      "steps": [
+        "Colle l’adresse complète, en commençant par https://.",
+        "Choisis des couleurs très contrastées.",
+        "Télécharge le PNG ou le SVG.",
+        "Teste-le avec ton téléphone avant d’imprimer."
+      ],
+      "faqs": [
+        {
+          "q": "Ces QR codes expirent-ils ?",
+          "a": "Non. Un code statique contient l’adresse elle-même : il fonctionne tant que cette page existe."
+        },
+        {
+          "q": "Puis-je changer la destination plus tard ?",
+          "a": "Pas avec un code statique. Utilise un lien court d’un compte gratuit pour en avoir un modifiable."
+        },
+        {
+          "q": "Conservez-vous mon adresse ?",
+          "a": "Le générateur crée l’image et n’enregistre ni lien ni donnée dans un compte."
+        }
+      ],
+      "guides": []
+    },
     id: {
       "slug": "generator-kode-qr",
       "nav": "Generator kode QR",
@@ -359,6 +406,49 @@ export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    fr: {
+      "slug": "generateur-utm",
+      "nav": "Générateur d’UTM",
+      "title": "Générateur d’UTM gratuit pour tes campagnes | Bitlink",
+      "description": "Construis des URL de campagne avec utm_source, utm_medium et utm_campaign. Gratuit, fonctionne dans ton navigateur, sans compte.",
+      "h1": "Générateur d’UTM gratuit",
+      "lead": "Remplis les champs et copie ton URL balisée. Tout se passe dans ton navigateur.",
+      "benefits": [
+        {
+          "title": "Des noms cohérents",
+          "text": "Les minuscules et les tirets bas gardent tes rapports bien rangés."
+        },
+        {
+          "title": "Privé",
+          "text": "Rien de ce que tu saisis ne nous est envoyé."
+        },
+        {
+          "title": "Respecte ton URL",
+          "text": "Les paramètres et ancres existants sont conservés."
+        },
+        {
+          "title": "Raccourcis-la",
+          "text": "Raccourcis le résultat avant de le partager."
+        }
+      ],
+      "steps": [
+        "Colle l’adresse de destination.",
+        "Ajoute la source, le support et la campagne.",
+        "Copie l’URL générée.",
+        "Raccourcis-la et partages-en une par canal."
+      ],
+      "faqs": [
+        {
+          "q": "Que sont les paramètres UTM ?",
+          "a": "Des balises placées à la fin d’une URL qui indiquent à ton outil d’analyse d’où vient la visite."
+        },
+        {
+          "q": "Quels champs sont obligatoires ?",
+          "a": "La source, le support et la campagne sont le minimum habituel."
+        }
+      ],
+      "guides": []
+    },
     id: {
       "slug": "generator-utm",
       "nav": "Generator UTM",
@@ -407,7 +497,7 @@ export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
   checker: CHECKER_TOOL
 };
 
-const PREFIX: Record<SiteLang, string> = { en: "", es: "/es", pt: "/pt", id: "/id" };
+const PREFIX: Record<SiteLang, string> = { en: "", es: "/es", pt: "/pt", id: "/id", fr: "/fr" };
 
 export function toolPath(id: ToolId, lang: SiteLang): string {
   return `${PREFIX[lang]}/${TOOLS[id][lang].slug}`;

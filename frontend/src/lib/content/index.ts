@@ -3,6 +3,7 @@ import { ARTICLES_EN } from "./articles/en";
 import { ARTICLES_ES } from "./articles/es";
 import { ARTICLES_PT } from "./articles/pt";
 import { ARTICLES_ID } from "./articles/id";
+import { ARTICLES_FR } from "./articles/fr";
 import { LANGS, LOCALE } from "./i18n";
 import type { Article, Block, Category, CategoryId, Lang } from "./types";
 
@@ -131,9 +132,39 @@ export const CATEGORIES: Record<Lang, Category[]> = {
       description: "Ide nyata untuk musisi, restoran, kreator, UMKM, dan merek.",
     },
   ],
+  fr: [
+    {
+      id: "novedades",
+      slug: "actualites",
+      name: "Actualités",
+      title: "Actualités Bitlink",
+      description: "Lancements, nouvelles fonctionnalités et changements chez Bitlink, expliqués simplement.",
+    },
+    {
+      id: "guias",
+      slug: "guides",
+      name: "Guides",
+      title: "Guides pas à pas",
+      description: "Des tutoriels pratiques sur le lien en bio, les liens courts, les QR codes, les UTM et les statistiques.",
+    },
+    {
+      id: "comparativas",
+      slug: "comparatifs",
+      name: "Comparatifs",
+      title: "Comparatifs et alternatives",
+      description: "Ce qu’il faut regarder avant de choisir un outil de lien en bio ou un raccourcisseur de liens.",
+    },
+    {
+      id: "casos-de-uso",
+      slug: "cas-d-usage",
+      name: "Cas d’usage",
+      title: "Cas d’usage",
+      description: "Des idées concrètes pour les musiciens, restaurants, créateurs, petits commerces et marques.",
+    },
+  ],
 };
 
-const ALL: Record<Lang, Article[]> = { en: ARTICLES_EN, es: ARTICLES_ES, pt: ARTICLES_PT, id: ARTICLES_ID };
+const ALL: Record<Lang, Article[]> = { en: ARTICLES_EN, es: ARTICLES_ES, pt: ARTICLES_PT, id: ARTICLES_ID, fr: ARTICLES_FR };
 
 /** Newest first; articles dated in the future stay hidden until their day. */
 export function getArticles(lang: Lang, now: Date = new Date()): Article[] {

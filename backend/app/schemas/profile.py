@@ -104,8 +104,8 @@ class ProfileUpdate(BaseModel):
         v = v.strip().lower()
         if not v:
             return None
-        if v not in {"en", "es", "pt", "id"}:
-            raise ValueError("Language must be en, es, pt or id")
+        if v not in {"en", "es", "pt", "id", "fr"}:
+            raise ValueError("Language must be en, es, pt, id or fr")
         return v
 
     @field_validator("background_music_url")

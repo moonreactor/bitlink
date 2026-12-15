@@ -126,6 +126,7 @@ const RESOURCES_META: Record<SiteLang, { title: string; description: string }> =
   es: { title: "Recursos: herramientas gratis, guías y comparativas | Bitlink", description: "Herramientas gratis de QR y UTM, guías, comparativas y casos de uso para tu link en bio y tus links cortos." },
   pt: { title: "Recursos: ferramentas grátis, guias e comparativos | Bitlink", description: "Ferramentas grátis de QR e UTM, guias, comparativos e casos de uso para link na bio e links curtos." },
   id: { title: "Sumber daya: alat gratis dan panduan | Bitlink", description: "Alat gratis untuk kode QR, UTM, dan link WhatsApp, plus fitur dan contoh penggunaan untuk link di bio dan link pendek." },
+  fr: { title: "Ressources : outils gratuits, guides et exemples | Bitlink", description: "Outils gratuits de QR code, UTM et lien WhatsApp, plus fonctionnalités et cas d’usage pour ton lien en bio et tes liens courts." },
 };
 
 export function resourcesMetadata(lang: SiteLang): Metadata {

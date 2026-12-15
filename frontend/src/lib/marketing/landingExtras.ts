@@ -50,6 +50,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         text: "Aponte o mesmo link curto (e o QR) para URLs de cardápio diferentes conforme o turno; o código impresso continua igual.",
       },
     ],
+    fr: [
+      {
+        "title": "QR sur la table → une page",
+        "text": "Un lien court derrière le code imprimé ouvre ta page Bitlink : menu du midi (PDF ou web), lien de réservation, applis de livraison et WhatsApp, regroupés avec des titres de section."
+      },
+      {
+        "title": "Fenêtre brunch ou fêtes",
+        "text": "Définis « visible du / jusqu’au » sur le lien du menu brunch ou de fêtes pour qu’il ne s’affiche que sur cette période ; masque-le ou supprime-le quand elle se termine."
+      },
+      {
+        "title": "Midi et soir sans réimprimer",
+        "text": "Pointe le même lien court (et son QR) vers des URL de menu différentes selon le moment de la journée ; le code imprimé reste le même."
+      }
+    ],
     id: [
       {
         "title": "QR di meja → satu halaman",
@@ -107,6 +121,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         title: "Dia de estreia sem editar à meia-noite",
         text: "Programe o link do lançamento para o dia da estreia; opcionalmente proteja o press kit com senha só para a imprensa.",
       },
+    ],
+    fr: [
+      {
+        "title": "Une sortie, quatre plateformes",
+        "text": "Ajoute un bloc Sortie musicale à partir d’une URL Spotify, Apple Music, YouTube Music ou Deezer : pochette, boutons de chaque plateforme, extrait de 30 secondes et clics par plateforme dans les statistiques."
+      },
+      {
+        "title": "Tournée + merch à côté du morceau",
+        "text": "Mets les liens de billets et les cartes produit (ton propre paiement, 0 % de commission Bitlink) sur la même page que la sortie et un pot à pourboires."
+      },
+      {
+        "title": "Jour de sortie sans modification à minuit",
+        "text": "Programme le lien de la sortie pour le jour J ; verrouille éventuellement par mot de passe un lien de dossier de presse réservé aux journalistes."
+      }
     ],
     id: [
       {
@@ -166,6 +194,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         text: "Adicione um link do WhatsApp ao lado dos produtos e, se quiser, Meta Pixel ou Google Analytics na página para atribuição de anúncios.",
       },
     ],
+    fr: [
+      {
+        "title": "Un catalogue sans vitrine",
+        "text": "Des cartes produit avec photo, prix et un bouton vers ton lien Stripe, PayPal ou Gumroad — Bitlink ne traite pas le paiement."
+      },
+      {
+        "title": "Un lien court par campagne",
+        "text": "Crée bitlink.click/soldes-ete avec les champs UTM remplis, partage cette fin de lien dans les Stories Instagram et compare les sources dans les statistiques."
+      },
+      {
+        "title": "Les questions sur WhatsApp",
+        "text": "Ajoute un lien WhatsApp à côté des produits et, si tu veux, Meta Pixel ou Google Analytics sur la page pour l’attribution publicitaire."
+      }
+    ],
     id: [
       {
         "title": "Katalog tanpa bikin toko",
@@ -223,6 +265,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         title: "Sua marca na barra de endereço",
         text: "Conecte um subdomínio seu (TXT + CNAME) para a página de perfil e peça grátis o selo de verificado quando atender aos requisitos.",
       },
+    ],
+    fr: [
+      {
+        "title": "Des intégrations qui se lisent sur la page",
+        "text": "Colle une URL YouTube ou Spotify comme ce type de lien pour que les visiteurs regardent ou écoutent sans quitter ton Bitlink."
+      },
+      {
+        "title": "Prouver qu’une collab a fonctionné",
+        "text": "Donne à chaque sponsor un lien court avec un alias personnalisé (et des UTM), puis exporte les clics en CSV pour le bilan."
+      },
+      {
+        "title": "Ta marque dans la barre d’adresse",
+        "text": "Connecte un sous-domaine que tu possèdes (TXT + CNAME) pour la page de profil, et demande un badge de vérification gratuit quand tu y es éligible."
+      }
     ],
     id: [
       {
@@ -285,6 +341,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         a: "Para um código editável e mensurável, sim: crie um link curto (ou encurte a URL da sua página) e gere o QR no painel. O gerador público grátis faz um código estático que não muda de destino.",
       },
     ],
+    fr: [
+      {
+        "q": "Le menu peut-il être un PDF ?",
+        "a": "Oui. Ajoute un lien normal qui pointe vers ton PDF (hébergé sur Drive, ton site, etc.). Bitlink n’héberge pas de fichiers PDF pour toi."
+      },
+      {
+        "q": "Puis-je regrouper midi, boissons et livraison ?",
+        "a": "Oui. Utilise des blocs de titre comme intitulés de section et place les liens correspondants en dessous."
+      },
+      {
+        "q": "Ai-je besoin d’un lien court pour le QR de table ?",
+        "a": "Pour un code modifiable et mesurable, oui : crée un lien court (ou utilise l’URL de ta page via un lien court) et génère son QR dans le tableau de bord. Le générateur public gratuit crée un code statique dont la destination ne peut pas changer."
+      }
+    ],
     id: [
       {
         "q": "Apakah menunya bisa berupa PDF?",
@@ -342,6 +412,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         q: "As gorjetas são cobradas dentro do Bitlink?",
         a: "As gorjetas usam a sua própria URL (por exemplo Ko-fi ou Mercado Pago). O Bitlink não processa esses pagamentos.",
       },
+    ],
+    fr: [
+      {
+        "q": "Quelles plateformes apparaissent sur une carte de sortie ?",
+        "a": "Bitlink résout les boutons des principales plateformes (dont Spotify, Apple Music, YouTube Music et Deezer) à partir du lien que tu colles. Les statistiques montrent les clics par plateforme."
+      },
+      {
+        "q": "Existe-t-il un pre-save Spotify ?",
+        "a": "Pas encore. Une configuration courante est un lien de sortie programmé plus le formulaire de collecte d’e-mails/numéros pour prévenir les fans."
+      },
+      {
+        "q": "Les fans peuvent-ils laisser un pourboire sans quitter le paiement Bitlink ?",
+        "a": "Les pourboires passent par ta propre URL de pourboire (par exemple Ko-fi ou PayPal). Bitlink ne traite pas les paiements de pourboires."
+      }
     ],
     id: [
       {
@@ -401,6 +485,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         a: "Não. O domínio próprio é só para a página de perfil. Os links curtos continuam em bitlink.click.",
       },
     ],
+    fr: [
+      {
+        "q": "Bitlink peut-il gérer les stocks ou les expéditions ?",
+        "a": "Non. Il affiche le produit et envoie les acheteurs vers ton lien de paiement ou de boutique."
+      },
+      {
+        "q": "Puis-je rediriger iPhone et Android vers des stores différents ?",
+        "a": "Oui, sur les liens courts : définis des règles par appareil pour que chaque système ouvre une destination différente."
+      },
+      {
+        "q": "Un domaine personnalisé s’applique-t-il aux liens courts ?",
+        "a": "Non. Un domaine personnalisé ne concerne que ta page de profil. Les liens courts restent sur bitlink.click."
+      }
+    ],
     id: [
       {
         "q": "Apakah Bitlink mengatur stok atau ongkir?",
@@ -458,6 +556,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         q: "Posso exportar as estatísticas?",
         a: "Sim. Exporte cliques dos links (e inscritos) em CSV pelo painel.",
       },
+    ],
+    fr: [
+      {
+        "q": "Quelles intégrations se lisent sur la page ?",
+        "a": "Les types de lien YouTube et Spotify s’affichent comme des lecteurs. Les autres URL s’ouvrent comme des liens normaux."
+      },
+      {
+        "q": "Puis-je verrouiller un lien pour les membres d’une communauté payante ?",
+        "a": "Oui. Verrouille par mot de passe des liens individuels ou tout le profil et partage le mot de passe en privé."
+      },
+      {
+        "q": "Puis-je exporter les statistiques ?",
+        "a": "Oui. Exporte les clics des liens (et les abonnés) en CSV depuis le tableau de bord."
+      }
     ],
     id: [
       {
@@ -520,6 +632,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         text: "Baixe SVG quando o código for ampliado para vitrine ou embalagem; use PNG para Stories e WhatsApp.",
       },
     ],
+    fr: [
+      {
+        "title": "Une affiche qui survit à un changement d’URL",
+        "text": "Imprime le QR de bitlink.click/ton-evenement. Si l’URL de la billetterie change, modifie la destination du lien court — l’affiche reste valable."
+      },
+      {
+        "title": "Couleurs et photo au centre",
+        "text": "Dans l’outil QR du tableau de bord, choisis les couleurs d’avant-plan et d’arrière-plan et place éventuellement ta photo de profil au centre (PNG)."
+      },
+      {
+        "title": "SVG pour les imprimeurs",
+        "text": "Télécharge le SVG quand le code sera agrandi pour une vitrine ou un emballage ; utilise le PNG pour les Stories et WhatsApp."
+      }
+    ],
     id: [
       {
         "title": "Poster yang tahan perubahan URL",
@@ -577,6 +703,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         title: "CSV para relatórios",
         text: "Exporte cliques e inscritos quando uma marca ou um local pedir números.",
       },
+    ],
+    fr: [
+      {
+        "title": "Page vs lien",
+        "text": "Vois les vues du profil à côté des clics par lien pour savoir ce que les gens ouvrent une fois arrivés."
+      },
+      {
+        "title": "Sources, pays, appareils",
+        "text": "Ventile le trafic par source, pays et appareil pour la page et pour chaque lien court."
+      },
+      {
+        "title": "CSV pour les bilans",
+        "text": "Exporte les clics et les abonnés quand une marque ou un lieu demande des chiffres."
+      }
     ],
     id: [
       {
@@ -636,6 +776,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         text: "O Bitlink não cobra por domínio próprio; você só paga o domínio no registrador.",
       },
     ],
+    fr: [
+      {
+        "title": "liens.tamarque.fr",
+        "text": "Saisis le sous-domaine dans Paramètres → Domaine personnalisé, ajoute l’enregistrement TXT de vérification, puis le CNAME, et active le HTTPS chez ton fournisseur DNS."
+      },
+      {
+        "title": "Profil uniquement",
+        "text": "Les visiteurs ouvrent ton lien en bio sur ton domaine. Les liens courts restent sur bitlink.click/{code}."
+      },
+      {
+        "title": "Aucun frais Bitlink",
+        "text": "Bitlink ne facture pas les domaines personnalisés ; tu ne paies que ton registrar pour le domaine lui-même."
+      }
+    ],
     id: [
       {
         "title": "links.merekkamu.com",
@@ -694,6 +848,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         text: "Mantenha merch, datas e gorjetas no mesmo perfil para o smart link não ser um beco sem saída.",
       },
     ],
+    fr: [
+      {
+        "title": "Colle une fois",
+        "text": "Dépose l’URL d’un morceau ou d’un album d’une plateforme prise en charge ; Bitlink construit la carte multi-plateformes avec pochette et extrait quand c’est possible."
+      },
+      {
+        "title": "Vois où écoutent tes fans",
+        "text": "Les statistiques de ce bloc incluent les clics ventilés par plateforme (Spotify, Apple Music, YouTube Music, Deezer, …)."
+      },
+      {
+        "title": "Sur la même page que les billets",
+        "text": "Garde merch, dates de tournée et pot à pourboires sur le même profil pour que le smart link ne soit pas une impasse."
+      }
+    ],
     id: [
       {
         "title": "Tempel sekali",
@@ -743,6 +911,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         a: "As leituras que abrem o link curto são registradas como cliques desse link (dia, país, dispositivo, origem).",
       },
     ],
+    fr: [
+      {
+        "q": "Puis-je mettre mon logo dans le QR ?",
+        "a": "Tu peux placer ta photo de profil au centre des codes PNG depuis le tableau de bord. Garde une zone de silence et un contraste suffisants pour que les lecteurs le scannent encore."
+      },
+      {
+        "q": "Les scans sont-ils comptés ?",
+        "a": "Les scans qui ouvrent le lien court sont enregistrés comme des clics sur ce lien court (jour, pays, appareil, source)."
+      }
+    ],
     id: [
       {
         "q": "Bisakah saya memasang logo di QR?",
@@ -784,6 +962,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         q: "Posso adicionar Google Analytics ou Meta Pixel?",
         a: "Sim, você pode vinculá-los ao perfil público para as suas próprias tags, além do painel do Bitlink.",
       },
+    ],
+    fr: [
+      {
+        "q": "Les liens courts anonymes ont-ils des statistiques ?",
+        "a": "Les statistiques de clics et la conservation à long terme nécessitent un compte gratuit. Les liens courts anonymes sont conservés 60 jours."
+      },
+      {
+        "q": "Puis-je ajouter Google Analytics ou Meta Pixel ?",
+        "a": "Oui, tu peux les associer à ton profil public pour tes propres balises à côté du tableau de bord Bitlink."
+      }
     ],
     id: [
       {
@@ -827,6 +1015,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         a: "Você ativa HTTPS/SSL no provedor de DNS ou hospedagem para esse subdomínio.",
       },
     ],
+    fr: [
+      {
+        "q": "Quels enregistrements DNS me faut-il ?",
+        "a": "Un enregistrement TXT pour prouver la propriété et un CNAME de ton sous-domaine vers Bitlink. Les valeurs exactes s’affichent dans Paramètres après avoir saisi le domaine."
+      },
+      {
+        "q": "Qui délivre le certificat HTTPS ?",
+        "a": "Tu actives le HTTPS/SSL chez ton fournisseur DNS ou d’hébergement pour ce sous-domaine."
+      }
+    ],
     id: [
       {
         "q": "Record DNS apa yang saya perlukan?",
@@ -868,6 +1066,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         q: "O card pode ficar junto de embeds do YouTube?",
         a: "Sim. Combine blocos de lançamento com embeds do YouTube/Spotify, ingressos e produtos numa só página.",
       },
+    ],
+    fr: [
+      {
+        "q": "Ai-je besoin d’un compte distributeur dans Bitlink ?",
+        "a": "Non. Colle un lien public de plateforme ; Bitlink construit la carte. Cela fonctionne avec les sorties de n’importe quel distributeur."
+      },
+      {
+        "q": "La carte peut-elle côtoyer des intégrations YouTube ?",
+        "a": "Oui. Mélange des blocs de sortie avec des intégrations YouTube/Spotify, des liens de billets et des produits sur une seule page."
+      }
     ],
     id: [
       {
