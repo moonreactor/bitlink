@@ -50,6 +50,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         text: "Aponte o mesmo link curto (e o QR) para URLs de cardápio diferentes conforme o turno; o código impresso continua igual.",
       },
     ],
+    tr: [
+      {
+        "title": "Masadaki QR → tek sayfa",
+        "text": "Basılı kodun ardındaki kısa link Bitlink sayfanı açar: öğle menüsü (PDF veya web), rezervasyon linki, paket servis uygulamaları ve WhatsApp, bölüm başlıklarıyla gruplanmış."
+      },
+      {
+        "title": "Kahvaltı ya da bayram dönemi",
+        "text": "Kahvaltı veya bayram menüsü linkine “şu tarihten/şu tarihe kadar görünür” ayarla; yalnızca o tarih aralığında görünsün, dönem bitince gizle ya da kaldır."
+      },
+      {
+        "title": "Yeniden basmadan öğle ve akşam",
+        "text": "Günün saati değiştiğinde aynı kısa linki (ve QR’ını) farklı menü URL’lerine yönlendir; basılı kod aynı kalır."
+      }
+    ],
     fr: [
       {
         "title": "QR sur la table → une page",
@@ -121,6 +135,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         title: "Dia de estreia sem editar à meia-noite",
         text: "Programe o link do lançamento para o dia da estreia; opcionalmente proteja o press kit com senha só para a imprensa.",
       },
+    ],
+    tr: [
+      {
+        "title": "Bir çıkış, dört platform",
+        "text": "Spotify, Apple Music, YouTube Music veya Deezer URL’sinden bir Müzik çıkışı bloğu ekle: kapak, platform butonları, 30 saniyelik önizleme ve istatistiklerde platform başına tıklamalar."
+      },
+      {
+        "title": "Şarkının yanında tur + merch",
+        "text": "Bilet linklerini ve ürün kartlarını (kendi ödeme sayfan, %0 Bitlink komisyonu) çıkışla ve bir bahşiş kutusuyla aynı sayfaya koy."
+      },
+      {
+        "title": "Gece yarısı düzenlemesi olmadan çıkış günü",
+        "text": "Çıkış linkini çıkış gününe zamanla; istersen basın kiti linkini yalnızca gazeteciler için şifreyle kilitle."
+      }
     ],
     fr: [
       {
@@ -194,6 +222,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         text: "Adicione um link do WhatsApp ao lado dos produtos e, se quiser, Meta Pixel ou Google Analytics na página para atribuição de anúncios.",
       },
     ],
+    tr: [
+      {
+        "title": "Vitrin olmadan katalog",
+        "text": "Fotoğraf, fiyat ve iyzico, PayTR, Shopier veya Papara linkine bir buton içeren ürün kartları — Bitlink ödemeyi işlemez."
+      },
+      {
+        "title": "Kampanya başına bir kısa link",
+        "text": "UTM alanları doldurulmuş bitlink.click/yaz-indirimi oluştur, bu uzantıyı Instagram Hikâyeleri’nde paylaş ve kaynakları istatistiklerde karşılaştır."
+      },
+      {
+        "title": "WhatsApp’ta sorular",
+        "text": "Ürünlerin yanına bir WhatsApp linki ekle; reklam atfı için istersen sayfaya Meta Pixel veya Google Analytics de ekle."
+      }
+    ],
     fr: [
       {
         "title": "Un catalogue sans vitrine",
@@ -265,6 +307,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         title: "Sua marca na barra de endereço",
         text: "Conecte um subdomínio seu (TXT + CNAME) para a página de perfil e peça grátis o selo de verificado quando atender aos requisitos.",
       },
+    ],
+    tr: [
+      {
+        "title": "Sayfada oynayan gömmeler",
+        "text": "Bir YouTube veya Spotify URL’sini o link türü olarak yapıştır; ziyaretçiler Bitlink’inden çıkmadan izlesin veya dinlesin."
+      },
+      {
+        "title": "Bir iş birliğinin işe yaradığını kanıtla",
+        "text": "Her sponsora özel uzantılı (ve UTM’li) bir kısa link ver, sonra rapor için tıklamaları CSV’ye aktar."
+      },
+      {
+        "title": "Adres çubuğunda marka",
+        "text": "Profil sayfası için sahip olduğun bir alt alan adını bağla (TXT + CNAME) ve uygun olduğunda ücretsiz doğrulanmış rozet iste."
+      }
     ],
     fr: [
       {
@@ -341,6 +397,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         a: "Para um código editável e mensurável, sim: crie um link curto (ou encurte a URL da sua página) e gere o QR no painel. O gerador público grátis faz um código estático que não muda de destino.",
       },
     ],
+    tr: [
+      {
+        "q": "Menü bir PDF olabilir mi?",
+        "a": "Evet. PDF’ine işaret eden normal bir link ekle (Drive’da, sitende vb. barındırılmış). Bitlink senin yerine PDF dosyası barındırmaz."
+      },
+      {
+        "q": "Öğle, içecek ve paket servisi gruplayabilir miyim?",
+        "a": "Evet. Bölüm başlıkları olarak başlık blokları kullan ve ilgili linkleri altına koy."
+      },
+      {
+        "q": "Masa QR’ı için kısa linke ihtiyacım var mı?",
+        "a": "Düzenlenebilir ve ölçülebilir bir kod için evet: bir kısa link oluştur (ya da sayfanın URL’sini kısa linkle kullan) ve QR’ını panelde üret. Ücretsiz herkese açık oluşturucu, hedefi değişmeyen statik bir kod üretir."
+      }
+    ],
     fr: [
       {
         "q": "Le menu peut-il être un PDF ?",
@@ -412,6 +482,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         q: "As gorjetas são cobradas dentro do Bitlink?",
         a: "As gorjetas usam a sua própria URL (por exemplo Ko-fi ou Mercado Pago). O Bitlink não processa esses pagamentos.",
       },
+    ],
+    tr: [
+      {
+        "q": "Bir çıkış kartında hangi platformlar görünür?",
+        "a": "Bitlink, yapıştırdığın linkten başlıca platformların (Spotify, Apple Music, YouTube Music ve Deezer dahil) butonlarını çözer. İstatistikler platform başına tıklamaları gösterir."
+      },
+      {
+        "q": "Spotify pre-save var mı?",
+        "a": "Henüz yok. Yaygın bir kurulum, zamanlanmış bir çıkış linki ile hayranların haberdar olması için e-posta/telefon toplama formudur."
+      },
+      {
+        "q": "Hayranlar Bitlink ödemesinden çıkmadan bahşiş verebilir mi?",
+        "a": "Bahşişler kendi bahşiş URL’ni (örneğin Ko-fi veya Papara) kullanır. Bitlink bahşiş ödemelerini işlemez."
+      }
     ],
     fr: [
       {
@@ -485,6 +569,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         a: "Não. O domínio próprio é só para a página de perfil. Os links curtos continuam em bitlink.click.",
       },
     ],
+    tr: [
+      {
+        "q": "Bitlink stok veya kargoyu yönetebilir mi?",
+        "a": "Hayır. Ürünü gösterir ve alıcıları ödeme veya mağaza linkine gönderir."
+      },
+      {
+        "q": "iPhone ve Android’i farklı mağazalara yönlendirebilir miyim?",
+        "a": "Evet, kısa linklerde: her işletim sistemi farklı bir hedefi açsın diye cihaz kuralları belirle."
+      },
+      {
+        "q": "Özel alan adı kısa linkler için de geçerli mi?",
+        "a": "Hayır. Özel alan adı yalnızca profil sayfan içindir. Kısa linkler bitlink.click’te kalır."
+      }
+    ],
     fr: [
       {
         "q": "Bitlink peut-il gérer les stocks ou les expéditions ?",
@@ -556,6 +654,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         q: "Posso exportar as estatísticas?",
         a: "Sim. Exporte cliques dos links (e inscritos) em CSV pelo painel.",
       },
+    ],
+    tr: [
+      {
+        "q": "Hangi gömmeler sayfada oynar?",
+        "a": "YouTube ve Spotify link türleri oynatıcı olarak gösterilir. Diğer URL’ler normal link olarak açılır."
+      },
+      {
+        "q": "Ücretli topluluk üyeleri için bir linki kilitleyebilir miyim?",
+        "a": "Evet. Tek tek linkleri ya da tüm profili şifreyle kilitle ve şifreyi özel olarak paylaş."
+      },
+      {
+        "q": "İstatistikleri dışa aktarabilir miyim?",
+        "a": "Evet. Link tıklamalarını (ve aboneleri) panelden CSV’ye aktar."
+      }
     ],
     fr: [
       {
@@ -632,6 +744,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         text: "Baixe SVG quando o código for ampliado para vitrine ou embalagem; use PNG para Stories e WhatsApp.",
       },
     ],
+    tr: [
+      {
+        "title": "URL değişse de geçerli kalan afiş",
+        "text": "bitlink.click/etkinligin için QR’ı bas. Bilet URL’si değişirse kısa linkin hedefini düzenle — afiş geçerli kalır."
+      },
+      {
+        "title": "Renkler ve ortadaki fotoğraf",
+        "text": "Paneldeki QR aracında ön plan/arka plan renklerini seç ve istersen profil fotoğrafını ortaya yerleştir (PNG)."
+      },
+      {
+        "title": "Matbaalar için SVG",
+        "text": "Kod vitrin veya ambalaj için büyütülecekse SVG indir; Hikâyeler ve WhatsApp için PNG kullan."
+      }
+    ],
     fr: [
       {
         "title": "Une affiche qui survit à un changement d’URL",
@@ -703,6 +829,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         title: "CSV para relatórios",
         text: "Exporte cliques e inscritos quando uma marca ou um local pedir números.",
       },
+    ],
+    tr: [
+      {
+        "title": "Sayfa ve link",
+        "text": "Sayfaya gelenlerin neyi açtığını bilmek için profil görüntülenmelerini link başına tıklamalarla yan yana gör."
+      },
+      {
+        "title": "Kaynaklar, ülkeler, cihazlar",
+        "text": "Trafiği sayfa ve her kısa link için yönlendiren kaynağa, ülkeye ve cihaza göre ayır."
+      },
+      {
+        "title": "Raporlar için CSV",
+        "text": "Bir marka ya da mekân rakam istediğinde tıklamaları ve aboneleri dışa aktar."
+      }
     ],
     fr: [
       {
@@ -776,6 +916,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         text: "O Bitlink não cobra por domínio próprio; você só paga o domínio no registrador.",
       },
     ],
+    tr: [
+      {
+        "title": "linkler.markan.com",
+        "text": "Alt alan adını Ayarlar → Özel alan adı’na gir, TXT doğrulama kaydını, sonra CNAME’i ekle ve DNS sağlayıcında HTTPS’i etkinleştir."
+      },
+      {
+        "title": "Yalnızca profil",
+        "text": "Ziyaretçiler bio linkini senin alan adında açar. Kısa linkler bitlink.click/{code} üzerinde kalır."
+      },
+      {
+        "title": "Bitlink ücreti yok",
+        "text": "Bitlink özel alan adları için ücret almaz; yalnızca alan adının kendisi için kayıt kuruluşuna ödersin."
+      }
+    ],
     fr: [
       {
         "title": "liens.tamarque.fr",
@@ -848,6 +1002,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         text: "Mantenha merch, datas e gorjetas no mesmo perfil para o smart link não ser um beco sem saída.",
       },
     ],
+    tr: [
+      {
+        "title": "Bir kez yapıştır",
+        "text": "Desteklenen bir platformdan şarkı veya albüm URL’sini bırak; Bitlink mümkün olduğunda kapak ve önizlemeyle çok platformlu kartı oluşturur."
+      },
+      {
+        "title": "Hayranlarının nerede dinlediğini gör",
+        "text": "O bloğun istatistikleri, platforma göre ayrılmış tıklamaları içerir (Spotify, Apple Music, YouTube Music, Deezer, …)."
+      },
+      {
+        "title": "Biletlerle aynı sayfada",
+        "text": "Smart link çıkmaz sokak olmasın diye merch’ü, tur tarihlerini ve bahşiş kutusunu aynı profilde tut."
+      }
+    ],
     fr: [
       {
         "title": "Colle une fois",
@@ -911,6 +1079,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         a: "As leituras que abrem o link curto são registradas como cliques desse link (dia, país, dispositivo, origem).",
       },
     ],
+    tr: [
+      {
+        "q": "QR’ıma logomu koyabilir miyim?",
+        "a": "Panelden PNG kodların ortasına profil fotoğrafını yerleştirebilirsin. Tarayıcıların yine de okuyabilmesi için yeterli boşluk ve kontrast bırak."
+      },
+      {
+        "q": "Taramalar sayılıyor mu?",
+        "a": "Kısa linki açan taramalar, o kısa linkte tıklama olarak kaydedilir (gün, ülke, cihaz, kaynak)."
+      }
+    ],
     fr: [
       {
         "q": "Puis-je mettre mon logo dans le QR ?",
@@ -962,6 +1140,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         q: "Posso adicionar Google Analytics ou Meta Pixel?",
         a: "Sim, você pode vinculá-los ao perfil público para as suas próprias tags, além do painel do Bitlink.",
       },
+    ],
+    tr: [
+      {
+        "q": "Anonim kısa linklerin istatistikleri var mı?",
+        "a": "Tıklama istatistikleri ve uzun süreli saklama ücretsiz hesap gerektirir. Anonim kısa linkler 60 gün saklanır."
+      },
+      {
+        "q": "Google Analytics veya Meta Pixel ekleyebilir miyim?",
+        "a": "Evet, Bitlink panelinin yanında kendi etiketlerin için herkese açık profiline ekleyebilirsin."
+      }
     ],
     fr: [
       {
@@ -1015,6 +1203,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         a: "Você ativa HTTPS/SSL no provedor de DNS ou hospedagem para esse subdomínio.",
       },
     ],
+    tr: [
+      {
+        "q": "Hangi DNS kayıtlarına ihtiyacım var?",
+        "a": "Sahipliği kanıtlamak için bir TXT kaydı ve alt alan adından Bitlink’e bir CNAME. Tam değerler, alan adını girdikten sonra Ayarlar’da gösterilir."
+      },
+      {
+        "q": "HTTPS sertifikasını kim veriyor?",
+        "a": "O alt alan adı için HTTPS/SSL’i DNS veya barındırma sağlayıcında sen etkinleştirirsin."
+      }
+    ],
     fr: [
       {
         "q": "Quels enregistrements DNS me faut-il ?",
@@ -1066,6 +1264,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         q: "O card pode ficar junto de embeds do YouTube?",
         a: "Sim. Combine blocos de lançamento com embeds do YouTube/Spotify, ingressos e produtos numa só página.",
       },
+    ],
+    tr: [
+      {
+        "q": "Bitlink içinde bir dağıtımcı hesabına ihtiyacım var mı?",
+        "a": "Hayır. Herkese açık bir platform linki yapıştır; Bitlink kartı oluşturur. Her dağıtımcının çıkışlarıyla çalışır."
+      },
+      {
+        "q": "Kart YouTube gömmelerinin yanında durabilir mi?",
+        "a": "Evet. Çıkış bloklarını YouTube/Spotify gömmeleri, bilet linkleri ve ürünlerle tek sayfada karıştırabilirsin."
+      }
     ],
     fr: [
       {

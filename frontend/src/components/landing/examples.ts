@@ -40,6 +40,13 @@ const PHOTO_SWAP: Partial<Record<SiteLang, Record<string, string>>> = {
     "1542038784456-1ea8e935640e": "1600759487717-62bbb608106e", // Provence lavender
     "1441986300917-64674bd600d8": "1554486855-60050042cd53", // French market
   },
+  tr: {
+    "1504674900247-0877df9cc836": "1580069491658-8220b0e8722d", // Turkish breakfast spread
+    "1546069901-ba9599a7e63c": "1617806501553-d3a6a3a7b227", // baklava
+    "1554080353-a576cf803bda": "1589561454226-796a8aa89b05", // Istanbul, ferry on the Bosphorus
+    "1542038784456-1ea8e935640e": "1627933577672-d191b77baa9c", // Cappadocia balloons
+    "1441986300917-64674bd600d8": "1589900586776-53db57559c73", // Turkish delight stall
+  },
 };
 
 /** The `/landing/…webp` path to use in `lang`, swapped for a local photo when there is one. */

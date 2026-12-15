@@ -94,6 +94,20 @@ export const SUSPICIOUS_COPY: Record<
       impersonation: "Usurpation probable d’une personne ou d’une marque",
     },
   },
+  tr: {
+    title: "Bu profil şüpheli olarak işaretlendi",
+    reasonLabel: "Neden",
+    advice: "Dikkatli ol: bu profilin linkleri üzerinden şifre, kişisel bilgi veya para paylaşma.",
+    reasons: {
+      phishing: "Muhtemel oltalama (veri veya şifre çalma girişimi)",
+      malware: "Muhtemel zararlı yazılım veya tehlikeli indirme",
+      scam: "Muhtemel dolandırıcılık",
+      spam: "Spam veya yanıltıcı içerik",
+      adult: "Uyarısız yetişkin içeriği",
+      illegal: "Muhtemelen yasa dışı ürün veya faaliyet",
+      impersonation: "Bir kişinin veya markanın muhtemel taklidi",
+    },
+  },
 };
 
 /** The wording for a flag; null when it has no stated reason. */

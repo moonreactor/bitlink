@@ -11,9 +11,10 @@ const COPY: Record<SiteLang, Record<string, string>> = {
   pt: { cc: "Código do país", phone: "Número de telefone", msg: "Mensagem (opcional)", msgPh: "Olá! Gostaria de saber mais sobre…", link: "Seu link do WhatsApp", copy: "Copiar", copied: "Copiado", qr: "Baixar QR", short: "Encurte para contar cliques", bad: "Digite o código do país e o número, com 8 a 15 dígitos no total.", err: "Não foi possível criar o QR code." },
   id: { cc: "Kode negara", phone: "Nomor telepon", msg: "Pesan (opsional)", msgPh: "Halo! Saya mau tanya tentang…", link: "Link WhatsApp kamu", copy: "Salin", copied: "Disalin", qr: "Unduh QR", short: "Pendekkan untuk menghitung klik", bad: "Masukkan kode negara dan nomor, total 8 sampai 15 digit.", err: "Kode QR tidak bisa dibuat." },
   fr: { cc: "Indicatif pays", phone: "Numéro de téléphone", msg: "Message (facultatif)", msgPh: "Bonjour ! J’aimerais en savoir plus sur…", link: "Ton lien WhatsApp", copy: "Copier", copied: "Copié", qr: "Télécharger le QR", short: "Raccourcis-le pour compter les clics", bad: "Saisis l’indicatif pays et le numéro, de 8 à 15 chiffres au total.", err: "Impossible de créer le QR code." },
+  tr: { cc: "Ülke kodu", phone: "Telefon numarası", msg: "Mesaj (isteğe bağlı)", msgPh: "Merhaba! … hakkında bilgi almak istiyorum", link: "WhatsApp linkin", copy: "Kopyala", copied: "Kopyalandı", qr: "QR’ı indir", short: "Tıklamaları saymak için kısalt", bad: "Ülke kodunu ve numarayı gir, toplam 8–15 rakam.", err: "QR kodu oluşturulamadı." },
 };
 
-const PLACEHOLDER_CC: Record<SiteLang, string> = { en: "1", es: "54", pt: "55", id: "62", fr: "33" };
+const PLACEHOLDER_CC: Record<SiteLang, string> = { en: "1", es: "54", pt: "55", id: "62", fr: "33", tr: "90" };
 
 /** https://wa.me/<number>?text=<message>, as described in WhatsApp's click-to-chat help page. */
 export function buildWhatsappLink(countryCode: string, phone: string, message: string): string | null {

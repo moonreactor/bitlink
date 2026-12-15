@@ -85,6 +85,19 @@ const COPY: Record<
       "Crée un lien court Bitlink gratuit : son QR code continue de fonctionner quand tu changes la destination. Tu vois aussi combien de personnes le scannent.",
     inviteCta: "Créer mon compte gratuit",
   },
+  tr: {
+    url: "Web adresi",
+    fg: "QR kod rengi",
+    bg: "Arka plan",
+    make: "QR kodu oluştur",
+    busy: "Oluşturuluyor…",
+    error: "Kod oluşturulamadı. Adresi kontrol edip tekrar dene.",
+    alt: "QR kodun",
+    inviteTitle: "Sonradan değiştirebileceğin bir QR kod ister misin?",
+    inviteText:
+      "Ücretsiz bir Bitlink kısa linki oluştur: hedefi değiştirsen de QR kodu çalışmaya devam eder. Kaç kişinin taradığını da görürsün.",
+    inviteCta: "Ücretsiz hesabımı aç",
+  },
 };
 
 export function QrGenerator({ lang }: { lang: SiteLang }) {

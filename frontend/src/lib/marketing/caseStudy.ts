@@ -82,6 +82,22 @@ export const CASE_STUDY_QUESTIONNAIRE: Record<SiteLang, { title: string; intro: 
       "Langue souhaitée pour l’histoire (anglais / espagnol / portugais / indonésien / français)",
     ],
   },
+  tr: {
+    title: "Bitlink başarı hikâyesi anketi",
+    intro:
+      "Yalnızca yayımlanmasında sakınca görmediğin soruları yanıtla. Rakam veya alıntı uydurmayız. Taslağı yayından önce sen de gözden geçirebilirsin.",
+    questions: [
+      "Adın (veya markan) ve Bitlink kullanıcı adın, görünmesini istediğin şekilde",
+      "Bitlink’i ne için kullanıyorsun? (bio linki, kısa linkler, QR, müzik çıkışı, mağaza, diğer)",
+      "Bitlink’ini hangi platformlarda paylaşıyorsun? (Instagram, TikTok, WhatsApp, basılı materyal…)",
+      "Bitlink kullanmaya başladığından beri ne değişti? Uydurma yüzdeler değil, çalışma biçimini anlat",
+      "Somut bir örnek (kampanya, çıkış, QR menü, sponsor raporu…)",
+      "Kendi panelinden paylaşmak istediğin rakamlar (isteğe bağlı; yoksa boş bırak)",
+      "Yayımlayabileceğimiz kısa bir alıntı (isteğe bağlı)",
+      "Herkese açık Bitlink sayfana link verip profil fotoğrafını kullanabilir miyiz?",
+      "Hikâye için tercih edilen dil (İngilizce / İspanyolca / Portekizce / Endonezce / Fransızca / Türkçe)",
+    ],
+  },
 };
 
 /** Empty case-study shape — fill only from questionnaire answers. */

@@ -108,6 +108,26 @@ const COPY: Record<SiteLang, Record<string, string>> = {
     back: "Modifier le lien",
     invalidEmail: "Saisis une adresse e-mail valide.",
   },
+  tr: {
+    placeholder: "Uzun linkini yapıştır…",
+    button: "Kısalt",
+    loading: "Kısaltılıyor…",
+    copy: "Kopyala",
+    copied: "Kopyalandı",
+    note: "Hesapsız oluşturulan linkler 60 gün sonra silinir. Sonsuza kadar saklamak ve kaç kişinin tıkladığını görmek için ücretsiz hesap aç.",
+    cta: "Tıklamaları takip etmek için ücretsiz hesap aç",
+    login: "Zaten hesabım var",
+    error: "Bu link kısaltılamadı. Tekrar dene.",
+    label: "Uzun URL",
+    askTitle: "Bu linki takip etmek ister misin?",
+    askBody: "Ücretsiz hesap açmak, ülke, cihaz ve kaynağa göre tıklamaları görmek ve linki sonsuza kadar saklamak için e-postanı gir. Hesapsız linkler 60 gün sonra silinir.",
+    emailLabel: "E-postan",
+    emailPlaceholder: "sen@eposta.com",
+    withAccount: "Hesap aç ve takip et",
+    anonymous: "Hesapsız devam et",
+    back: "Linki düzenle",
+    invalidEmail: "Geçerli bir e-posta adresi gir.",
+  },
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

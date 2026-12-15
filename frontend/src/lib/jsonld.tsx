@@ -111,7 +111,7 @@ export function shortenerLd(lang: SiteLang) {
   return {
     "@type": "WebApplication",
     "@id": `${WEB}${path}#app`,
-    name: { en: "Bitlink free URL shortener", es: "Acortador de links gratis de Bitlink", pt: "Encurtador de links grátis do Bitlink", id: "Pemendek link gratis Bitlink", fr: "Raccourcisseur d’URL gratuit Bitlink" }[lang],
+    name: { en: "Bitlink free URL shortener", es: "Acortador de links gratis de Bitlink", pt: "Encurtador de links grátis do Bitlink", id: "Pemendek link gratis Bitlink", fr: "Raccourcisseur d’URL gratuit Bitlink", tr: "Bitlink ücretsiz URL kısaltıcı" }[lang],
     url: `${WEB}${path}`,
     inLanguage: LANG_LABEL[lang].html,
     applicationCategory: "UtilitiesApplication",
@@ -124,6 +124,7 @@ export function shortenerLd(lang: SiteLang) {
       pt: "Encurte links de graça: sem cadastro e sem limites. Com uma conta grátis você vê cliques por dia, país, dispositivo e origem e mantém seus links para sempre (os anônimos ficam guardados por 60 dias).",
       id: "Pendekkan link secara gratis: tanpa daftar dan tanpa batas. Dengan akun gratis kamu bisa melihat klik per hari, negara, perangkat, dan sumber serta menyimpan link selamanya (link tanpa akun disimpan 60 hari).",
       fr: "Raccourcis des liens gratuitement, sans inscription et sans limite. Un compte gratuit affiche les clics par jour, pays, appareil et source, et conserve tes liens pour toujours (les liens anonymes sont conservés 60 jours).",
+      tr: "Linkleri üyeliksiz ve sınırsız, ücretsiz kısalt. Ücretsiz hesapla günlük, ülke, cihaz ve kaynağa göre tıklamaları görür, linklerini sonsuza kadar saklarsın (hesapsız linkler 60 gün saklanır).",
     }[lang],
     featureList: {
       en: ["No sign-up", "Unlimited links", "Links never expire with a free account", "Clicks by country, device and source with a free account", "QR codes", "UTMs and device/country rules"],
@@ -131,6 +132,7 @@ export function shortenerLd(lang: SiteLang) {
       pt: ["Sem cadastro", "Links ilimitados", "Sem expiração com conta grátis", "Cliques por país, dispositivo e origem com conta grátis", "QR codes", "UTMs e regras por dispositivo e país"],
       id: ["Tanpa daftar", "Link tanpa batas", "Tidak kedaluwarsa dengan akun gratis", "Klik per negara, perangkat, dan sumber dengan akun gratis", "Kode QR", "UTM dan aturan per perangkat dan negara"],
       fr: ["Sans inscription", "Liens illimités", "Sans expiration avec un compte gratuit", "Clics par pays, appareil et source avec un compte gratuit", "QR codes", "UTM et règles par appareil et par pays"],
+      tr: ["Üyelik gerekmez", "Sınırsız link", "Ücretsiz hesapla süresiz", "Ücretsiz hesapla ülke, cihaz ve kaynağa göre tıklamalar", "QR kodları", "UTM ile cihaz ve ülke kuralları"],
     }[lang],
     publisher: { "@id": ORG_ID },
   };

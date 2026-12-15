@@ -7,12 +7,12 @@ import { FEATURE_IDS, featurePath, FEATURES } from "@/lib/features";
 import { TOOL_IDS, toolPath, TOOLS } from "@/lib/tools";
 import { aboutPath, examplesPath, hasBlog, homePath, linkInBioPath, resourcesPath, SITE_LANGS, shortenerPath, successStoriesPath, type SiteLang } from "@/lib/i18n/site";
 
-const SOLUTIONS_TITLE: Record<SiteLang, string> = { en: "Solutions", es: "Soluciones", pt: "Soluções", id: "Solusi", fr: "Solutions" };
-const FEATURES_TITLE: Record<SiteLang, string> = { en: "Features", es: "Funciones", pt: "Funcionalidades", id: "Fitur", fr: "Fonctionnalités" };
-const TOOLS_TITLE: Record<SiteLang, string> = { en: "Free tools", es: "Herramientas", pt: "Ferramentas", id: "Alat gratis", fr: "Outils gratuits" };
-const RESOURCES_LABEL: Record<SiteLang, string> = { en: "All resources", es: "Todos los recursos", pt: "Todos os recursos", id: "Semua sumber daya", fr: "Toutes les ressources" };
-const EXAMPLES_LABEL: Record<SiteLang, string> = { en: "Examples", es: "Ejemplos", pt: "Exemplos", id: "Contoh", fr: "Exemples" };
-const STORIES_LABEL: Record<SiteLang, string> = { en: "Success stories", es: "Casos de éxito", pt: "Casos de sucesso", id: "Kisah sukses", fr: "Histoires de réussite" };
+const SOLUTIONS_TITLE: Record<SiteLang, string> = { en: "Solutions", es: "Soluciones", pt: "Soluções", id: "Solusi", fr: "Solutions", tr: "Çözümler" };
+const FEATURES_TITLE: Record<SiteLang, string> = { en: "Features", es: "Funciones", pt: "Funcionalidades", id: "Fitur", fr: "Fonctionnalités", tr: "Özellikler" };
+const TOOLS_TITLE: Record<SiteLang, string> = { en: "Free tools", es: "Herramientas", pt: "Ferramentas", id: "Alat gratis", fr: "Outils gratuits", tr: "Ücretsiz araçlar" };
+const RESOURCES_LABEL: Record<SiteLang, string> = { en: "All resources", es: "Todos los recursos", pt: "Todos os recursos", id: "Semua sumber daya", fr: "Toutes les ressources", tr: "Tüm kaynaklar" };
+const EXAMPLES_LABEL: Record<SiteLang, string> = { en: "Examples", es: "Ejemplos", pt: "Exemplos", id: "Contoh", fr: "Exemples", tr: "Örnekler" };
+const STORIES_LABEL: Record<SiteLang, string> = { en: "Success stories", es: "Casos de éxito", pt: "Casos de sucesso", id: "Kisah sukses", fr: "Histoires de réussite", tr: "Başarı hikâyeleri" };
 
 /** Each language's own name for its blog, shown to visitors of every other language. */
 const BLOG_LINK_LABEL: Record<SiteLang, string> = {
@@ -21,6 +21,7 @@ const BLOG_LINK_LABEL: Record<SiteLang, string> = {
   pt: "Blog em português",
   id: "Blog dalam Bahasa Indonesia",
   fr: "Blog en français",
+  tr: "Türkçe blog",
 };
 
 const blogBase = (l: SiteLang) => (l === "en" ? "/blog" : `/${l}/blog`);
@@ -64,6 +65,25 @@ function columns(lang: SiteLang): Column[] {
           { href: "/id/blog", label: "Blog Bitlink" },
           ...otherBlogs(lang),
         ],
+      },
+    ];
+  }
+
+  if (lang === "tr") {
+    return [
+      product,
+      {
+        title: f.guides,
+        links: [
+          { href: "/tr/blog/bio-linki-nedir", label: "Bio linki nedir" },
+          { href: "/tr/blog/instagram-biyografisine-birden-fazla-link-ekleme", label: "Instagram’da birden fazla link" },
+          { href: "/tr/blog/whatsapp-linki-olusturma", label: "WhatsApp linki oluşturma" },
+          { href: "/tr/blog", label: "Tüm yazılar" },
+        ],
+      },
+      {
+        title: f.blog,
+        links: [{ href: "/tr/blog", label: "Bitlink Blog" }, ...otherBlogs(lang)],
       },
     ];
   }

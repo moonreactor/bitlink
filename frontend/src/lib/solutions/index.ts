@@ -201,6 +201,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    tr: {
+      "slug": "restoranlar",
+      "nav": "Restoranlar",
+      "title": "Restoranlar için QR menü ve link sayfası, ücretsiz | Bitlink",
+      "description": "Restoranın için ücretsiz bir sayfa: menü, rezervasyon, paket servis ve WhatsApp, değiştirilebilir tek bir QR kodunun ardında. Tarama istatistikleri dahil, plan yok.",
+      "h1": "Masada tek bir QR, misafirlerinin ihtiyacı olan her şey",
+      "lead": "Menünü, rezervasyonunu, paket servis uygulamalarını ve WhatsApp’ı hızlı tek bir sayfaya koy; yeniden basmadan yönlendirebileceğin bir QR kodu bas.",
+      "benefits": [
+        {
+          "title": "Değiştirilebilir QR kod",
+          "text": "Kod bir kısa linke işaret eder; arkasındaki menüyü ya da kampanyayı istediğin an değiştirebilirsin."
+        },
+        {
+          "title": "Menü, rezervasyon ve paket servis bir arada",
+          "text": "Linkleri bölümlere ayır: öğle menüsü, içecekler, masa ayırt, paket sipariş, bizi bul."
+        },
+        {
+          "title": "Zamanlanmış linkler",
+          "text": "Hafta sonu kahvaltısı ya da bayram menüsünü yalnızca geçerli olduğu zamanda göster."
+        },
+        {
+          "title": "Neyin açıldığını bil",
+          "text": "Link başına tıklamalar ve günlük taramalar; misafirlerin neyi aradığını bilirsin."
+        }
+      ],
+      "steps": [
+        "Sayfanı oluştur ve restoranının adını al.",
+        "Menünü (bir PDF veya web linki), rezervasyon, paket servis ve WhatsApp linklerini ekle.",
+        "Bir QR kodu oluştur ve masalar ile vitrin için bas.",
+        "Her hafta tıklamalara bak ve en çok kullanılan linki en üste taşı."
+      ],
+      "faqs": [
+        {
+          "q": "QR menü ücretsiz mi?",
+          "a": "Evet. Sayfa, QR kodu, kısa linkler ve istatistikler ücretsizdir; ücretli plan yok."
+        },
+        {
+          "q": "QR’ı yeniden basmadan menüyü değiştirebilir miyim?",
+          "a": "Evet, QR bir kısa linke veya sayfana işaret ettiği sürece: hedefi düzenle, basılı kod çalışmaya devam eder."
+        },
+        {
+          "q": "Bitlink sipariş veya ödeme alıyor mu?",
+          "a": "Hayır. Rezervasyon, paket servis ve ödeme araçlarına yönlendirir; Bitlink ödeme işlemez."
+        }
+      ],
+      "guides": [{"slug": "restoranlar-icin-qr-menu", "label": "Restoranlar için QR menü"}, {"slug": "whatsapp-linki-olusturma", "label": "WhatsApp linki oluşturma"}]
+    },
     fr: {
       "slug": "restaurants",
       "nav": "Restaurants",
@@ -467,6 +514,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    tr: {
+      "slug": "muzisyenler",
+      "nav": "Müzisyenler",
+      "title": "Müzisyenler için ücretsiz bio linki ve müzik smart link’leri | Bitlink",
+      "description": "Çıkışların için tek sayfa: Spotify, Apple Music, YouTube Music ve Deezer tek kartta, 30 saniyelik önizlemeler ve platform başına tıklamalarla. Ücretsiz.",
+      "h1": "Bir kez yayınla, her hayran kendi platformunu seçsin",
+      "lead": "Çıkışlar için tasarlanmış bir bio linki: müzik kartları, YouTube ve Spotify gömmeleri, konser biletleri, merch ve bahşiş kutusu tek sayfada.",
+      "benefits": [
+        {
+          "title": "Çıkış kartları",
+          "text": "Spotify, Apple Music, YouTube Music ve Deezer’lı tek kart, artı 30 saniyelik önizleme."
+        },
+        {
+          "title": "Platform başına tıklama",
+          "text": "Dinleyicilerinin gerçekte nereye gittiğini gör."
+        },
+        {
+          "title": "Ulaşabileceğin hayranlar",
+          "text": "Sayfandan e-posta veya telefon numarası topla."
+        },
+        {
+          "title": "Biletler, merch ve bahşiş",
+          "text": "Ürün kartları, %0 komisyonla kendi ödeme sayfana gider ve bir bahşiş butonu vardır."
+        }
+      ],
+      "steps": [
+        "Sanatçı adınla sayfanı oluştur.",
+        "En son şarkın veya albümün için bir çıkış kartı ekle.",
+        "Tur tarihlerini, merch’ünü ve videolarını ekle.",
+        "Linki Instagram, TikTok ve YouTube biyografilerine koy."
+      ],
+      "faqs": [
+        {
+          "q": "Müzik smart link ücretsiz mi?",
+          "a": "Evet; önizlemeler ve platform başına tıklamalar dahil. Ücretli plan yok."
+        },
+        {
+          "q": "Bir çıkışı zamanlayabilir miyim?",
+          "a": "Linkleri çıkış gününde görünecek şekilde zamanlayabilirsin."
+        },
+        {
+          "q": "Merch veya bahşişten pay alıyor musunuz?",
+          "a": "Hayır. Hayranlar kendi platformunda öder."
+        }
+      ],
+      "guides": [{"slug": "bio-linki-nedir", "label": "Bio linki nedir"}, {"slug": "tiktok-biyografisine-link-ekleme", "label": "TikTok biyografisine link"}]
+    },
     fr: {
       "slug": "musiciens",
       "nav": "Musiciens",
@@ -730,6 +824,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "Métricas do link na bio"
         }
       ]
+    },
+    tr: {
+      "slug": "online-magazalar",
+      "nav": "Online mağazalar",
+      "title": "Instagram satıcıları için ücretsiz bio linki mağazası | Bitlink",
+      "description": "Instagram veya TikTok biyografinden ürünleri fiyatlarıyla ve kendi ödeme linklerinle göster. %0 komisyon, UTM ve Meta Pixel dahil.",
+      "h1": "Mağaza kurmadan biyografinden sat",
+      "lead": "Fotoğraf, fiyat ve ödeme linkinle (iyzico, PayTR, Shopier, Papara…) ürün kartları; takipçilerinin Instagram veya TikTok’tan açtığı bir sayfada.",
+      "benefits": [
+        {
+          "title": "Ürün kartları",
+          "text": "Fotoğraf, fiyat ve kendi ödeme sayfana bir buton."
+        },
+        {
+          "title": "%0 komisyon",
+          "text": "Bitlink ödeme işlemez ve pay almaz."
+        },
+        {
+          "title": "Kampanyalarını ölç",
+          "text": "UTM’li kısa linkler, Meta Pixel ve Google Analytics."
+        },
+        {
+          "title": "Listeni oluştur",
+          "text": "İlgilenen alıcılardan e-posta veya telefon numarası topla."
+        }
+      ],
+      "steps": [
+        "Sayfanı oluştur.",
+        "Ürünlerini ödeme linkleriyle ekle.",
+        "Sorular için WhatsApp’ını bağla.",
+        "Her kampanya için bir kısa link paylaş ve sonuçları karşılaştır."
+      ],
+      "faqs": [
+        {
+          "q": "Online mağazaya ihtiyacım var mı?",
+          "a": "Hayır. Ödeme sağlayıcından bir ödeme linki yeterli; Bitlink ürünü gösterir ve alıcıları oraya gönderir."
+        },
+        {
+          "q": "Satış komisyonu var mı?",
+          "a": "Bitlink %0 alır. Ödeme sağlayıcın kendi ücretlerini uygulayabilir."
+        },
+        {
+          "q": "Stok veya kargoyu yönetiyor mu?",
+          "a": "Hayır. Stok ve kargo için bir e-ticaret platformu kullan ve ona yönlendir."
+        }
+      ],
+      "guides": [{"slug": "magaza-olmadan-instagramdan-satis", "label": "Mağaza olmadan Instagram’dan satış"}, {"slug": "whatsapp-linki-olusturma", "label": "WhatsApp linki oluşturma"}]
     },
     fr: {
       "slug": "boutiques-en-ligne",
@@ -1008,6 +1149,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "Conectar domínio próprio"
         }
       ]
+    },
+    tr: {
+      "slug": "icerik-ureticileri",
+      "nav": "İçerik üreticileri",
+      "title": "İstatistikli, içerik üreticileri için ücretsiz bio linki | Bitlink",
+      "description": "Videoların, iş birliklerin ve ürünlerin için tek sayfa: gömmeler, CSV dışa aktarmalı istatistikler, kısa linkler, doğrulanmış rozet ve kendi alan adın. Hepsi ücretsiz.",
+      "h1": "Tüm içeriğin, kontrol ettiğin tek bir linkin ardında",
+      "lead": "YouTube, TikTok ve Instagram içerik üreticileri için: son videolarını göm, linklerini grupla ve hangi platformun sana kitle getirdiğini gör.",
+      "benefits": [
+        {
+          "title": "Oynayan gömmeler",
+          "text": "YouTube ve Spotify doğrudan sayfanda oynar."
+        },
+        {
+          "title": "Dışa aktarılabilir istatistikler",
+          "text": "Marka raporları için CSV ile kaynaklar, ülkeler ve link başına tıklamalar."
+        },
+        {
+          "title": "İş birliği başına bir kısa link",
+          "text": "Her kampanyanın ne getirdiğini kanıtlamak için özel uzantılar ve UTM’ler."
+        },
+        {
+          "title": "Doğrulanmış rozet ve alan adın",
+          "text": "Ücretsiz doğrulama iste ve sahip olduğun bir alan adını bağla."
+        }
+      ],
+      "steps": [
+        "Sosyal medyada kullandığın kullanıcı adını al.",
+        "Son içeriklerini ekle ve bölümlere ayır.",
+        "Her sponsor için bir kısa link oluştur.",
+        "İstatistikleri incele ve raporlarına ekle."
+      ],
+      "faqs": [
+        {
+          "q": "İçerik üreticileri için ücretsiz mi?",
+          "a": "Evet, tüm özellikler; ücretli plan yok."
+        },
+        {
+          "q": "Sonuçlarımı markalara gösterebilir miyim?",
+          "a": "İstatistiklerini CSV’ye aktar ve link başına tıklamaları paylaş."
+        },
+        {
+          "q": "Kendi alan adımı kullanabilir miyim?",
+          "a": "Evet, profil sayfan için; Bitlink’ten ücret alınmaz."
+        }
+      ],
+      "guides": [{"slug": "tiktok-biyografisine-link-ekleme", "label": "TikTok biyografisine link"}, {"slug": "instagram-biyografisine-birden-fazla-link-ekleme", "label": "Instagram’da birden fazla link"}]
     },
     fr: {
       "slug": "createurs",
@@ -1299,6 +1487,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    tr: {
+      "slug": "whatsapp",
+      "nav": "WhatsApp",
+      "title": "WhatsApp için Bitlink: gruplar, durum ve Business için tek link | Bitlink",
+      "description": "WhatsApp Business profiline tek bir Bitlink koy, bir gruba sabitle ve kaç kişinin açtığını gör. Ücretsiz, plan yok.",
+      "h1": "WhatsApp’ta paylaştığın her şey için tek link",
+      "lead": "Kataloğunu, formunu, haritanı ve sosyal ağlarını tek sayfada topla, gruplarda ve sohbetlerde paylaş ve hangilerinin açıldığını gör.",
+      "benefits": [
+        {
+          "title": "On link yerine bir link",
+          "text": "Linklerini tek sayfada topla ve tek bir adres paylaş."
+        },
+        {
+          "title": "Bir gruba sabitle",
+          "text": "WhatsApp bir sohbette 24 saat, 7 gün veya süresiz olmak üzere en fazla dört mesaj sabitlemene izin verir."
+        },
+        {
+          "title": "İşletme profili",
+          "text": "Bitlink’ini WhatsApp Business profilinde web sitesi olarak kullan; insanlar tüm ağlarına ulaşsın."
+        },
+        {
+          "title": "Tıklamaların nereden geldiğini bil",
+          "text": "?src=whatsapp ekle ya da panelindeki WhatsApp butonunu kullan; istatistiklerin “whatsapp” gösterir."
+        }
+      ],
+      "steps": [
+        "Bitlink sayfanı oluştur ve linklerini ekle.",
+        "Linkini panelindeki WhatsApp butonuyla kopyala ya da ?src=whatsapp’ı kendin ekle.",
+        "WhatsApp Business profiline yapıştır ya da bir gruba gönderip sabitle.",
+        "Tıklamaları istatistiklerinde kontrol et."
+      ],
+      "faqs": [
+        {
+          "q": "Bitlink WhatsApp’a bağlı mı?",
+          "a": "Hayır. Bitlink’in WhatsApp veya Meta ile bağlantısı yoktur. Linkini kopyalayıp WhatsApp’a yapıştırırsın."
+        },
+        {
+          "q": "Linki bir gruba sabitleyebilir miyim?",
+          "a": "Evet, izniniz varsa. WhatsApp yardım merkezine göre grup yöneticileri, Grup izinleri’nden üyelerin mesaj sabitlemesine izin verebilir."
+        },
+        {
+          "q": "WhatsApp’tan gelen tıklamalar neden doğrudan görünüyor?",
+          "a": "WhatsApp bir yönlendiren bilgisi göndermez. Linki ?src=whatsapp ile etiketle, Bitlink bu ziyaretleri “whatsapp” olarak etiketler."
+        }
+      ],
+      "guides": [{"slug": "whatsapp-business-bio-linki", "label": "WhatsApp Business için bio linki"}, {"slug": "whatsapp-linki-olusturma", "label": "WhatsApp linki oluşturma"}]
+    },
     fr: {
       "slug": "whatsapp",
       "nav": "WhatsApp",
@@ -1562,6 +1797,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "Links curtos com UTM e regras"
         }
       ]
+    },
+    tr: {
+      "slug": "etkinlikler",
+      "nav": "Etkinlikler ve biletler",
+      "title": "Etkinlikler ve biletler için bio linki ve QR kodları, ücretsiz | Bitlink",
+      "description": "Etkinliğin için tek sayfa: biletler, program, harita ve WhatsApp, ayrıca afişler için değiştirilebilir QR kodu. Ücretsiz; tarama ve tıklama istatistikleriyle.",
+      "h1": "Tüm etkinliğin için tek link ve tek QR",
+      "lead": "Biletleri, programı, konumu ve iletişimi tek sayfaya koy; bir şey değişirse yönlendirebileceğin bir QR kodu bas.",
+      "benefits": [
+        {
+          "title": "Kendi ödeme sayfanda biletler",
+          "text": "Ürün kartları, zaten kullandığın bilet platformuna yönlendirir; Bitlink komisyon almaz."
+        },
+        {
+          "title": "Asla eskimeyen afiş",
+          "text": "QR bir kısa linke işaret eder; baskıdan sonra hedefi değiştirebilirsin."
+        },
+        {
+          "title": "Zamanında görünen linkler",
+          "text": "Bir linki biletlerin satışa çıktığı gün görünecek şekilde zamanla ya da etkinlikten sonra gizle."
+        },
+        {
+          "title": "Neyin işe yaradığını bil",
+          "text": "Link başına tıklamalar ve kaynaklar; afişin, Instagram’ın veya WhatsApp’ın daha çok sattığını söyler."
+        }
+      ],
+      "steps": [
+        "Sayfanı oluştur; biletleri, programı, haritayı ve iletişimi ekle.",
+        "Her kanal için bir kısa link oluştur: afiş, Instagram, WhatsApp, broşürler.",
+        "QR’ı baskı için SVG olarak indir.",
+        "İstatistiklere bak ve plan değişirse hedefi güncelle."
+      ],
+      "faqs": [
+        {
+          "q": "Bitlink biletleri satıyor mu?",
+          "a": "Hayır. Onları sattığın platforma yönlendirir; Bitlink ödeme işlemez."
+        },
+        {
+          "q": "Baskıdan sonra QR’ı değiştirebilir miyim?",
+          "a": "Evet, QR bir Bitlink kısa linkine veya sayfasına işaret ediyorsa: hedefi değiştir, basılı kod çalışmaya devam eder."
+        },
+        {
+          "q": "Etkinlikten sonra bir linki gizleyebilir miyim?",
+          "a": "Linkleri görünüp kaybolacak şekilde zamanlayabilirsin."
+        }
+      ],
+      "guides": [{"slug": "restoranlar-icin-qr-menu", "label": "Restoranlar için QR menü"}, {"slug": "bio-linki-nedir", "label": "Bio linki nedir"}]
     },
     fr: {
       "slug": "evenements",
@@ -1830,6 +2112,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    tr: {
+      "slug": "baski",
+      "nav": "Baskı ve ambalaj",
+      "title": "Broşür, afiş ve ambalaj için QR kodları ve kısa linkler | Bitlink",
+      "description": "Broşürlere, afişlere, menülere ya da ambalajlara değiştirilebilir bir QR kodu bas ve kaç kişinin taradığını gör. Baskı için SVG, ücretsiz, plan yok.",
+      "h1": "Bir kez bas, istediğin zaman güncelle",
+      "lead": "Kâğıdı ekrana bağla: değiştirebileceğin bir kısa linke işaret eden bir QR; tarama istatistikleri ve ülke ile cihaz verileriyle.",
+      "benefits": [
+        {
+          "title": "Baskı için SVG",
+          "text": "Kodu SVG olarak indir; her boyutta net kalsın."
+        },
+        {
+          "title": "Baskıdan sonra değiştir",
+          "text": "Kısa linkin hedefini düzenle; basılı tüm kodlar ona uyar."
+        },
+        {
+          "title": "Her parça için farklı link",
+          "text": "Her broşür, afiş veya kutu için bir kısa link, hangisinin işe yaradığını söyler."
+        },
+        {
+          "title": "Cihaza veya ülkeye göre kurallar",
+          "text": "Telefonları uygulama mağazasına, bilgisayarları siteye gönder ya da ülkeye göre yönlendir."
+        }
+      ],
+      "steps": [
+        "Parçayı tanımlayan bir adla bir kısa link oluştur, örneğin brosur-mart.",
+        "QR kodları’nı aç, yüksek kontrastlı renkler seç ve SVG indir.",
+        "Tüm baskıdan önce basılı provayı iki telefonla test et.",
+        "İstatistikleri oku ve kampanya bittiğinde hedefi değiştir."
+      ],
+      "faqs": [
+        {
+          "q": "Basılı QR kodların süresi dolar mı?",
+          "a": "Bir plan yüzünden değil: Bitlink’te ücretli plan yok. Kod, kısa link var olduğu sürece çalışır."
+        },
+        {
+          "q": "QR ne kadar büyük olmalı?",
+          "a": "İnsanların duracağı mesafeden rahatça taranacak kadar. Basmadan önce bir prova dene."
+        },
+        {
+          "q": "Hangi broşürün tarandığını takip edebilir miyim?",
+          "a": "Her broşür veya konum için bir kısa link oluştur ve tıklamalarını karşılaştır."
+        }
+      ],
+      "guides": [{"slug": "restoranlar-icin-qr-menu", "label": "Restoranlar için QR menü"}, {"slug": "utm-parametreleri-nedir", "label": "UTM parametreleri nedir"}]
+    },
     fr: {
       "slug": "impression",
       "nav": "Impression et emballages",
@@ -1927,7 +2256,7 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
   }
 };
 
-const BASE: Record<SiteLang, string> = { en: "/solutions", es: "/es/soluciones", pt: "/pt/solucoes", id: "/id/solusi", fr: "/fr/solutions" };
+const BASE: Record<SiteLang, string> = { en: "/solutions", es: "/es/soluciones", pt: "/pt/solucoes", id: "/id/solusi", fr: "/fr/solutions", tr: "/tr/cozumler" };
 
 export function solutionPath(id: SolutionId, lang: SiteLang): string {
   return `${BASE[lang]}/${SOLUTIONS[id][lang].slug}`;

@@ -158,6 +158,53 @@ export const CHECKER_TOOL: Record<SiteLang, Solution> = {
       }
     ]
   },
+  tr: {
+    "slug": "kisa-link-kontrol",
+    "nav": "Kısa link kontrolü",
+    "title": "Bitlink kısa link kontrolü: bir linkin nereye gittiğini gör | Bitlink",
+    "description": "Bir bitlink.click linkini yapıştır, açmadan ve tıklama saydırmadan hedefini ve oluşturanı gör. Ücretsiz.",
+    "h1": "Bir Bitlink’i açmadan önce nereye gittiğini gör",
+    "lead": "Hedefini, başlığını ve oluşturanını kontrol etmek için bir bitlink.click linki yapıştır. Hiçbir tıklama sayılmaz.",
+    "benefits": [
+      {
+        "title": "Tıklamadan önce kontrol et",
+        "text": "Bir bitlink.click linkinin gerçek hedefini gör."
+      },
+      {
+        "title": "Hiçbir şey sayılmaz",
+        "text": "Kontrol, linkin istatistiklerine tıklama eklemez."
+      },
+      {
+        "title": "Kim oluşturdu",
+        "text": "Herkese açık profili varsa oluşturanın adını gösterir."
+      },
+      {
+        "title": "+ eklemekle aynı",
+        "text": "Herhangi bir bitlink.click linkinin sonuna + eklemek aynı işi yapar."
+      }
+    ],
+    "steps": [
+      "bitlink.click linkini yapıştır.",
+      "Kontrol et’e bas.",
+      "Hedefi ve oluşturanı oku.",
+      "Yalnızca hedefe güveniyorsan aç."
+    ],
+    "faqs": [
+      {
+        "q": "Diğer kısaltıcılarla da çalışır mı?",
+        "a": "Hayır. Yalnızca bitlink.click linklerini kontrol eder."
+      },
+      {
+        "q": "Kontrol etmek tıklama sayılır mı?",
+        "a": "Hayır. Önizleme hiçbir tıklama kaydetmez."
+      },
+      {
+        "q": "Bitlink hedefleri taranıyor mu?",
+        "a": "Bitlink, link oluşturulurken Google Safe Browsing’in işaretlediği hedefleri engeller; yine de hedefi her zaman kendin kontrol et."
+      }
+    ],
+    "guides": [{"slug": "bio-linki-nedir", "label": "Bio linki nedir"}, {"slug": "utm-parametreleri-nedir", "label": "UTM parametreleri nedir"}]
+  },
   fr: {
     "slug": "verificateur-de-liens-courts",
     "nav": "Vérificateur de liens courts",

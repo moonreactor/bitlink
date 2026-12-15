@@ -117,6 +117,25 @@ const COPY: Record<
       "Raccourcis ton URL balisée dans un compte gratuit et vois les clics par pays, appareil et source.",
     inviteCta: "Créer mon compte gratuit",
   },
+  tr: {
+    url: "Hedef adres",
+    result: "Kampanya URL’n",
+    copy: "Kopyala",
+    copied: "Kopyalandı",
+    shorten: "Bu URL’yi kısalt",
+    empty: "Adresi, kaynağı, ortamı ve kampanyayı doldur.",
+    labels: {
+      source: "Kaynak (instagram)",
+      medium: "Ortam (social)",
+      campaign: "Kampanya (yaz_indirimi)",
+      term: "Terim (isteğe bağlı)",
+      content: "İçerik (isteğe bağlı)",
+    },
+    inviteTitle: "Hangi kampanyanın işe yaradığını görmek ister misin?",
+    inviteText:
+      "Etiketli URL’ni ücretsiz bir hesapta kısalt ve ülke, cihaz ve kaynağa göre tıklamaları gör.",
+    inviteCta: "Ücretsiz hesabımı aç",
+  },
 };
 
 function buildUrl(base: string, values: Record<Field, string>): string | null {

@@ -72,6 +72,7 @@ const SHORTENER_LABEL: Record<SiteLang, string> = {
   pt: "Encurtador de links grátis",
   id: "Pemendek link gratis",
   fr: "Raccourcisseur d’URL gratuit",
+  tr: "Ücretsiz URL kısaltıcı",
 };
 
 const BIO_LABEL: Record<SiteLang, string> = {
@@ -80,6 +81,7 @@ const BIO_LABEL: Record<SiteLang, string> = {
   pt: "Link na bio",
   id: "Link di bio",
   fr: "Lien en bio",
+  tr: "Bio linki",
 };
 
 function resolve(ref: Ref, lang: SiteLang): RelatedLanding {

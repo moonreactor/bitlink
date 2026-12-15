@@ -76,6 +76,15 @@ const COPY: Record<
     continueTo: (h) => `Continuer vers ${h}`,
     note: "Ajoute + à la fin de n’importe quel lien court Bitlink pour voir où il mène avant de l’ouvrir.",
   },
+  tr: {
+    heading: "Link önizlemesi",
+    sharedBy: "Paylaşan",
+    anonymous: "Hesapsız oluşturuldu",
+    created: (d) => `${d} tarihinde oluşturuldu`,
+    goesTo: "Bu link şuraya gidiyor",
+    continueTo: (h) => `${h} adresine devam et`,
+    note: "Açmadan önce nereye gittiğini görmek için herhangi bir Bitlink kısa linkinin sonuna + ekle.",
+  },
 };
 
 /** `bitlink.click/{code}+`: where a short link goes and who shared it, before opening it. */

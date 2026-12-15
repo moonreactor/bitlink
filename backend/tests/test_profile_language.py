@@ -7,7 +7,7 @@ PROFILE = "/api/v1/me/profile"
 
 @pytest.mark.parametrize(
     ("sent", "stored"),
-    [("es", "es"), ("pt", "pt"), ("en", "en"), ("id", "id"), ("ES", "es"), ("es-AR", "es"), ("pt-BR", "pt"), ("id-ID", "id"), ("fr", "fr"), ("fr-FR", "fr")],
+    [("es", "es"), ("pt", "pt"), ("en", "en"), ("id", "id"), ("ES", "es"), ("es-AR", "es"), ("pt-BR", "pt"), ("id-ID", "id"), ("fr", "fr"), ("fr-FR", "fr"), ("tr", "tr"), ("tr-TR", "tr")],
 )
 def test_register_stores_the_signup_language(client, sent, stored):
     headers = register(client, "alice", language=sent)
