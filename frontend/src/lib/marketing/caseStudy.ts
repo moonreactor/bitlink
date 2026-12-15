@@ -1,0 +1,68 @@
+import type { SiteLang } from "@/lib/i18n/site";
+
+/** Questionnaire to send to real users before writing any success story. */
+export const CASE_STUDY_QUESTIONNAIRE: Record<SiteLang, { title: string; intro: string; questions: string[] }> = {
+  en: {
+    title: "Bitlink success story questionnaire",
+    intro:
+      "Answer only what you are comfortable publishing. We will not invent metrics or quotes. You can review the draft before it goes live.",
+    questions: [
+      "Your name (or brand) and Bitlink username as you want them shown",
+      "What do you use Bitlink for? (link in bio, short links, QR, music release, shop, other)",
+      "Which platforms do you share your Bitlink on? (Instagram, TikTok, WhatsApp, print…)",
+      "What changed after you started using Bitlink? Describe the workflow, not invented percentages",
+      "One concrete example (a campaign, a release, a menu QR, a sponsor report…)",
+      "Any number you are willing to share from your own dashboard (optional; leave blank if not)",
+      "A short quote we may publish (optional)",
+      "May we link to your public Bitlink page and use your profile photo?",
+      "Preferred language for the story (English / Spanish / Portuguese)",
+    ],
+  },
+  es: {
+    title: "Cuestionario de caso de éxito de Bitlink",
+    intro:
+      "Responde solo lo que te sientas cómodo publicar. No inventaremos métricas ni citas. Podrás revisar el borrador antes de publicarlo.",
+    questions: [
+      "Tu nombre (o marca) y usuario de Bitlink como quieres que aparezcan",
+      "¿Para qué usas Bitlink? (link en bio, links cortos, QR, lanzamiento musical, tienda, otro)",
+      "¿En qué plataformas compartes tu Bitlink? (Instagram, TikTok, WhatsApp, impreso…)",
+      "¿Qué cambió después de empezar a usar Bitlink? Describe el flujo de trabajo, no porcentajes inventados",
+      "Un ejemplo concreto (una campaña, un lanzamiento, un QR de menú, un reporte a un sponsor…)",
+      "Algún número que quieras compartir de tu propio panel (opcional; déjalo en blanco si no)",
+      "Una cita corta que podamos publicar (opcional)",
+      "¿Podemos enlazar tu página pública de Bitlink y usar tu foto de perfil?",
+      "Idioma preferido del caso (inglés / español / portugués)",
+    ],
+  },
+  pt: {
+    title: "Questionário de caso de sucesso do Bitlink",
+    intro:
+      "Responda só o que estiver à vontade para publicar. Não inventaremos métricas nem citações. Você poderá revisar o rascunho antes de ir ao ar.",
+    questions: [
+      "Seu nome (ou marca) e usuário do Bitlink como quer que apareçam",
+      "Para que você usa o Bitlink? (link na bio, links curtos, QR, lançamento musical, loja, outro)",
+      "Em quais plataformas você compartilha o Bitlink? (Instagram, TikTok, WhatsApp, impresso…)",
+      "O que mudou depois de começar a usar o Bitlink? Descreva o fluxo de trabalho, não porcentagens inventadas",
+      "Um exemplo concreto (uma campanha, um lançamento, um QR de cardápio, um relatório para patrocinador…)",
+      "Algum número que queira compartilhar do seu próprio painel (opcional; deixe em branco se não)",
+      "Uma citação curta que possamos publicar (opcional)",
+      "Podemos linkar sua página pública do Bitlink e usar sua foto de perfil?",
+      "Idioma preferido do caso (inglês / espanhol / português)",
+    ],
+  },
+};
+
+/** Empty case-study shape — fill only from questionnaire answers. */
+export type CaseStudyDraft = {
+  slug: string;
+  displayName: string;
+  username: string;
+  role: string;
+  summary: string;
+  workflow: string;
+  example: string;
+  metric?: string;
+  quote?: string;
+  allowPhoto: boolean;
+  lang: SiteLang;
+};
