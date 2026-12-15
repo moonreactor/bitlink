@@ -265,6 +265,13 @@ COPY: dict[str, dict[str, dict]] = {
                 "From now on we block usernames that look like yours and we'll let you know if someone tries to impersonate you.",
             ],
             "cta": "See my page",
+            "showcase": {
+                "heading": "Can we feature you on Bitlink?",
+                "text": "We'd love to showcase verified profiles on our website and in our promotion, with your name, your photo and a link to your page. It's another way for new people to find you. Do we have your permission?",
+                "accept": "Yes, I accept",
+                "decline": "No, thanks",
+                "note": "You can change your answer anytime from these same buttons.",
+            },
         },
         "es": {
             "subject": "¡Ya estás verificado ✓!",
@@ -275,6 +282,13 @@ COPY: dict[str, dict[str, dict]] = {
                 "Desde ahora bloqueamos usuarios parecidos al tuyo y te avisaremos si alguien intenta hacerse pasar por ti.",
             ],
             "cta": "Ver mi página",
+            "showcase": {
+                "heading": "¿Te mostramos en Bitlink?",
+                "text": "Queremos destacar perfiles verificados en nuestra web y en nuestra promoción, con tu nombre, tu foto y un enlace a tu página. Es otra forma de que nuevas personas lleguen a ti. ¿Nos das permiso?",
+                "accept": "Sí, acepto",
+                "decline": "No, gracias",
+                "note": "Puedes cambiar tu respuesta cuando quieras desde estos mismos botones.",
+            },
         },
         "pt": {
             "subject": "Você foi verificado ✓",
@@ -285,6 +299,13 @@ COPY: dict[str, dict[str, dict]] = {
                 "A partir de agora bloqueamos nomes de usuário parecidos com o seu e avisamos se alguém tentar se passar por você.",
             ],
             "cta": "Ver minha página",
+            "showcase": {
+                "heading": "Podemos mostrar você no Bitlink?",
+                "text": "Queremos destacar perfis verificados no nosso site e na nossa divulgação, com seu nome, sua foto e um link para sua página. É mais uma forma de novas pessoas chegarem até você. Você nos dá permissão?",
+                "accept": "Sim, aceito",
+                "decline": "Não, obrigado",
+                "note": "Você pode mudar sua resposta quando quiser nesses mesmos botões.",
+            },
         },
     },
     "verification_rejected": {
@@ -473,6 +494,40 @@ def _strip_tags(value: str) -> str:
     return html.unescape(re.sub(r"\n{2,}", "\n", text)).strip()
 
 
+def _showcase_block(copy: dict | None, ctx: dict) -> tuple[str, list[str]]:
+    """The "can we feature you?" question with accept / decline buttons (HTML and plain text)."""
+    accept_url, decline_url = ctx.get("showcase_accept_url"), ctx.get("showcase_decline_url")
+    if not copy or not accept_url or not decline_url:
+        return "", []
+    button = (
+        '<td style="border-radius:999px;{bg}"><a href="{url}" style="display:inline-block;padding:11px 22px;'
+        'font-size:14px;font-weight:700;color:{color};text-decoration:none;border-radius:999px">{label}</a></td>'
+    )
+    accept = button.format(
+        bg="background:#6d28d9", url=html.escape(accept_url, quote=True), color="#ffffff",
+        label=html.escape(copy["accept"]),
+    )
+    decline = button.format(
+        bg="background:#ffffff;border:1px solid #d6d0ee", url=html.escape(decline_url, quote=True),
+        color="#374151", label=html.escape(copy["decline"]),
+    )
+    block = f"""<div style="margin-top:28px;padding:22px 20px;background:#f4f1ff;border-radius:14px">
+<div style="margin:0 0 8px;font-size:17px;font-weight:700;color:#1e1b4b">{html.escape(copy["heading"])}</div>
+<div style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#374151">{html.escape(copy["text"])}</div>
+<table role="presentation" cellspacing="0" cellpadding="0"><tr>{accept}<td style="width:10px"></td>{decline}</tr></table>
+<div style="margin-top:12px;font-size:12px;line-height:1.5;color:#6b7280">{html.escape(copy["note"])}</div>
+</div>"""
+    text = [
+        "",
+        copy["heading"],
+        copy["text"],
+        f"{copy['accept']}: {accept_url}",
+        f"{copy['decline']}: {decline_url}",
+        copy["note"],
+    ]
+    return block, text
+
+
 def render(
     kind: str,
     language: str | None,
@@ -525,6 +580,8 @@ def render(
         for p in paragraphs
     )
 
+    showcase_html, showcase_text = _showcase_block(copy.get("showcase"), ctx)
+
     page = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><title>{html.escape(subject)}</title></head>
@@ -539,12 +596,14 @@ def render(
 <table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:8px"><tr><td style="border-radius:999px;background:#6d28d9">
 <a href="{safe_cta}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px">{cta_label}</a>
 </td></tr></table>
+{showcase_html}
 </td></tr>
 <tr><td style="padding:18px 8px;font-size:12px;line-height:1.5;color:#9ca3af;text-align:center">{footer_html}</td></tr>
 </table></td></tr></table></body></html>"""
 
     text_parts = [_strip_tags(heading), ""] + [_strip_tags(p) for p in paragraphs]
-    text_parts += ["", f"{copy['cta']}: {cta_url}", "", footer["service"] if not marketing else footer["marketing"]]
+    text_parts += ["", f"{copy['cta']}: {cta_url}"] + showcase_text
+    text_parts += ["", footer["service"] if not marketing else footer["marketing"]]
     if marketing:
         text_parts.append(f"{footer['unsubscribe']}: {unsubscribe_url}")
     return RenderedEmail(subject=subject, html=page, text="\n".join(text_parts))

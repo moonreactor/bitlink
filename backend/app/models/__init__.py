@@ -7,6 +7,7 @@ from app.models.link_section import LinkSection
 from app.models.product import Product
 from app.models.profile import Profile
 from app.models.report import Report
+from app.models.showcase import ShowcaseConsent
 from app.models.shortener_event import ShortenerEvent
 from app.models.short_link import ShortLink, ShortLinkClick
 from app.models.subscriber import Subscriber
@@ -32,4 +33,5 @@ __all__ = [
     "IdentityAlert",
     "EmailLog",
     "ApiKey",
+    "ShowcaseConsent",
 ]

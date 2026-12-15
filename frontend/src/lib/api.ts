@@ -1,6 +1,8 @@
 import type { SuspiciousReason } from "./suspicious";
 import type { VerificationType } from "@/lib/verification";
 import type {
+  AdminShowcaseList,
+  ShowcaseAnswer,
   AdminVerificationRequestItem,
   AdminVerificationRequestList,
   MyVerification,
@@ -272,6 +274,18 @@ export const adminApi = {
       { method: "PATCH", body: JSON.stringify(body) },
       token,
     ),
+  showcase: (
+    token: string,
+    params?: { answer?: ShowcaseAnswer | "unanswered"; q?: string; page?: number; page_size?: number },
+  ) => {
+    const sp = new URLSearchParams();
+    if (params?.answer) sp.set("answer", params.answer);
+    if (params?.q) sp.set("q", params.q);
+    if (params?.page) sp.set("page", String(params.page));
+    if (params?.page_size) sp.set("page_size", String(params.page_size));
+    const qs = sp.toString();
+    return request<AdminShowcaseList>(`/admin/showcase${qs ? `?${qs}` : ""}`, {}, token);
+  },
   recheckVerificationProof: (token: string, id: string) =>
     request<AdminVerificationRequestItem>(
       `/admin/verification-requests/${id}/check`,

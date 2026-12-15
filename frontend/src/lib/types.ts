@@ -533,6 +533,33 @@ export type AdminVerificationRequestList = {
   rejected: number;
 };
 
+export type ShowcaseAnswer = "accepted" | "declined";
+
+export type AdminShowcaseItem = {
+  user_id: string;
+  profile_id: string;
+  email: string;
+  username: string;
+  display_name: string;
+  avatar_url: string | null;
+  is_verified: boolean;
+  verification_type: string | null;
+  verified_at: string | null;
+  answer: ShowcaseAnswer | null;
+  answered_at: string | null;
+  history: { answer: ShowcaseAnswer; created_at: string; ip: string | null }[];
+};
+
+export type AdminShowcaseList = {
+  items: AdminShowcaseItem[];
+  total: number;
+  page: number;
+  page_size: number;
+  accepted: number;
+  declined: number;
+  unanswered: number;
+};
+
 export type ProofResult = {
   kind: "page" | "dns";
   target: string;
