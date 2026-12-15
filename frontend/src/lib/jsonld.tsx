@@ -132,31 +132,48 @@ export function shortenerLd(lang: SiteLang) {
   };
 }
 
-/** A free tool that runs in the browser (QR, UTM and WhatsApp link generators). */
-export function webApplicationLd(name: string, description: string, path: string, lang: SiteLang) {
+/** A free tool that runs in the browser (QR, UTM, WhatsApp, short-link checker). */
+export function webApplicationLd(
+  name: string,
+  description: string,
+  path: string,
+  lang: SiteLang,
+  imagePath?: string,
+) {
+  const url = `${WEB}${path}`;
   return {
     "@type": "WebApplication",
-    "@id": `${WEB}${path}#app`,
+    "@id": `${url}#app`,
     name,
     description,
-    url: `${WEB}${path}`,
-    inLanguage: lang,
+    url,
+    inLanguage: LANG_LABEL[lang].html,
     applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Any",
+    operatingSystem: "Web",
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    image: imagePath ? absoluteAsset(imagePath) : `${url}/opengraph-image`,
     isPartOf: { "@id": `${WEB}/#software` },
     publisher: { "@id": ORG_ID },
   };
 }
 
-export function howToLd(name: string, steps: string[], path: string) {
+export function howToLd(name: string, steps: string[], path: string, imagePath?: string) {
+  const url = `${WEB}${path}`;
   return {
     "@type": "HowTo",
-    "@id": `${WEB}${path}#howto`,
+    "@id": `${url}#howto`,
     name,
-    step: steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
+    url,
+    ...(imagePath ? { image: absoluteAsset(imagePath) } : { image: `${url}/opengraph-image` }),
+    step: steps.map((text, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: text.length > 80 ? `${text.slice(0, 77)}…` : text,
+      text,
+      url: `${url}#step-${i + 1}`,
+    })),
   };
 }
 
