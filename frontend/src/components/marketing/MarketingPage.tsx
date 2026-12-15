@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LandingNav } from "@/components/landing/LandingNav";
+import { ProductPreview } from "@/components/marketing/ProductPreview";
 import { SiteFooter } from "@/components/SiteFooter";
 import { articlePath } from "@/lib/content";
 import { LANG_LABEL, linkInBioPath, type SiteLang } from "@/lib/i18n/site";
@@ -9,10 +10,37 @@ import { breadcrumbLd, faqLd, howToLd, JsonLd, softwareLd, webApplicationLd } fr
 import { siteUrl } from "@/lib/site";
 import type { Solution } from "@/lib/solutions";
 
-const UI: Record<SiteLang, { cta: string; note: string; steps: string; faq: string; guides: string; bio: string }> = {
-  en: { cta: "Create my page", note: "Free forever. No plans, no card.", steps: "How it works", faq: "Frequently asked questions", guides: "Guides", bio: "All link in bio features" },
-  es: { cta: "Crear mi página", note: "Gratis para siempre. Sin planes ni tarjeta.", steps: "Cómo funciona", faq: "Preguntas frecuentes", guides: "Guías", bio: "Todas las funciones del link en bio" },
-  pt: { cta: "Criar minha página", note: "Grátis para sempre. Sem planos, sem cartão.", steps: "Como funciona", faq: "Perguntas frequentes", guides: "Guias", bio: "Todos os recursos do link na bio" },
+const UI: Record<
+  SiteLang,
+  { cta: string; note: string; steps: string; examples: string; faq: string; guides: string; bio: string }
+> = {
+  en: {
+    cta: "Create my page",
+    note: "Free forever. No plans, no card.",
+    steps: "How it works",
+    examples: "Concrete examples",
+    faq: "Frequently asked questions",
+    guides: "Guides",
+    bio: "All link in bio features",
+  },
+  es: {
+    cta: "Crear mi página",
+    note: "Gratis para siempre. Sin planes ni tarjeta.",
+    steps: "Cómo funciona",
+    examples: "Ejemplos concretos",
+    faq: "Preguntas frecuentes",
+    guides: "Guías",
+    bio: "Todas las funciones del link en bio",
+  },
+  pt: {
+    cta: "Criar minha página",
+    note: "Grátis para sempre. Sem planos, sem cartão.",
+    steps: "Como funciona",
+    examples: "Exemplos concretos",
+    faq: "Perguntas frequentes",
+    guides: "Guias",
+    bio: "Todos os recursos do link na bio",
+  },
 };
 
 type Props = {
@@ -21,6 +49,8 @@ type Props = {
   path: string;
   alternates: Record<SiteLang, string>;
   image?: string;
+  /** Homepage-style product UI preview (example profile id). */
+  previewExampleId?: string;
   /** Interactive tool shown instead of the sign-up button. */
   children?: ReactNode;
   /** Sign-up invitation shown under an interactive tool. */
@@ -30,7 +60,18 @@ type Props = {
 };
 
 /** Shared layout for solution, feature and tool landings. */
-export function MarketingPage({ lang, content: s, path, alternates, image, children, afterTool, othersTitle, others }: Props) {
+export function MarketingPage({
+  lang,
+  content: s,
+  path,
+  alternates,
+  image,
+  previewExampleId,
+  children,
+  afterTool,
+  othersTitle,
+  others,
+}: Props) {
   const t = UI[lang];
   const WEB = siteUrl();
   return (
@@ -40,8 +81,8 @@ export function MarketingPage({ lang, content: s, path, alternates, image, child
           "@context": "https://schema.org",
           "@graph": [
             softwareLd(),
-            ...(children ? [webApplicationLd(s.nav, s.description, path, lang)] : []),
-            howToLd(s.h1, s.steps, path),
+            ...(children ? [webApplicationLd(s.nav, s.description, path, lang, image)] : []),
+            howToLd(s.h1, s.steps, path, image),
             faqLd([...s.faqs], `${WEB}${path}#faq`),
             breadcrumbLd([
               { name: "Bitlink", path: lang === "en" ? "/" : `/${lang}` },
@@ -72,7 +113,20 @@ export function MarketingPage({ lang, content: s, path, alternates, image, child
               </Link>
             </aside>
           )}
-          {image && <Image src={image} alt="" width={900} height={600} priority className="mt-10 h-56 w-full rounded-2xl object-cover md:h-80" />}
+          {previewExampleId ? (
+            <ProductPreview lang={lang} exampleId={previewExampleId} />
+          ) : (
+            image && (
+              <Image
+                src={image}
+                alt=""
+                width={900}
+                height={600}
+                priority
+                className="mt-10 h-56 w-full rounded-2xl object-cover md:h-80"
+              />
+            )
+          )}
 
           <ul className="mt-14 grid gap-8 sm:grid-cols-2">
             {s.benefits.map((b) => (
@@ -83,11 +137,27 @@ export function MarketingPage({ lang, content: s, path, alternates, image, child
             ))}
           </ul>
 
+          {s.examples && s.examples.length > 0 && (
+            <section className="mt-16">
+              <h2 className="font-display text-2xl font-bold md:text-3xl">{t.examples}</h2>
+              <ul className="mt-6 space-y-6">
+                {s.examples.map((ex) => (
+                  <li key={ex.title}>
+                    <h3 className="font-semibold">{ex.title}</h3>
+                    <p className="mt-1 text-meetup-muted">{ex.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section className="mt-16">
             <h2 className="font-display text-2xl font-bold md:text-3xl">{t.steps}</h2>
             <ol className="mt-4 list-decimal space-y-2 pl-5 text-ink/80">
-              {s.steps.map((step) => (
-                <li key={step}>{step}</li>
+              {s.steps.map((step, i) => (
+                <li key={step} id={`step-${i + 1}`}>
+                  {step}
+                </li>
               ))}
             </ol>
           </section>

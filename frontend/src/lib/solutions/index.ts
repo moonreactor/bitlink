@@ -11,6 +11,8 @@ export type Solution = {
   h1: string;
   lead: string;
   benefits: { title: string; text: string }[];
+  /** Concrete setups visitors can copy (optional; merged from landingExtras). */
+  examples?: { title: string; text: string }[];
   steps: string[];
   faqs: { q: string; a: string }[];
   /** Blog slugs in the same language */
