@@ -246,7 +246,7 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           "a": "Tidak. Bitlink mengarahkan ke alat reservasi, pesan antar, dan pembayaran milikmu; Bitlink tidak memproses pembayaran."
         }
       ],
-      "guides": []
+      "guides": [{"slug": "menu-qr-untuk-restoran-dan-kafe", "label": "Menu QR untuk restoran dan kafe"}, {"slug": "cara-membuat-link-whatsapp", "label": "Cara membuat link WhatsApp"}]
     }
   },
   musicians: {
@@ -1150,7 +1150,7 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           "a": "WhatsApp tidak mengirim informasi sumber. Tandai link dengan ?src=whatsapp dan Bitlink akan mengenali kunjungan itu sebagai “whatsapp”."
         }
       ],
-      "guides": [{"slug": "cara-membuat-link-whatsapp", "label": "Cara membuat link WhatsApp"}]
+      "guides": [{"slug": "cara-membuat-link-whatsapp", "label": "Cara membuat link WhatsApp"}, {"slug": "link-di-bio-whatsapp-business", "label": "Link di bio untuk WhatsApp Business"}]
     }
   },
   events: {

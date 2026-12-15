@@ -15,6 +15,7 @@ const KINDS: { key: string; label: string; group: "account" | "tip" }[] = [
   { key: "password_reset", label: "Password reset", group: "account" },
   { key: "verification_approved", label: "Badge approved", group: "account" },
   { key: "verification_rejected", label: "Badge rejected", group: "account" },
+  { key: "showcase_invite", label: "Showcase invite", group: "account" },
   { key: "identity_alert", label: "Impersonation alert", group: "account" },
   { key: "complete_profile", label: "Complete profile", group: "tip" },
   { key: "share_link", label: "Share your link", group: "tip" },

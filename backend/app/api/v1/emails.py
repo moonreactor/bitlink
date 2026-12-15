@@ -77,6 +77,14 @@ _UNSUB_COPY = {
         "invalid": "Este link de cancelamento não é válido.",
         "back": "Ir para o Bitlink",
     },
+    "id": {
+        "title": "Berhenti berlangganan",
+        "ask": "Berhenti menerima tips, pengingat, dan ringkasan mingguan dari Bitlink? Kamu tetap akan menerima email tentang akunmu (seperti atur ulang kata sandi).",
+        "button": "Berhenti berlangganan",
+        "done": "Selesai — kamu tidak akan menerima tips atau ringkasan lagi. Kamu bisa mengaktifkannya kembali di Pengaturan.",
+        "invalid": "Link berhenti berlangganan ini tidak valid.",
+        "back": "Ke Bitlink",
+    },
 }
 
 

@@ -165,3 +165,59 @@ def test_admin_list_filters_and_counts(client, db, outbox):
 def test_admin_list_requires_superuser(client):
     headers = register(client, "lucia")
     assert client.get(f"{ADMIN}/showcase", headers=headers).status_code == 403
+
+
+def test_admin_can_invite_someone_who_has_not_answered(client, db, outbox):
+    register(client, "lucia", language="es")
+    admin = _admin(client, db)
+    _verify(client, db, admin, "lucia")
+    pid = _profile(db, "lucia").id
+    outbox.clear()
+
+    res = client.post(f"{ADMIN}/showcase/{pid}/invite", headers=admin)
+    assert res.status_code == 200, res.text
+    item = res.json()
+    assert (item["asked_count"], item["last_asked_kind"], item["last_asked_status"]) == (
+        2,
+        "showcase_invite",
+        "sent",
+    )
+    email = outbox[0]
+    assert email["subject"] == "Lucia, ¿te mostramos en Bitlink?"
+    assert email["to"] == ["lucia@mail.bitlink.dev"]
+    links = _links(email)
+    assert set(links) == {"accepted", "declined"}
+
+    # The answer from this email is recorded like any other.
+    client.post("/api/v1/email/showcase", data=links["accepted"])
+    assert _profile(db, "lucia").showcase_consent == "accepted"
+
+
+def test_list_shows_who_was_already_asked(client, db, outbox):
+    admin = _admin(client, db)
+    register(client, "ana")
+    _verify(client, db, admin, "ana")
+    item = client.get(f"{ADMIN}/showcase", headers=admin).json()["items"][0]
+    assert (item["asked_count"], item["last_asked_kind"]) == (1, "verification_approved")
+
+
+def test_invite_is_refused_when_it_makes_no_sense(client, db, outbox):
+    admin = _admin(client, db)
+    register(client, "ana")
+    register(client, "bea")
+    _verify(client, db, admin, "bea")
+    ana, bea = _profile(db, "ana").id, _profile(db, "bea").id
+
+    not_verified = client.post(f"{ADMIN}/showcase/{ana}/invite", headers=admin)
+    assert not_verified.status_code == 400
+
+    assert client.post(f"{ADMIN}/showcase/{bea}/invite", headers=admin).status_code == 200
+    again = client.post(f"{ADMIN}/showcase/{bea}/invite", headers=admin)
+    assert again.status_code == 400 and "24 hours" in again.json()["detail"]
+
+    client.post("/api/v1/email/showcase", data=_links(outbox[-1])["declined"])
+    answered = client.post(f"{ADMIN}/showcase/{bea}/invite", headers=admin)
+    assert answered.status_code == 400 and "already answered" in answered.json()["detail"]
+
+    user = register(client, "carl")
+    assert client.post(f"{ADMIN}/showcase/{bea}/invite", headers=user).status_code == 403

@@ -548,6 +548,10 @@ export type AdminShowcaseItem = {
   answer: ShowcaseAnswer | null;
   answered_at: string | null;
   history: { answer: ShowcaseAnswer; created_at: string; ip: string | null }[];
+  asked_count: number;
+  last_asked_at: string | null;
+  last_asked_kind: "verification_approved" | "showcase_invite" | null;
+  last_asked_status: string | null;
 };
 
 export type AdminShowcaseList = {

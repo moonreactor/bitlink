@@ -151,7 +151,7 @@ def showcase_url(user: User, answer: str, language: str) -> str:
 
 
 # Kinds that carry the "can we feature you?" question with an accept and a decline button.
-SHOWCASE_KINDS = frozenset({"verification_approved"})
+SHOWCASE_KINDS = frozenset({"verification_approved", "showcase_invite"})
 
 
 # ---------------------------------------------------------------- sending

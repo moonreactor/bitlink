@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
+import { useToast } from "@/components/Toast";
 import { VerifiedMark } from "@/components/VerifiedBadge";
 import { adminApi } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
@@ -21,6 +22,11 @@ const ANSWER_STYLE: Record<ShowcaseAnswer, string> = {
   declined: "bg-red-100 text-red-700",
 };
 
+const ASKED_BY: Record<string, string> = {
+  verification_approved: "Verified email",
+  showcase_invite: "Invite",
+};
+
 const ANSWER_LABEL: Record<ShowcaseAnswer, string> = {
   accepted: "Accepted",
   declined: "Declined",
@@ -36,6 +42,8 @@ export default function AdminShowcasePage() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [sendingId, setSendingId] = useState<string | null>(null);
+  const toast = useToast();
   const pageSize = 30;
 
   const load = useCallback(async () => {
@@ -64,6 +72,31 @@ export default function AdminShowcasePage() {
     load();
   }, [load]);
 
+  async function invite(p: AdminShowcaseItem) {
+    const token = getAccessToken();
+    if (!token) return;
+    const asked = p.asked_count
+      ? `\n\nAlready asked ${p.asked_count} time${p.asked_count === 1 ? "" : "s"}, last on ${new Date(
+          p.last_asked_at!,
+        ).toLocaleString()}.`
+      : "";
+    if (!window.confirm(`Email @${p.username} (${p.email}) asking to feature them on Bitlink?${asked}`)) return;
+    setSendingId(p.profile_id);
+    try {
+      const updated = await adminApi.inviteToShowcase(token, p.profile_id);
+      setItems((list) => list.map((i) => (i.profile_id === p.profile_id ? updated : i)));
+      if (updated.last_asked_status === "skipped") {
+        toast.toast("Not sent: email sending is not configured (RESEND_API_KEY).", "info");
+      } else {
+        toast.success(`Invite sent to @${p.username}`);
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to send the invite");
+    } finally {
+      setSendingId(null);
+    }
+  }
+
   function onSearch(e: FormEvent) {
     e.preventDefault();
     setPage(1);
@@ -80,7 +113,7 @@ export default function AdminShowcasePage() {
           <p className="mt-1 max-w-2xl text-sm text-ink/55">
             Answers of verified profiles to “Can we feature you on Bitlink?”, asked in the “You’re
             verified” email. Only use the name, photo and page of profiles that accepted and are
-            still verified.
+            still verified. Profiles without an answer can be asked again with “Send invite”.
           </p>
         </div>
         <form onSubmit={onSearch} className="flex w-full max-w-sm gap-2">
@@ -123,27 +156,28 @@ export default function AdminShowcasePage() {
 
       <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white/70 backdrop-blur">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] text-left text-sm">
+          <table className="w-full min-w-[880px] text-left text-sm">
             <thead className="border-b border-ink/10 bg-ink/[0.03] text-xs uppercase tracking-wide text-ink/45">
               <tr>
                 <th className="px-4 py-3 font-medium">Profile</th>
                 <th className="px-4 py-3 font-medium">Answer</th>
                 <th className="px-4 py-3 font-medium">Answered</th>
                 <th className="px-4 py-3 font-medium">Verified</th>
+                <th className="px-4 py-3 font-medium">Asked</th>
                 <th className="px-4 py-3 font-medium">History</th>
               </tr>
             </thead>
             <tbody>
               {loading && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-ink/50">
+                  <td colSpan={6} className="px-4 py-8 text-ink/50">
                     Loading…
                   </td>
                 </tr>
               )}
               {!loading && items.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-ink/50">
+                  <td colSpan={6} className="px-4 py-8 text-ink/50">
                     No profiles here.
                   </td>
                 </tr>
@@ -196,6 +230,29 @@ export default function AdminShowcasePage() {
                         p.verified_at ? new Date(p.verified_at).toLocaleDateString() : "Yes"
                       ) : (
                         <span className="font-medium text-amber-700">Not anymore</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-xs text-ink/55">
+                      {p.last_asked_at ? (
+                        <p title={p.last_asked_status ? `Status: ${p.last_asked_status}` : undefined}>
+                          {ASKED_BY[p.last_asked_kind ?? ""] ?? "Email"} ·{" "}
+                          {new Date(p.last_asked_at).toLocaleDateString()}
+                          {p.asked_count > 1 && <span className="text-ink/40"> ({p.asked_count}×)</span>}
+                          {p.last_asked_status && p.last_asked_status !== "sent" && (
+                            <span className="ml-1 font-medium text-amber-700">{p.last_asked_status}</span>
+                          )}
+                        </p>
+                      ) : (
+                        <p className="font-medium text-amber-700">Never asked</p>
+                      )}
+                      {!p.answer && p.is_verified && (
+                        <button
+                          onClick={() => invite(p)}
+                          disabled={sendingId === p.profile_id}
+                          className="mt-1.5 rounded-lg bg-ink px-2.5 py-1 text-xs font-semibold text-white hover:bg-ink/90 disabled:opacity-50"
+                        >
+                          {sendingId === p.profile_id ? "Sending…" : "Send invite"}
+                        </button>
                       )}
                     </td>
                     <td className="px-4 py-3 text-xs text-ink/55">
