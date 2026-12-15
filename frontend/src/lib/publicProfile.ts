@@ -14,6 +14,13 @@ export const RESERVED = new Set([
   "utm-builder",
   "features",
   "resources",
+  "examples",
+  "ejemplos",
+  "exemplos",
+  "showcase",
+  "casos-de-exito",
+  "casos-de-sucesso",
+  "success-stories",
   "dashboard",
   "login",
   "register",
@@ -55,6 +62,19 @@ export async function fetchProfile(username: string): Promise<PublicProfile | nu
 export async function fetchDirectory(limit = 12): Promise<PublicDirectoryItem[]> {
   try {
     const res = await fetch(`${API}/api/v1/public/directory?limit=${limit}`, {
+      next: { revalidate: 300 },
+    });
+    if (!res.ok) return [];
+    return res.json();
+  } catch {
+    return [];
+  }
+}
+
+/** Profiles that accepted showcase consent (for the public examples gallery). */
+export async function fetchShowcase(limit = 24): Promise<PublicDirectoryItem[]> {
+  try {
+    const res = await fetch(`${API}/api/v1/public/showcase?limit=${limit}`, {
       next: { revalidate: 300 },
     });
     if (!res.ok) return [];

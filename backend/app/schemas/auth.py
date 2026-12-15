@@ -83,6 +83,13 @@ class RegisterRequest(BaseModel):
             "utm-builder",
             "features",
             "resources",
+            "examples",
+            "ejemplos",
+            "exemplos",
+            "showcase",
+            "casos-de-exito",
+            "casos-de-sucesso",
+            "success-stories",
         }
         if v in reserved:
             raise ValueError("This username is reserved. Please choose another.")
