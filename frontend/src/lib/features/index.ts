@@ -152,6 +152,49 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    tr: {
+      "slug": "qr-kodlari",
+      "nav": "QR kodları",
+      "title": "Kısa linklerin için dinamik QR kodları, ücretsiz | Bitlink",
+      "description": "Herhangi bir Bitlink kısa linkini sonradan yönlendirebileceğin bir QR koda çevir. PNG veya SVG, kendi renklerin, tarama istatistikleri dahil. Ücretsiz.",
+      "h1": "Plan değişikliğinden sağ çıkan QR kodlar",
+      "lead": "Her kod bir kısa linke işaret eder; böylece baskıdan sonra hedefi değiştirebilir ve kaç kişinin kullandığını görebilirsin.",
+      "benefits": [
+        {
+          "title": "Değiştirilebilir hedef",
+          "text": "Kısa linkin gittiği yeri değiştir; basılı kod aynı kalır."
+        },
+        {
+          "title": "PNG ve SVG",
+          "text": "Her boyutta baskı için SVG, ekranlar için PNG."
+        },
+        {
+          "title": "Renklerin ve fotoğrafın",
+          "text": "Renkleri seç ve ortaya profil fotoğrafını ekle (PNG)."
+        },
+        {
+          "title": "İstatistikler",
+          "text": "Güne, ülkeye, cihaza ve kaynağa göre tıklamalar."
+        }
+      ],
+      "steps": [
+        "Panelinde bir kısa link oluştur.",
+        "QR kodları’nı aç ve linki seç.",
+        "Renkleri seç, PNG veya SVG indir.",
+        "Gerektiğinde hedefi düzenle."
+      ],
+      "faqs": [
+        {
+          "q": "Kodların süresi dolar mı?",
+          "a": "Hesabındaki linklerin kodları bir plan yüzünden sona ermez: ücretli plan yok."
+        },
+        {
+          "q": "Ücretsiz QR oluşturucudan farkı nedir?",
+          "a": "Oluşturucu, adresin kendisini taşıyan statik bir kod üretir. Panelindeki kod bir kısa linkten geçer; bu yüzden düzenlenebilir ve ölçülebilir."
+        }
+      ],
+      "guides": [{"slug": "restoranlar-icin-qr-menu", "label": "Restoranlar için QR menü"}, {"slug": "bio-linki-nedir", "label": "Bio linki nedir"}]
+    },
     fr: {
       "slug": "qr-codes",
       "nav": "QR codes",
@@ -395,6 +438,49 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
           label: "O que são parâmetros UTM"
         }
       ]
+    },
+    tr: {
+      "slug": "istatistikler",
+      "nav": "İstatistikler",
+      "title": "CSV dışa aktarmalı ücretsiz link ve bio sayfası istatistikleri | Bitlink",
+      "description": "Sayfanın ve kısa linklerinin görüntülenmelerini, tıklamalarını, ülkelerini, cihazlarını ve kaynaklarını gör. CSV’ye aktar. Ücretsiz, ücretli plan yok.",
+      "h1": "Hangi linkin tıklandığını bil",
+      "lead": "Profilin için sayfa görüntülenmeleri ve tıklamalar, ayrıca her kısa link için ayrıntılı döküm.",
+      "benefits": [
+        {
+          "title": "Görüntülenme ve tıklama",
+          "text": "Gelenlerin sayısını tıklayanların sayısıyla karşılaştır."
+        },
+        {
+          "title": "Nereden geliyorlar",
+          "text": "Yönlendiren kaynaklar, ülkeler ve cihazlar."
+        },
+        {
+          "title": "Yayın platformuna göre",
+          "text": "Hayranlarının Spotify, Apple Music, YouTube Music veya Deezer’dan hangisini seçtiğini gör."
+        },
+        {
+          "title": "CSV dışa aktarma",
+          "text": "Link tıklamalarını ve aboneleri bir tabloya aktar."
+        }
+      ],
+      "steps": [
+        "Sayfanı yayınla veya bir kısa link oluştur.",
+        "Her kanal için farklı bir kısa linkle paylaş.",
+        "Paneli aç ve bir tarih aralığı seç.",
+        "En iyi linkini yukarı taşı ve raporu dışa aktar."
+      ],
+      "faqs": [
+        {
+          "q": "Gelişmiş istatistikler ücretli mi?",
+          "a": "Hayır. Bitlink’te ücretli plan yok."
+        },
+        {
+          "q": "Google Analytics veya Meta Pixel de kullanabilir miyim?",
+          "a": "Evet, sayfana ekleyebilirsin."
+        }
+      ],
+      "guides": [{"slug": "utm-parametreleri-nedir", "label": "UTM parametreleri nedir"}, {"slug": "bio-linki-nedir", "label": "Bio linki nedir"}]
     },
     fr: {
       "slug": "statistiques",
@@ -642,6 +728,53 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    tr: {
+      "slug": "ozel-alan-adi",
+      "nav": "Özel alan adı",
+      "title": "Kendi alan adında bio linki, ücretsiz | Bitlink",
+      "description": "Bitlink sayfanı bir TXT ve bir CNAME kaydıyla linkler.markan.com adresinde yayınla. Bitlink bunun için ücret almaz.",
+      "h1": "Sayfan, kendi alan adında",
+      "lead": "Zaten sahip olduğun bir alt alan adını kullan; insanlar adres çubuğunda markanı görsün.",
+      "benefits": [
+        {
+          "title": "Markan",
+          "text": "Genel bir adres yerine linkler.markan.com."
+        },
+        {
+          "title": "Basit doğrulama",
+          "text": "Bir TXT kaydı sahipliği kanıtlar, bir CNAME alt alan adını yönlendirir."
+        },
+        {
+          "title": "Ek ücret yok",
+          "text": "Bitlink bunun için ücret almaz; yalnızca alan adı için kayıt kuruluşuna ödersin."
+        },
+        {
+          "title": "Hep senin kalır",
+          "text": "Araç değiştirsen bile alan adı senindir."
+        }
+      ],
+      "steps": [
+        "Ayarlar, Özel alan adı bölümüne alt alan adını gir.",
+        "Orada gösterilen TXT kaydını oluştur.",
+        "CNAME’i oluştur ve DNS ya da barındırma sağlayıcında HTTPS’i etkinleştir.",
+        "Doğrula’ya tıkla."
+      ],
+      "faqs": [
+        {
+          "q": "Bitlink bana alan adı veriyor mu?",
+          "a": "Hayır. Zaten sahip olduğun bir alan adını getirirsin."
+        },
+        {
+          "q": "HTTPS’i kim kurar?",
+          "a": "Sertifikayı DNS ya da barındırma sağlayıcında sen etkinleştirirsin."
+        },
+        {
+          "q": "Kısa linkler için de geçerli mi?",
+          "a": "Özel alan adı profil sayfan içindir."
+        }
+      ],
+      "guides": [{"slug": "bio-linki-nedir", "label": "Bio linki nedir"}, {"slug": "instagram-biyografisine-birden-fazla-link-ekleme", "label": "Instagram’da birden fazla link"}]
+    },
     fr: {
       "slug": "domaine-personnalise",
       "nav": "Domaine personnalisé",
@@ -882,6 +1015,49 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    tr: {
+      "slug": "muzik-smart-link",
+      "nav": "Müzik smart link",
+      "title": "Önizlemeli ve platform başına tıklamalı müzik smart link | Bitlink",
+      "description": "Çıkışın için Spotify, Apple Music, YouTube Music ve Deezer’lı tek kart, 30 saniyelik önizleme ve platform başına tıklamalar. Ücretsiz.",
+      "h1": "Tek çıkış kartı, her platform",
+      "lead": "Şarkını ya da albümünü sayfana ekle; her hayranın zaten bulunduğu yerde dinlemesini sağla.",
+      "benefits": [
+        {
+          "title": "Dört platform",
+          "text": "Spotify, Apple Music, YouTube Music ve Deezer."
+        },
+        {
+          "title": "30 saniyelik önizleme",
+          "text": "Hayranlar seçmeden önce dinleyebilir."
+        },
+        {
+          "title": "Platform başına tıklama",
+          "text": "Kitlenin hangi servisi kullandığını gör."
+        },
+        {
+          "title": "Sayfanda",
+          "text": "Biletler, merch ve videolar çıkışın yanında durur."
+        }
+      ],
+      "steps": [
+        "Sayfanı oluştur.",
+        "Şarkın veya albümün için bir çıkış kartı ekle.",
+        "Platform linklerini kontrol et.",
+        "Sayfanı paylaş ve tıklamaları izle."
+      ],
+      "faqs": [
+        {
+          "q": "Ücretsiz mi?",
+          "a": "Evet, ücretli plan yok."
+        },
+        {
+          "q": "Zamanlayabilir miyim?",
+          "a": "Linkleri çıkış gününde görünecek şekilde zamanlayabilirsin."
+        }
+      ],
+      "guides": [{"slug": "bio-linki-nedir", "label": "Bio linki nedir"}, {"slug": "tiktok-biyografisine-link-ekleme", "label": "TikTok biyografisine link"}]
+    },
     fr: {
       "slug": "smart-link-musique",
       "nav": "Smart link musical",
@@ -971,7 +1147,7 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
   }
 };
 
-const BASE: Record<SiteLang, string> = { en: "/features", es: "/es/funciones", pt: "/pt/funcionalidades", id: "/id/fitur", fr: "/fr/fonctionnalites" };
+const BASE: Record<SiteLang, string> = { en: "/features", es: "/es/funciones", pt: "/pt/funcionalidades", id: "/id/fitur", fr: "/fr/fonctionnalites", tr: "/tr/ozellikler" };
 
 export function featurePath(id: FeatureId, lang: SiteLang): string {
   return `${BASE[lang]}/${FEATURES[id][lang].slug}`;

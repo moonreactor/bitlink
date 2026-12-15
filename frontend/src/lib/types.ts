@@ -80,7 +80,7 @@ export type Profile = {
   custom_domain: string | null;
   custom_domain_verified: boolean;
   custom_domain_verify_token: string | null;
-  language: "en" | "es" | "pt" | "id" | "fr" | null;
+  language: "en" | "es" | "pt" | "id" | "fr" | "tr" | null;
   discoverable: boolean;
   is_suspicious: boolean;
   suspicious_at: string | null;
@@ -205,7 +205,7 @@ export type PublicProfile = {
   sections: PublicSection[];
   social_links: SocialLink[];
   products: PublicProduct[];
-  language: "en" | "es" | "pt" | "id" | "fr" | null;
+  language: "en" | "es" | "pt" | "id" | "fr" | "tr" | null;
   discoverable: boolean;
   created_at: string | null;
   updated_at: string | null;
@@ -216,7 +216,7 @@ export type PublicDirectoryItem = {
   display_name: string;
   bio: string | null;
   avatar_url: string | null;
-  language: "en" | "es" | "pt" | "id" | "fr" | null;
+  language: "en" | "es" | "pt" | "id" | "fr" | "tr" | null;
   is_verified: boolean;
   verification_type: VerificationType | null;
   updated_at: string;

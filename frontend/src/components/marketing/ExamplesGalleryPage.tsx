@@ -61,6 +61,16 @@ const COPY: Record<
     seoTitle: "Exemples : de vraies pages Bitlink | Bitlink",
     seoDescription: "Une galerie de profils Bitlink vérifiés qui ont consenti à apparaître sur notre site.",
   },
+  tr: {
+    crumb: "Örnekler",
+    title: "Gerçek Bitlink sayfaları",
+    lead: "Bizi kendilerini sergilemeye yetkilendiren doğrulanmış profiller. Ad, fotoğraf ve sayfalarına link — başka bir şey yok.",
+    empty: "Henüz hiçbir profil burada görünmeyi kabul etmedi. Doğrulanmış bir hesap izin e-postasına evet yanıtı verdiğinde bu galeride yer alır.",
+    note: "Yalnızca izin veren profiller görünür. Reddeden ya da yanıt vermeyen hesaplar asla listelenmez.",
+    open: "Sayfayı aç",
+    seoTitle: "Örnekler: gerçek Bitlink sayfaları | Bitlink",
+    seoDescription: "Sitemizde yer almayı kabul eden doğrulanmış Bitlink profillerinden oluşan bir galeri.",
+  },
 };
 
 function Card({ item, openLabel }: { item: PublicDirectoryItem; openLabel: string }) {

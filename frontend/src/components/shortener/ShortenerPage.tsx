@@ -281,6 +281,64 @@ const TEXT = {
       },
     ],
   },
+  tr: {
+    path: "/link-kisaltici",
+    h1: "Bitlink oluşturucu ve ücretsiz URL kısaltıcı",
+    lead: "Tek tıkla kısa bir link (bitlink) oluştur. Üyelik yok, limit yok. Günlük, ülke, cihaz ve kaynağa göre tıklamaları görmek ve linklerini sonsuza kadar saklamak için ücretsiz hesap aç.",
+    points: [
+      "Sınırsız kısa link, sonsuza kadar ücretsiz",
+      "Ücretsiz hesapla oluşturulan linkler asla sona ermez; anonim linkler 60 gün saklanır",
+      "Tıklama istatistiklerini, UTM’leri, cihaz/ülke kurallarını ve QR kodlarını açmak için hesap aç",
+    ],
+    stepsTitle: "Bitlink nasıl oluşturulur",
+    steps: [
+      "Uzun URL’ni yukarıdaki alana yapıştır.",
+      "Kısalt’a tıkla: bitlink.click kısa linkin bir saniyede hazır.",
+      "Kopyala ve paylaş — ya da linkin sonunu özelleştirmek ve tıklamaları takip etmek için ücretsiz hesap aç.",
+    ],
+    guidesTitle: "Ücretsiz araçlar",
+    guides: [
+      { href: "/tr/qr-kod-olusturucu", label: "Ücretsiz QR kod oluşturucu" },
+      { href: "/tr/utm-olusturucu", label: "UTM parametreli link oluştur" },
+      { href: "/tr/kisa-link-kontrol", label: "Kısa linkin nereye gittiğini kontrol et" },
+      { href: "/tr/whatsapp-link-olusturucu", label: "WhatsApp linki (wa.me) oluştur" },
+    ],
+    faqTitle: "Sık sorulan sorular",
+    faqs: [
+      {
+        q: "Bitlink oluşturucu (ya da bitlink yapıcı) nedir?",
+        a: "Bitlink oluşturucu — “bit link maker” olarak da bilinir — uzun bir URL’yi paylaşması kolay kısa bir linke dönüştürür. URL’ni yukarı yapıştır, tek tıkla, ücretsiz ve hesapsız kısa bir Bitlink linki al. Bitlink bağımsız bir hizmettir ve Bitly ile bağlantısı yoktur.",
+      },
+      {
+        q: "Bitlink URL kısaltıcı ücretsiz mi?",
+        a: "Evet. Hesapsız, istediğin kadar linki ücretsiz kısaltabilirsin.",
+      },
+      {
+        q: "Bu Bitly mi? Bitly ücretsiz mi?",
+        a: "Hayır — Bitlink bağımsız bir kısaltıcıdır, Bitly değildir. Bitly’nin ücretsiz planı, fiyat sayfasına göre (Kasım 2026) ayda 5 kısa link, 2 QR kodu ve 3 özel uzantıyla sınırlıdır. Bitlink’te aylık limit yoktur.",
+      },
+      {
+        q: "Özel bir kısa link oluşturabilir miyim?",
+        a: "Evet. Ücretsiz hesapla her linkin sonunu (2–40 karakter) seçersin, örneğin bitlink.click/yaz-indirimi, ve hedefi sonra değiştirebilirsin. Aylık özel link limiti yoktur.",
+      },
+      {
+        q: "Link kısaltmak için hesap gerekli mi?",
+        a: "Hayır. URL’ni yapıştır, anında kısa bir link al. Kaç kişinin tıkladığını görmek istersen hesap gerekir.",
+      },
+      {
+        q: "Kısa bir linkin tıklamalarını takip edebilir miyim?",
+        a: "Evet. Ücretsiz hesap aç: bu cihazda kısalttığın linkler hesabına eklenir ve tıklamalar ilk günden kaydedilir. Her link için günlük tıklamaları, ülkeleri, cihazları ve kaynakları görürsün.",
+      },
+      {
+        q: "Kısa linkler sona erer mi?",
+        a: "Ücretsiz hesapla oluşturulan linkler asla sona ermez: sen devre dışı bırakana ya da silene kadar aktif kalır. Hesapsız oluşturulan linkler, hesap açıp sahiplenmediğin sürece 60 gün sonra silinir.",
+      },
+      {
+        q: "Güvenli mi? Zararlı linkleri engelliyor musunuz?",
+        a: "Hedefler Google Safe Browsing ile kontrol edilir; oltalama ve zararlı yazılım linkleri reddedilir.",
+      },
+    ],
+  },
 } as const;
 
 export function ShortenerPage({ lang }: { lang: SiteLang }) {

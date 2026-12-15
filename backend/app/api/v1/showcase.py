@@ -99,6 +99,20 @@ _COPY = {
         "done_declined": "C’est noté : nous ne présenterons pas ton profil sur notre site ni dans notre promotion. Tu as changé d’avis ? Rouvre le lien de l’e-mail.",
         "invalid": "Ce lien n’est pas valide.",
     },
+    "tr": {
+        "title": "Bitlink’te yer al",
+        "ask": (
+            "Doğrulanmış profilini Bitlink sitesinde ve tanıtımımızda "
+            "(sosyal medya, reklamlar, bültenler) sergilemek isteriz: adın, profil fotoğrafın ve sayfana bir link. "
+            "Yeni insanların seni bulmasının bir yolu daha."
+        ),
+        "accepted": "Evet, sergileyebilirsiniz",
+        "declined": "Hayır, tercih etmem",
+        "current": "Şu anki cevabın: {answer}.",
+        "done_accepted": "Teşekkürler! Profilini sergileyebileceğimizi not ettik. Fikrini mi değiştirdin? E-postadaki linki yeniden aç ve diğer seçeneği seç.",
+        "done_declined": "Not edildi: profilini sitemizde ve tanıtımımızda sergilemeyeceğiz. Fikrini mi değiştirdin? E-postadaki linki yeniden aç.",
+        "invalid": "Bu link geçerli değil.",
+    },
 }
 
 _BUTTON = (

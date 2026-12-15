@@ -276,6 +276,56 @@ export const LINK_IN_BIO_COPY: Record<SiteLang, Copy> = {
       { href: "/fr/verificateur-de-liens-courts", label: "Vérifier où mène un lien court" },
     ],
   },
+  tr: {
+    title: "Ücretsiz bio linki: istatistikli sınırsız link | Bitlink",
+    description:
+      "Birkaç dakikada ücretsiz bir bio linki sayfası oluştur: sınırsız link, bölümler, YouTube ve Spotify gömme, QR kodları ve tıklama istatistikleri. Abonelik yok, kredi kartı yok.",
+    h1: "Sınırsız linkli ücretsiz bio linki",
+    lead: "Tek bir kısa link — bitlink.click/adin — paylaştığın her şeyi tek sayfada açar: mağaza, müzik, videolar, WhatsApp, rezervasyonlar. Instagram, TikTok veya YouTube biyografine yapıştır.",
+    cta: "Bio linkimi oluştur",
+    ctaNote: "Sonsuza kadar ücretsiz. Abonelik yok, kredi kartı yok.",
+    featuresTitle: "Her şey ücretsiz ve dahil",
+    features: [
+      { title: "Sınırsız link ve bölüm", text: "Linklerini başlıklı bölümlerde grupla, liste ya da ızgara olarak göster." },
+      { title: "Müzik smart link’leri ve gömülü içerik", text: "Bir şarkı linki yapıştır: Spotify, Apple Music, YouTube Music ve Deezer’lı bir kart ve 30 saniyelik önizleme. YouTube videoları doğrudan sayfanda oynar." },
+      { title: "Tıklama istatistikleri", text: "Görüntülenme, link başına tıklama, kaynak, ülke ve cihaz; CSV dışa aktarma." },
+      { title: "Kısa linkler ve QR kodları", text: "Her kampanya için UTM’li bir kısa link ve bir QR kodu." },
+      { title: "%0 komisyonla sat", text: "Ödeme linkli ürün kartları (iyzico, PayTR, Shopier…)." },
+      { title: "Kendi alan adın", text: "Sahip olduğun bir alan adını sayfana yönlendir, en kısa bio linkine sahip ol." },
+    ],
+    compareTitle: "Bitlink ile her zamanki ücretsiz planlar",
+    compareHead: ["", "Bitlink", "Her zamanki ücretsiz plan"],
+    compareRows: [
+      ["Sayfandaki linkler", "Sınırsız", "Genellikle sınırlı"],
+      ["Tıklama istatistikleri", "Dahil", "Genellikle ücretli"],
+      ["Kısa linkler + QR kodları", "Sınırsız", "Dahil değil ya da sınırlı"],
+      ["Özel alan adı", "Ücretsiz", "Ücretli"],
+      ["Fiyat", "₺0", "Ücretli seçeneklerle ₺0"],
+    ],
+    stepsTitle: "Bio linkini nasıl oluşturursun",
+    steps: [
+      "Ücretsiz kaydol ve bitlink.click/adin adresini al.",
+      "Linklerini, bölümlerini ve gömülü içeriklerini ekle; ana hedefini en üste koy.",
+      "Bir tema, renkler ve yazı tipleri seç.",
+      "Linki Instagram, TikTok ve YouTube biyografilerine yapıştır.",
+    ],
+    faqTitle: "Sık sorulan sorular",
+    faqs: [
+      { q: "Bio linki nedir?", a: "Sosyal medya biyografine koyduğun ve tüm linklerinin olduğu bir sayfayı açan tek bir URL’dir. “Bio link”, “link ağacı” veya link merkezi de denir." },
+      { q: "Bitlink’in bio linki gerçekten ücretsiz mi?", a: "Evet. Tüm özellikler ücretsiz: sınırsız link, istatistikler, kısa linkler, QR kodları ve özel alan adları. Abonelik yok." },
+      { q: "Instagram ve TikTok’ta çalışır mı?", a: "Evet. bitlink.click/adin adresini Instagram, TikTok, YouTube, X veya Threads profilinin web sitesi alanına yapıştır." },
+      { q: "Bio linkime kimin tıkladığını görebilir miyim?", a: "Anonim istatistikler görürsün: görüntülenme, link başına tıklama, ülke, cihaz ve trafik kaynakları." },
+      { q: "Bitlink, Bitly veya Linktree ile aynı mı?", a: "Hayır. Bitlink bağımsız bir üründür. Bio sayfaları için Linktree’ye, kısa linkler için Bitly’ye ücretsiz bir alternatiftir." },
+    ],
+    guidesTitle: "Ücretsiz araçlar",
+    guides: [
+      { href: "/tr/whatsapp-link-olusturucu", label: "Ücretsiz WhatsApp linki (wa.me) oluştur" },
+      { href: "/tr/qr-kod-olusturucu", label: "Logolu QR kodu oluştur" },
+      { href: "/tr/utm-olusturucu", label: "UTM parametreli link oluştur" },
+      { href: "/link-kisaltici", label: "Ücretsiz URL kısaltıcı" },
+      { href: "/tr/kisa-link-kontrol", label: "Kısa linkin nereye gittiğini kontrol et" },
+    ],
+  },
 };
 
 export function LinkInBioPage({ lang }: { lang: SiteLang }) {

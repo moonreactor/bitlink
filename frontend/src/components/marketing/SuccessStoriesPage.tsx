@@ -81,6 +81,17 @@ const UI: Record<
     seoTitle: "Histoires de réussite | Bitlink",
     seoDescription: "De vraies histoires de réussite Bitlink, publiées uniquement avec les réponses et l’accord de l’utilisateur.",
   },
+  tr: {
+    crumb: "Başarı hikâyeleri",
+    title: "Başarı hikâyeleri",
+    lead: "Yalnızca gerçek kullanıcıların yanıtlarından yazılan hikâyeleri yayımlıyoruz. Burada hiçbir şey uydurulmaz.",
+    empty: "Henüz yayımlanmış hikâye yok. Bitlink kullanıyorsan ve nasıl kullandığını anlatmak istiyorsan aşağıdaki anketi yanıtla — bir sayfa yazıp onayın için sana gönderelim.",
+    questionnaire: "Anket",
+    template: "Sayfa şablonu (yazarlar için)",
+    fields: ["Ad / marka", "Bitlink kullanıcı adı", "Özet", "Ne değişti", "Somut örnek", "Panelinden isteğe bağlı bir rakam", "İsteğe bağlı alıntı"],
+    seoTitle: "Başarı hikâyeleri | Bitlink",
+    seoDescription: "Yalnızca kullanıcının yanıtları ve onayıyla yayımlanan gerçek Bitlink başarı hikâyeleri.",
+  },
 };
 
 function StoryCard({ story }: { story: CaseStudyDraft }) {

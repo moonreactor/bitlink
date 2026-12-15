@@ -1,6 +1,6 @@
 import type { Lang } from "./types";
 
-export const LANGS: Lang[] = ["en", "es", "pt", "id", "fr"];
+export const LANGS: Lang[] = ["en", "es", "pt", "id", "fr", "tr"];
 
 export const LOCALE: Record<Lang, { og: string; date: string; hreflang: string }> = {
   en: { og: "en_US", date: "en-US", hreflang: "en" },
@@ -8,6 +8,7 @@ export const LOCALE: Record<Lang, { og: string; date: string; hreflang: string }
   pt: { og: "pt_BR", date: "pt-BR", hreflang: "pt-BR" },
   id: { og: "id_ID", date: "id-ID", hreflang: "id" },
   fr: { og: "fr_FR", date: "fr-FR", hreflang: "fr" },
+  tr: { og: "tr_TR", date: "tr-TR", hreflang: "tr" },
 };
 
 /** Label of the “read this in …” link pointing at each language. */
@@ -17,6 +18,7 @@ export const READ_IN: Record<Lang, string> = {
   pt: "Ler em português",
   id: "Baca dalam bahasa Indonesia",
   fr: "Lire en français",
+  tr: "Türkçe oku",
 };
 
 /** hreflang map (incl. x-default → English) for a page that exists in several languages. */
@@ -40,7 +42,7 @@ export function articlePath(lang: Lang, slug: string): string {
 }
 
 export function categoryPath(lang: Lang, slug: string): string {
-  const segment = { en: "category", es: "categoria", pt: "categoria", id: "kategori", fr: "categorie" }[lang];
+  const segment = { en: "category", es: "categoria", pt: "categoria", id: "kategori", fr: "categorie", tr: "kategori" }[lang];
   return `${blogBase(lang)}/${segment}/${slug}`;
 }
 
@@ -208,6 +210,38 @@ export const UI = {
     latestTitle: "Des guides pour obtenir plus de clics.",
     latestAll: "Voir tous les guides →",
     rssDescription: "Les actualités de Bitlink et des guides sur le lien en bio, les liens courts, les QR codes, les UTM et les statistiques.",
+  },
+  tr: {
+    blog: "Blog",
+    blogName: "Bitlink Blog",
+    all: "Tümü",
+    categoriesNav: "Blog kategorileri",
+    categoryEyebrow: "Blog · Kategori",
+    indexEyebrow: "Blog",
+    indexTitle: "Bio linkin için rehberler, haberler ve fikirler.",
+    indexIntro:
+      "Bio linkinin, kısa linklerinin ve QR kodlarının daha çok tıklanması için ihtiyacın olan her şey — adım adım anlatıldı.",
+    metaTitle: "Bitlink Blog: bio linki, kısa link ve QR kod rehberleri",
+    metaDescription:
+      "Bitlink haberleri ve bio linkini geliştirmek için pratik rehberler: Instagram, TikTok, WhatsApp, UTM, QR kodları, online satış ve istatistikler.",
+    minRead: "dk okuma",
+    author: "Bitlink Ekibi",
+    updated: "Güncellendi",
+    quickAnswer: "Kısa cevap",
+    inThisArticle: "Bu yazıda",
+    faq: "Sık sorulan sorular",
+    relatedLandings: "İlgili araçlar ve özellikler",
+    keepReading: "Bunları da oku",
+    sideCtaTitle: "Bio linkin, sonsuza kadar ücretsiz.",
+    sideCtaText: "Sınırsız link, kısa linkler, QR kodları ve istatistikler.",
+    ctaTitle: "Bitlink’ini ücretsiz oluştur",
+    ctaText: "Bio linki, kısa linkler, QR kodları ve istatistikler. Abonelik yok, kart yok.",
+    ctaLabel: "Bitlink’imi oluştur",
+    callout: { tip: "İpucu", note: "Bilmekte fayda var", warn: "Dikkat" },
+    latestEyebrow: "Blog",
+    latestTitle: "Daha çok tıklama için rehberler.",
+    latestAll: "Tüm rehberleri gör →",
+    rssDescription: "Bitlink haberleri ve bio linki, kısa linkler, QR kodları, UTM ve istatistikler üzerine rehberler.",
   },
 } as const;
 

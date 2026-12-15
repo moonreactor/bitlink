@@ -5,13 +5,13 @@
  *   **bold**   *italic*   [label](/internal-or-https-url)   `code`
  */
 
-export type Lang = "en" | "es" | "pt" | "id" | "fr";
+export type Lang = "en" | "es" | "pt" | "id" | "fr" | "tr";
 
 export type CategoryId = "novedades" | "guias" | "comparativas" | "casos-de-uso";
 
 export type Category = {
   id: CategoryId;
-  /** URL segment for this language (/blog/category/{slug}, /es/blog/categoria/{slug}, /pt/blog/categoria/{slug}, /id/blog/kategori/{slug}, /fr/blog/categorie/{slug}) */
+  /** URL segment for this language (/blog/category/{slug}, /es/blog/categoria/{slug}, /pt/blog/categoria/{slug}, /id/blog/kategori/{slug}, /fr/blog/categorie/{slug}, /tr/blog/kategori/{slug}) */
   slug: string;
   name: string;
   /** Plural label used in headings ("Guías", "Novedades") */

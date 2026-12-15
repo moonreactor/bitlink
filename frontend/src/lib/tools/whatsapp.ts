@@ -170,6 +170,53 @@ export const WHATSAPP_TOOL: Record<SiteLang, Solution> = {
       }
     ]
   },
+  tr: {
+    "slug": "whatsapp-link-olusturucu",
+    "nav": "WhatsApp link oluşturucu",
+    "title": "Ücretsiz WhatsApp link oluşturucu (wa.me), mesaj ve QR ile | Bitlink",
+    "description": "Hazır mesajlı ve QR kodlu bir WhatsApp “sohbet için tıkla” linki oluştur. Ücretsiz, hesapsız, tarayıcında çalışır.",
+    "h1": "Ücretsiz WhatsApp link oluşturucu",
+    "lead": "Numarayı ve bir mesajı gir; tek dokunuşla sohbet başlatan bir wa.me linki ve QR kodu al.",
+    "benefits": [
+      {
+        "title": "Sohbet için tıkla",
+        "text": "İnsanlar linke dokunur ve numaranla bir sohbet açılır; rehbere eklemeleri gerekmez."
+      },
+      {
+        "title": "Hazır mesaj",
+        "text": "Metni önceden doldur; müşterilerin bilmen gerekenleri sana yazsın."
+      },
+      {
+        "title": "QR dahil",
+        "text": "Broşüre, vitrine ya da menüye koy."
+      },
+      {
+        "title": "Kısa ve ölçülebilir",
+        "text": "Kaç kişinin dokunduğunu görmek için Bitlink ile kısalt."
+      }
+    ],
+    "steps": [
+      "Ülke kodunu ve numarayı sıfır, boşluk ya da tire olmadan gir.",
+      "İstersen insanların göndereceği mesajı yaz.",
+      "Linki kopyala ya da QR kodunu indir.",
+      "Tıklamaları saymak istersen Bitlink ile kısalt."
+    ],
+    "faqs": [
+      {
+        "q": "WhatsApp linki neye benzer?",
+        "a": "https://wa.me/ ve ardından uluslararası formatta tam numaradır; örneğin Türkiye numarası için https://wa.me/905321234567 (0532 123 45 67 numarasındaki ilk 0 olmadan). Mesaj ?text= ile eklenir ve URL için kodlanmalıdır. Bu oluşturucu bunu senin yerine yapar."
+      },
+      {
+        "q": "WhatsApp Business hesabı gerekli mi?",
+        "a": "Hayır. WhatsApp yardım merkezine göre “sohbet için tıkla” herhangi bir WhatsApp numarasıyla çalışır."
+      },
+      {
+        "q": "Numara kaydediliyor mu?",
+        "a": "Link tarayıcında oluşturulur. Yalnızca QR görseli, linkten sunucumuzda üretilir ve hiçbir şey kaydedilmez."
+      }
+    ],
+    "guides": [{"slug": "whatsapp-linki-olusturma", "label": "WhatsApp linki oluşturma"}, {"slug": "whatsapp-business-bio-linki", "label": "WhatsApp Business için bio linki"}]
+  },
   fr: {
     "slug": "generateur-lien-whatsapp",
     "nav": "Générateur de lien WhatsApp",

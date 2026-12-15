@@ -60,6 +60,15 @@ const UI: Record<
     guides: "Guides",
     bio: "Toutes les fonctionnalités du lien en bio",
   },
+  tr: {
+    cta: "Sayfamı oluştur",
+    note: "Sonsuza kadar ücretsiz. Abonelik yok, kredi kartı yok.",
+    steps: "Nasıl çalışır",
+    examples: "Somut örnekler",
+    faq: "Sık sorulan sorular",
+    guides: "Rehberler",
+    bio: "Bio linkinin tüm özellikleri",
+  },
 };
 
 type Props = {

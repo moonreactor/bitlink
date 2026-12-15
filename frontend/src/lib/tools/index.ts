@@ -166,6 +166,53 @@ export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    tr: {
+      "slug": "qr-kod-olusturucu",
+      "nav": "QR kod oluşturucu",
+      "title": "Ücretsiz QR kod oluşturucu: PNG ve SVG, üyelik yok | Bitlink",
+      "description": "Herhangi bir web adresi için QR kod oluştur, renkleri seç ve PNG ya da SVG olarak indir. Ücretsiz, hesapsız, hiçbir şey kaydedilmez.",
+      "h1": "Ücretsiz QR kod oluşturucu",
+      "lead": "Bir web adresi yapıştır, renklerini seç ve indir. Hesap gerekmez.",
+      "benefits": [
+        {
+          "title": "Üyelik yok",
+          "text": "Hemen oluştur ve indir."
+        },
+        {
+          "title": "Baskıya hazır",
+          "text": "SVG, kalitesi bozulmadan her boyuta uyar."
+        },
+        {
+          "title": "Statik kod",
+          "text": "Adres kodun içinde: hiçbir kısa linke bağlı değil."
+        },
+        {
+          "title": "Sonra değiştirmek mi istiyorsun?",
+          "text": "Ücretsiz hesapta bir kısa link oluştur ve onun QR kodunu kullan."
+        }
+      ],
+      "steps": [
+        "Adresin tamamını https:// ile başlayarak yapıştır.",
+        "Yüksek kontrastlı renkler seç.",
+        "PNG ya da SVG olarak indir.",
+        "Basmadan önce telefonunla test et."
+      ],
+      "faqs": [
+        {
+          "q": "Bu QR kodların süresi dolar mı?",
+          "a": "Hayır. Statik kod adresin kendisini taşır: o sayfa var olduğu sürece çalışır."
+        },
+        {
+          "q": "Hedefi sonradan değiştirebilir miyim?",
+          "a": "Statik kodla hayır. Değiştirilebilir bir kod için ücretsiz hesaptaki bir kısa linki kullan."
+        },
+        {
+          "q": "Adresimi saklıyor musunuz?",
+          "a": "Oluşturucu görseli üretir; hesaba hiçbir link veya veri kaydetmez."
+        }
+      ],
+      "guides": [{"slug": "restoranlar-icin-qr-menu", "label": "Restoranlar için QR menü"}, {"slug": "bio-linki-nedir", "label": "Bio linki nedir"}]
+    },
     fr: {
       "slug": "generateur-de-qr-code",
       "nav": "Générateur de QR code",
@@ -406,6 +453,49 @@ export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    tr: {
+      "slug": "utm-olusturucu",
+      "nav": "UTM oluşturucu",
+      "title": "Kampanyaların için ücretsiz UTM oluşturucu | Bitlink",
+      "description": "utm_source, utm_medium ve utm_campaign ile kampanya URL’leri oluştur. Ücretsiz, tarayıcında çalışır, hesap gerekmez.",
+      "h1": "Ücretsiz UTM oluşturucu",
+      "lead": "Alanları doldur ve etiketli URL’ni kopyala. Her şey tarayıcında olur.",
+      "benefits": [
+        {
+          "title": "Tutarlı adlandırma",
+          "text": "Küçük harf ve alt çizgi raporlarını düzenli tutar."
+        },
+        {
+          "title": "Gizli",
+          "text": "Yazdığın hiçbir şey bize gönderilmez."
+        },
+        {
+          "title": "URL’ni korur",
+          "text": "Mevcut parametreler ve bağlantı çapaları korunur."
+        },
+        {
+          "title": "Kısalt",
+          "text": "Paylaşmadan önce sonucu kısalt."
+        }
+      ],
+      "steps": [
+        "Hedef adresi yapıştır.",
+        "Kaynağı, ortamı ve kampanyayı ekle.",
+        "Oluşan URL’yi kopyala.",
+        "Kısalt ve her kanal için birer tane paylaş."
+      ],
+      "faqs": [
+        {
+          "q": "UTM parametreleri nedir?",
+          "a": "Bir URL’nin sonuna eklenen, analiz aracına ziyaretin nereden geldiğini söyleyen etiketlerdir."
+        },
+        {
+          "q": "Hangi alanlar zorunlu?",
+          "a": "Genelde en az kaynak, ortam ve kampanya kullanılır."
+        }
+      ],
+      "guides": [{"slug": "utm-parametreleri-nedir", "label": "UTM parametreleri nedir"}, {"slug": "magaza-olmadan-instagramdan-satis", "label": "Mağaza olmadan Instagram’dan satış"}]
+    },
     fr: {
       "slug": "generateur-utm",
       "nav": "Générateur d’UTM",
@@ -497,7 +587,7 @@ export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
   checker: CHECKER_TOOL
 };
 
-const PREFIX: Record<SiteLang, string> = { en: "", es: "/es", pt: "/pt", id: "/id", fr: "/fr" };
+const PREFIX: Record<SiteLang, string> = { en: "", es: "/es", pt: "/pt", id: "/id", fr: "/fr", tr: "/tr" };
 
 export function toolPath(id: ToolId, lang: SiteLang): string {
   return `${PREFIX[lang]}/${TOOLS[id][lang].slug}`;

@@ -104,6 +104,20 @@ export const VERIFICATION_COPY: Record<SiteLang, VerificationCopy> = {
     domain: (domain) => `Propriétaire du domaine ${domain}`,
     close: "Fermer",
   },
+  tr: {
+    verified: "Doğrulandı",
+    types: {
+      creator: "İçerik üreticisi",
+      public_figure: "Tanınmış kişi",
+      brand: "Marka",
+      organization: "Kuruluş",
+    },
+    title: (type) => `Doğrulanmış hesap · ${type}`,
+    explanation: "Bitlink ekibi bu hesabı inceledi ve belirtilen kişiye ya da kuruma ait olduğunu doğruladı.",
+    since: (date) => `${date} tarihinden beri doğrulanmış`,
+    domain: (domain) => `${domain} alan adının sahibi`,
+    close: "Kapat",
+  },
 };
 
 export function verifiedSince(iso: string | null | undefined, lang: SiteLang): string | null {

@@ -93,6 +93,14 @@ _UNSUB_COPY = {
         "invalid": "Ce lien de désabonnement n’est pas valide.",
         "back": "Aller sur Bitlink",
     },
+    "tr": {
+        "title": "Abonelikten çık",
+        "ask": "Bitlink’ten ipuçları, hatırlatmalar ve haftalık özetler almayı bırakmak ister misin? Hesabınla ilgili e-postaları (şifre sıfırlama gibi) almaya devam edersin.",
+        "button": "Abonelikten çık",
+        "done": "Tamam: artık ipucu veya özet almayacaksın. Ayarlar’dan yeniden açabilirsin.",
+        "invalid": "Bu abonelikten çıkma linki geçerli değil.",
+        "back": "Bitlink’e git",
+    },
 }
 
 

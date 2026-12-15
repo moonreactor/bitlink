@@ -4,6 +4,7 @@ import { ARTICLES_ES } from "./articles/es";
 import { ARTICLES_PT } from "./articles/pt";
 import { ARTICLES_ID } from "./articles/id";
 import { ARTICLES_FR } from "./articles/fr";
+import { ARTICLES_TR } from "./articles/tr";
 import { LANGS, LOCALE } from "./i18n";
 import type { Article, Block, Category, CategoryId, Lang } from "./types";
 
@@ -162,9 +163,39 @@ export const CATEGORIES: Record<Lang, Category[]> = {
       description: "Des idées concrètes pour les musiciens, restaurants, créateurs, petits commerces et marques.",
     },
   ],
+  tr: [
+    {
+      id: "novedades",
+      slug: "haberler",
+      name: "Haberler",
+      title: "Bitlink haberleri",
+      description: "Bitlink’teki lansmanlar, yeni özellikler ve değişiklikler, sade bir dille anlatıldı.",
+    },
+    {
+      id: "guias",
+      slug: "rehberler",
+      name: "Rehberler",
+      title: "Adım adım rehberler",
+      description: "Bio linki, kısa linkler, QR kodları, UTM ve istatistikler üzerine pratik eğitimler.",
+    },
+    {
+      id: "comparativas",
+      slug: "karsilastirmalar",
+      name: "Karşılaştırmalar",
+      title: "Karşılaştırmalar ve alternatifler",
+      description: "Bir bio linki aracı veya link kısaltıcı seçmeden önce nelere bakmalı.",
+    },
+    {
+      id: "casos-de-uso",
+      slug: "kullanim-ornekleri",
+      name: "Kullanım örnekleri",
+      title: "Kullanım örnekleri",
+      description: "Müzisyenler, restoranlar, içerik üreticileri, küçük işletmeler ve markalar için somut fikirler.",
+    },
+  ],
 };
 
-const ALL: Record<Lang, Article[]> = { en: ARTICLES_EN, es: ARTICLES_ES, pt: ARTICLES_PT, id: ARTICLES_ID, fr: ARTICLES_FR };
+const ALL: Record<Lang, Article[]> = { en: ARTICLES_EN, es: ARTICLES_ES, pt: ARTICLES_PT, id: ARTICLES_ID, fr: ARTICLES_FR, tr: ARTICLES_TR };
 
 /** Newest first; articles dated in the future stay hidden until their day. */
 export function getArticles(lang: Lang, now: Date = new Date()): Article[] {

@@ -1,4 +1,4 @@
-"""Copy and HTML for every email, in the profile's language (en / es / pt / id / fr).
+"""Copy and HTML for every email, in the profile's language (en / es / pt / id / fr / tr).
 
 Each kind has a subject, a preheader (inbox preview), a heading, paragraphs and one CTA.
 Values in ``{braces}`` come from the context passed to :func:`render`; they are HTML-escaped.
@@ -9,7 +9,7 @@ from __future__ import annotations
 import html
 from dataclasses import dataclass
 
-LANGUAGES = ("en", "es", "pt", "id", "fr")
+LANGUAGES = ("en", "es", "pt", "id", "fr", "tr")
 DEFAULT_LANGUAGE = "en"
 
 # Kinds that respect the "tips & summaries" opt-out. The rest are about the account itself.
@@ -758,6 +758,155 @@ _FR_COPY: dict[str, dict] = {
 for _kind, _copy in _FR_COPY.items():
     COPY[_kind]["fr"] = _copy
 
+
+# Turkish copy (informal "sen", like the other languages), merged into COPY below.
+_TR_COPY: dict[str, dict] = {
+    "welcome": {
+        "subject": "Bitlink’e hoş geldin, {name} 👋",
+        "preheader": "Sayfan yayında. İşte onu nasıl parlatacağın.",
+        "heading": "Sayfan yayında!",
+        "body": [
+            "Merhaba {name}, Bitlink’e hoş geldin. Sayfan şimdiden <b>{profile_url}</b> adresinde yayında.",
+            "Paylaşmaya hazır olması için üç küçük şey yeter: bir fotoğraf ekle, tek satırlık bir biyografi yaz ve en önemli linklerini ekle.",
+            "Sonra linkini Instagram, TikTok veya YouTube biyografine yapıştır, hepsi bu.",
+        ],
+        "cta": "Sayfamı ayarla",
+    },
+    "password_reset": {
+        "subject": "Bitlink şifreni sıfırla",
+        "preheader": "Bu link 1 saat geçerli.",
+        "heading": "Şifreni sıfırla",
+        "body": [
+            "Birisi (umarız sensin) Bitlink hesabının şifresini sıfırlamak istedi.",
+            "Aşağıdaki buton 1 saat geçerli. Sen değilsen bu e-postayı yok say: şifren aynı kalır.",
+        ],
+        "cta": "Yeni şifre seç",
+    },
+    "complete_profile": {
+        "subject": "{name}, sayfan neredeyse hazır",
+        "preheader": "Birkaç ayrıntı daha ve paylaşmaya hazır.",
+        "heading": "Sayfan neredeyse hazır",
+        "body": [
+            "Fotoğrafı, kısa bir biyografisi ve birkaç linki olan sayfalar çok daha fazla ziyaret ve tıklama alır. Seninkinde hâlâ eksik olanlar:",
+            "{missing}",
+            "Tamamlandığında <b>doğrulanmış rozet</b> ✓ de isteyebilirsin.",
+        ],
+        "cta": "Sayfamı tamamla",
+        "missing": {"avatar": "Bir profil fotoğrafı", "bio": "Kısa bir biyografi", "links": "İlk linkin"},
+    },
+    "share_link": {
+        "subject": "{name}, Bitlink’ini paylaştın mı?",
+        "preheader": "Yaptığın her şey için tek link: her yere koy.",
+        "heading": "Linkini her yere koy",
+        "body": [
+            "<b>{profile_url}</b> sayfanda linklerin zaten var. Şimdi onu işe yarar kılan kısım geliyor: insanları oraya getirmek.",
+            "Fikir basit: yaptığın her şeyi toplayan tek bir link. Bulunduğun her yere ekle:",
+            "{places}",
+            "Bir şey değiştiğinde Bitlink’te bir kez güncelle, her yerde güncellenir; her biyografiyi tek tek düzenlemene gerek kalmaz.",
+        ],
+        "cta": "Sayfamı paylaş",
+        "places": [
+            "Instagram ve TikTok biyografin",
+            "YouTube kanalının açıklaması",
+            "WhatsApp durumun ve profilin",
+            "X, Threads, Facebook ve LinkedIn",
+            "Web siten ve e-posta imzan",
+            "Dükkânında, kartvizitlerinde veya ambalajında bir QR kodu",
+        ],
+    },
+    "add_links": {
+        "subject": "Paylaşacak başka şeyin var mı, {name}?",
+        "preheader": "Bir sonraki linkin için fikirler.",
+        "heading": "Paylaşacak başka şeyin var mı?",
+        "body": [
+            "Sayfanda {link_count} link var. Her link, kitlenin seni bulmasının bir yolu daha.",
+            "Fikirler: son videon veya paylaşımın, bir çalma listesi, mağazan ya da bir ürün, WhatsApp veya e-posta iletişim butonu, bir etkinlik.",
+            "İpucu: onları gruplamak için <b>bölümler</b> kullan ve en önemlisini öne çıkar.",
+        ],
+        "cta": "Link ekle",
+    },
+    "verification_invite": {
+        "subject": "Artık doğrulanmış rozet isteyebilirsin ✓",
+        "preheader": "Ziyaretçilere gerçekten sen olduğunu göster.",
+        "heading": "Sayfan doğrulanabilir",
+        "body": [
+            "Güzel haber, {name}: sayfan <b>doğrulanmış rozet</b> koşullarını karşılıyor.",
+            "Rozet, ziyaretçilere sayfanın gerçek olduğunu gösterir, QR kodlarında yer alır ve adını korur: benzer kullanıcı adlarını engelleriz ve biri seni taklit etmeye çalışırsa seni uyarırız.",
+            "İstemek bir dakika sürer; her talebi elle inceleriz.",
+        ],
+        "cta": "Doğrulama iste",
+    },
+    "verification_approved": {
+        "subject": "Doğrulandın ✓",
+        "preheader": "Rozetin artık sayfanda yayında.",
+        "heading": "Doğrulandın!",
+        "body": [
+            "Tebrikler, {name}. Sayfan artık doğrulanmış rozeti gösteriyor, QR kodların da öyle.",
+            "Bundan sonra seninkine benzeyen kullanıcı adlarını engelliyoruz ve biri seni taklit etmeye çalışırsa haber vereceğiz.",
+        ],
+        "cta": "Sayfamı gör",
+        "showcase": {
+            "heading": "Seni Bitlink’te öne çıkarabilir miyiz?",
+            "text": "Doğrulanmış profilleri sitemizde ve tanıtımımızda, adın, fotoğrafın ve sayfana bir linkle sergilemek isteriz. Yeni insanların seni bulmasının bir yolu daha. İznimiz var mı?",
+            "accept": "Evet, kabul ediyorum",
+            "decline": "Hayır, teşekkürler",
+            "note": "Cevabını istediğin zaman aynı butonlardan değiştirebilirsin.",
+        },
+    },
+    "showcase_invite": {
+        "subject": "{name}, seni Bitlink’te öne çıkarabilir miyiz?",
+        "preheader": "Doğrulanmış sayfanı sergilemek isteriz.",
+        "heading": "Sayfanı öne çıkarmak isteriz",
+        "body": [
+            "Merhaba {name}, <b>{profile_url}</b> sayfan doğrulanmış rozete sahip ve onu Bitlink’in referans profillerinden biri olarak göstermek isteriz.",
+        ],
+        "showcase": {
+            "heading": "İznimiz var mı?",
+            "text": "Doğrulanmış profilleri sitemizde ve tanıtımımızda (sosyal medya, reklamlar, bültenler), adın, fotoğrafın ve sayfana bir linkle sergileriz. Yeni insanların seni bulmasının bir yolu daha.",
+            "accept": "Evet, kabul ediyorum",
+            "decline": "Hayır, teşekkürler",
+            "note": "Cevabını istediğin zaman aynı butonlardan değiştirebilirsin.",
+        },
+    },
+    "verification_rejected": {
+        "subject": "Doğrulama talebin hakkında",
+        "preheader": "Bu sefer onaylayamadık.",
+        "heading": "Sayfanı bu sefer doğrulayamadık",
+        "body": [
+            "Merhaba {name}, doğrulanmış rozet talebini inceledik ve şimdilik onaylayamadık.",
+            "{note}",
+            "14 gün sonra tekrar isteyebilirsin. Bitlink sayfandan söz eden resmî profillere linkler çok yardımcı olur.",
+        ],
+        "cta": "Koşulları gözden geçir",
+        "note_label": "İnceleyenin notu:",
+    },
+    "identity_alert": {
+        "subject": "Biri seni taklit ediyor olabilir",
+        "preheader": "Hesabında {alert_count} yeni taklit uyarısı.",
+        "heading": "Olası taklit",
+        "body": [
+            "Merhaba {name}, Bitlink’te seninkine benzer bir ad kullanma yönünde {alert_count} yeni girişim tespit ettik (örneğin <b>{subject}</b>).",
+            "Benzer kullanıcı adlarını zaten engelledik. Ayrıntılara göz at ve seni kopyalayan her sayfayı bildir.",
+        ],
+        "cta": "Uyarıları gör",
+    },
+    "weekly_summary": {
+        "subject": "Bitlink’te haftan: {views} ziyaret",
+        "preheader": "Son 7 günde {views} ziyaret ve {clicks} tıklama.",
+        "heading": "Son 7 günün",
+        "body": [
+            "Merhaba {name}, sayfan bu hafta şöyle performans gösterdi:",
+            "{stats}",
+            "{top_link}",
+        ],
+        "cta": "İstatistikleri gör",
+        "stats": {"views": "ziyaret", "clicks": "link tıklaması"},
+        "top_link": "En çok tıklanan linkin: <b>{title}</b>.",
+    },
+}
+for _kind, _copy in _TR_COPY.items():
+    COPY[_kind]["tr"] = _copy
+
 FOOTER = {
     "en": {
         "marketing": "You get these tips because you have a Bitlink account.",
@@ -783,6 +932,11 @@ FOOTER = {
         "marketing": "Tu reçois ces conseils parce que tu as un compte Bitlink.",
         "unsubscribe": "Ne plus recevoir les conseils et résumés",
         "service": "Ceci est un e-mail de service concernant ton compte Bitlink.",
+    },
+    "tr": {
+        "marketing": "Bu ipuçlarını Bitlink hesabın olduğu için alıyorsun.",
+        "unsubscribe": "İpuçları ve özetlerden çık",
+        "service": "Bu, Bitlink hesabınla ilgili bir hizmet e-postasıdır.",
     },
 }
 

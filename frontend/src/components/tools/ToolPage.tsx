@@ -12,6 +12,7 @@ const OTHERS: Record<SiteLang, [string, string]> = {
   pt: ["Mais ferramentas grátis", "Encurtador de links"],
   id: ["Alat gratis lainnya", "Pemendek link"],
   fr: ["Plus d’outils gratuits", "Raccourcisseur de liens"],
+  tr: ["Daha fazla ücretsiz araç", "Link kısaltıcı"],
 };
 
 /** Sign-up invite under tools that don't show one after a successful result (QR/UTM do). */
@@ -37,6 +38,10 @@ const AFTER: Partial<Record<ToolId, Record<SiteLang, { title: string; text: stri
       title: "Tu veux savoir combien de personnes l’ouvrent ?",
       text: "Raccourcis le lien dans un compte gratuit, ou mets tous tes liens sur une seule page Bitlink pour ton profil WhatsApp Business.",
     },
+    tr: {
+      title: "Kaç kişinin açtığını bilmek ister misin?",
+      text: "Linki ücretsiz bir hesapta kısalt ya da WhatsApp Business profilin için tüm linklerini tek bir Bitlink sayfasında topla.",
+    },
   },
   checker: {
     en: {
@@ -58,6 +63,10 @@ const AFTER: Partial<Record<ToolId, Record<SiteLang, { title: string; text: stri
     fr: {
       title: "Tu veux des liens auxquels on peut faire confiance ?",
       text: "Crée tes propres liens courts et demande gratuitement le badge de vérification pour ton profil.",
+    },
+    tr: {
+      title: "Güvenilir linkler mi istiyorsun?",
+      text: "Kendi kısa linklerini oluştur ve profilin için ücretsiz doğrulanmış rozeti iste.",
     },
   },
 };
