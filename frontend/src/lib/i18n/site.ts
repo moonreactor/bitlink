@@ -43,6 +43,16 @@ export function resourcesPath(lang: SiteLang): string {
   return { en: "/resources", es: "/es/recursos", pt: "/pt/recursos" }[lang];
 }
 
+/** Public gallery of profiles that accepted showcase consent. */
+export function examplesPath(lang: SiteLang): string {
+  return { en: "/examples", es: "/es/ejemplos", pt: "/pt/exemplos" }[lang];
+}
+
+/** Success-story page template (filled only with real user answers). */
+export function successStoriesPath(lang: SiteLang): string {
+  return { en: "/success-stories", es: "/es/casos-de-exito", pt: "/pt/casos-de-sucesso" }[lang];
+}
+
 /** In-page anchor on the home page of a language (e.g. /pt#faq). */
 export function homeAnchor(lang: SiteLang, id: string): string {
   return `${homePath(lang)}#${id}`;

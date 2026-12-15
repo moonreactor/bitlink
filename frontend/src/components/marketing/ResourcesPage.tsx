@@ -3,15 +3,15 @@ import { LandingNav } from "@/components/landing/LandingNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { articlePath, CATEGORIES, categoryPath, getArticlesByCategory } from "@/lib/content";
 import { FEATURE_IDS, featurePath, FEATURES } from "@/lib/features";
-import { homePath, LANG_LABEL, linkInBioPath, resourcesPath, SITE_LANGS, shortenerPath, type SiteLang } from "@/lib/i18n/site";
+import { examplesPath, homePath, LANG_LABEL, linkInBioPath, resourcesPath, SITE_LANGS, shortenerPath, successStoriesPath, type SiteLang } from "@/lib/i18n/site";
 import { breadcrumbLd, JsonLd } from "@/lib/jsonld";
 import { SOLUTION_IDS, solutionPath, SOLUTIONS } from "@/lib/solutions";
 import { TOOL_IDS, toolPath, TOOLS } from "@/lib/tools";
 
-const UI: Record<SiteLang, Record<"title" | "lead" | "tools" | "features" | "solutions" | "all" | "shortener" | "bio" | "crumb", string>> = {
-  en: { crumb: "Resources", title: "Resources", lead: "Free tools, guides and comparisons for your link in bio and short links.", tools: "Free tools", features: "Features", solutions: "By use case", all: "See all", shortener: "URL shortener", bio: "Link in bio" },
-  es: { crumb: "Recursos", title: "Recursos", lead: "Herramientas gratis, guías y comparativas para tu link en bio y tus links cortos.", tools: "Herramientas gratis", features: "Funciones", solutions: "Según tu actividad", all: "Ver todo", shortener: "Acortador de links", bio: "Link en bio" },
-  pt: { crumb: "Recursos", title: "Recursos", lead: "Ferramentas grátis, guias e comparativos para o seu link na bio e links curtos.", tools: "Ferramentas grátis", features: "Funcionalidades", solutions: "Por atividade", all: "Ver tudo", shortener: "Encurtador de links", bio: "Link na bio" },
+const UI: Record<SiteLang, Record<"title" | "lead" | "tools" | "features" | "solutions" | "more" | "examples" | "stories" | "all" | "shortener" | "bio" | "crumb", string>> = {
+  en: { crumb: "Resources", title: "Resources", lead: "Free tools, guides and comparisons for your link in bio and short links.", tools: "Free tools", features: "Features", solutions: "By use case", more: "More", examples: "Real examples", stories: "Success stories", all: "See all", shortener: "URL shortener", bio: "Link in bio" },
+  es: { crumb: "Recursos", title: "Recursos", lead: "Herramientas gratis, guías y comparativas para tu link en bio y tus links cortos.", tools: "Herramientas gratis", features: "Funciones", solutions: "Según tu actividad", more: "Más", examples: "Ejemplos reales", stories: "Casos de éxito", all: "Ver todo", shortener: "Acortador de links", bio: "Link en bio" },
+  pt: { crumb: "Recursos", title: "Recursos", lead: "Ferramentas grátis, guias e comparativos para o seu link na bio e links curtos.", tools: "Ferramentas grátis", features: "Funcionalidades", solutions: "Por atividade", more: "Mais", examples: "Exemplos reais", stories: "Casos de sucesso", all: "Ver tudo", shortener: "Encurtador de links", bio: "Link na bio" },
 };
 
 type Item = { href: string; label: string; text?: string };
@@ -72,6 +72,13 @@ export function ResourcesPage({ lang }: { lang: SiteLang }) {
           />
           <Section title={t.features} items={FEATURE_IDS.map((id) => ({ href: featurePath(id, lang), label: FEATURES[id][lang].nav, text: FEATURES[id][lang].lead }))} />
           <Section title={t.solutions} items={SOLUTION_IDS.map((id) => ({ href: solutionPath(id, lang), label: SOLUTIONS[id][lang].nav, text: SOLUTIONS[id][lang].lead }))} />
+          <Section
+            title={t.more}
+            items={[
+              { href: examplesPath(lang), label: t.examples },
+              { href: successStoriesPath(lang), label: t.stories },
+            ]}
+          />
           {CATEGORIES[lang].map((c) => {
             const articles = getArticlesByCategory(lang, c.id).slice(0, 6);
             if (!articles.length) return null;

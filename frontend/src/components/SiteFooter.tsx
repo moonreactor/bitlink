@@ -5,12 +5,14 @@ import { REPORT_COPY } from "@/lib/i18n/report-copy";
 import { SOLUTION_IDS, solutionPath, SOLUTIONS } from "@/lib/solutions";
 import { FEATURE_IDS, featurePath, FEATURES } from "@/lib/features";
 import { TOOL_IDS, toolPath, TOOLS } from "@/lib/tools";
-import { aboutPath, homePath, linkInBioPath, resourcesPath, shortenerPath, type SiteLang } from "@/lib/i18n/site";
+import { aboutPath, examplesPath, homePath, linkInBioPath, resourcesPath, shortenerPath, successStoriesPath, type SiteLang } from "@/lib/i18n/site";
 
 const SOLUTIONS_TITLE: Record<SiteLang, string> = { en: "Solutions", es: "Soluciones", pt: "Soluções" };
 const FEATURES_TITLE: Record<SiteLang, string> = { en: "Features", es: "Funciones", pt: "Funcionalidades" };
 const TOOLS_TITLE: Record<SiteLang, string> = { en: "Free tools", es: "Herramientas", pt: "Ferramentas" };
 const RESOURCES_LABEL: Record<SiteLang, string> = { en: "All resources", es: "Todos los recursos", pt: "Todos os recursos" };
+const EXAMPLES_LABEL: Record<SiteLang, string> = { en: "Examples", es: "Ejemplos", pt: "Exemplos" };
+const STORIES_LABEL: Record<SiteLang, string> = { en: "Success stories", es: "Casos de éxito", pt: "Casos de sucesso" };
 
 type Column = { title: string; links: { href: string; label: string }[] };
 
@@ -132,6 +134,8 @@ export function SiteFooter({ lang = "en" }: { lang?: SiteLang }) {
             links: [
               ...TOOL_IDS.map((id) => ({ href: toolPath(id, lang), label: TOOLS[id][lang].nav })),
               { href: resourcesPath(lang), label: RESOURCES_LABEL[lang] },
+              { href: examplesPath(lang), label: EXAMPLES_LABEL[lang] },
+              { href: successStoriesPath(lang), label: STORIES_LABEL[lang] },
             ],
           },
           {

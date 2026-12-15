@@ -11,7 +11,7 @@ import {
   LANGS,
   type Lang,
 } from "@/lib/content";
-import { aboutPath, homePath, linkInBioPath, resourcesPath, shortenerPath, SITE_LANGS, LANG_LABEL } from "@/lib/i18n/site";
+import { aboutPath, examplesPath, homePath, linkInBioPath, resourcesPath, shortenerPath, SITE_LANGS, LANG_LABEL, successStoriesPath } from "@/lib/i18n/site";
 import { siteUrl } from "@/lib/site";
 import { SOLUTION_IDS, solutionPath } from "@/lib/solutions";
 import { FEATURE_IDS, featurePath } from "@/lib/features";
@@ -58,6 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...FEATURE_IDS.map((id) => (l: (typeof SITE_LANGS)[number]) => featurePath(id, l)),
     ...TOOL_IDS.map((id) => (l: (typeof SITE_LANGS)[number]) => toolPath(id, l)),
     resourcesPath,
+    examplesPath,
+    successStoriesPath,
   ];
   for (const path of landings) {
     for (const l of SITE_LANGS) {
