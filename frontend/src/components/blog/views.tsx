@@ -13,6 +13,7 @@ import {
   getCategory,
   getCategoryBySlug,
   getRelated,
+  getRelatedLandings,
   getTranslations,
   hreflangMap,
   LANGS,
@@ -272,6 +273,7 @@ export function ArticleView({ lang, slug }: { lang: Lang; slug: string }) {
 
   const headings = toc(article);
   const related = getRelated(article);
+  const relatedLandings = getRelatedLandings(article);
   const category = getCategory(lang, article.category);
   const twins = getTranslations(article);
 
@@ -409,6 +411,26 @@ export function ArticleView({ lang, slug }: { lang: Lang; slug: string }) {
                     ))}
                   </div>
                 </section>
+              )}
+
+              {relatedLandings.length > 0 && (
+                <nav aria-labelledby="related-landings" className="mt-14">
+                  <h2 id="related-landings" className="font-display text-xl font-extrabold tracking-tight md:text-2xl">
+                    {t.relatedLandings}
+                  </h2>
+                  <ul className="mt-4 flex flex-wrap gap-3">
+                    {relatedLandings.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="inline-flex rounded-full border border-ink/15 px-4 py-2 text-sm font-medium hover:border-ink/40"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               )}
 
               <div className="mt-14">

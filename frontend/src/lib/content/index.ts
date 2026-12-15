@@ -7,6 +7,7 @@ import type { Article, Block, Category, CategoryId, Lang } from "./types";
 
 export * from "./types";
 export * from "./i18n";
+export { getRelatedLandings, type RelatedLanding } from "./relatedLandings";
 
 export const CATEGORIES: Record<Lang, Category[]> = {
   en: [

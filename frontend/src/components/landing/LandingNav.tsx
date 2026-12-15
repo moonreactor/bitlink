@@ -19,7 +19,7 @@ export function LandingNav({
   const LINKS = [
     { href: shortenerPath(lang), label: t.shorten },
     { href: aboutPath(lang), label: t.about },
-    { href: resourcesPath(lang), label: { en: "Resources", es: "Recursos", pt: "Recursos" }[lang] },
+    { href: resourcesPath(lang), label: t.resources },
     ...(hasBlog(lang) ? [{ href: lang === "en" ? "/blog" : `/${lang}/blog`, label: t.blog }] : []),
   ];
   const [scrolled, setScrolled] = useState(false);
