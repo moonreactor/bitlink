@@ -50,6 +50,22 @@ export const CASE_STUDY_QUESTIONNAIRE: Record<SiteLang, { title: string; intro: 
       "Idioma preferido do caso (inglês / espanhol / português)",
     ],
   },
+  id: {
+    title: "Kuesioner kisah sukses Bitlink",
+    intro:
+      "Jawab hanya yang kamu nyaman untuk dipublikasikan. Kami tidak akan mengarang angka atau kutipan. Kamu bisa meninjau draf sebelum tayang.",
+    questions: [
+      "Nama (atau merek) dan nama pengguna Bitlink kamu seperti yang ingin ditampilkan",
+      "Untuk apa kamu memakai Bitlink? (link di bio, link pendek, QR, rilis musik, toko, lainnya)",
+      "Di platform mana kamu membagikan Bitlink? (Instagram, TikTok, WhatsApp, cetak…)",
+      "Apa yang berubah setelah kamu memakai Bitlink? Ceritakan alur kerjanya, bukan persentase karangan",
+      "Satu contoh nyata (kampanye, rilis, QR menu, laporan untuk sponsor…)",
+      "Angka dari dasbor kamu sendiri yang ingin dibagikan (opsional; kosongkan jika tidak)",
+      "Kutipan singkat yang boleh kami publikasikan (opsional)",
+      "Bolehkah kami menautkan halaman Bitlink publik kamu dan memakai foto profilmu?",
+      "Bahasa yang diinginkan untuk kisah ini (Inggris / Spanyol / Portugis / Indonesia)",
+    ],
+  },
 };
 
 /** Empty case-study shape — fill only from questionnaire answers. */

@@ -355,6 +355,7 @@ export default function SettingsPage() {
               <option value="en">English</option>
               <option value="es">Español</option>
               <option value="pt">Português</option>
+              <option value="id">Bahasa Indonesia</option>
             </select>
           </label>
 

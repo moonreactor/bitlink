@@ -7,7 +7,7 @@ import { LANDING } from "@/lib/i18n/landing-copy";
 import { LANG_LABEL, shortenerPath, type SiteLang } from "@/lib/i18n/site";
 import { ClaimUsername } from "./ClaimUsername";
 import { CreatorMarquee } from "./CreatorMarquee";
-import { getExamples, photo } from "./examples";
+import { getExamples, localPhoto, photo } from "./examples";
 import { FaqAccordion } from "./FaqAccordion";
 import { HeroShowcase } from "./HeroShowcase";
 import { LandingNav } from "./LandingNav";
@@ -130,7 +130,7 @@ export function LandingPage({ latestPosts, lang = "en" }: { latestPosts?: React.
             <BigTitle>{t.creators.title}</BigTitle>
             <p className="mt-3 text-meetup-muted">{t.creators.body}</p>
           </Reveal>
-          <CreatorMarquee labels={t.creators.showcase} />
+          <CreatorMarquee labels={t.creators.showcase} lang={lang} />
         </section>
 
         {/* Bento — what a page can hold */}
@@ -190,8 +190,8 @@ export function LandingPage({ latestPosts, lang = "en" }: { latestPosts?: React.
                   <p className="mt-2 text-sm text-[#0d2b1d]/75">{t.product.sell.body}</p>
                   <div className="mt-auto space-y-2 pt-6">
                     {[
-                      { t: t.product.sell.items[0], p: "$39", img: photo("1517836357463-d25dfeac3438", 120, 120) },
-                      { t: t.product.sell.items[1], p: "$25", img: fitness.avatar },
+                      { t: t.product.sell.items[0], p: t.product.sell.prices?.[0] ?? "$39", img: photo("1517836357463-d25dfeac3438", 120, 120) },
+                      { t: t.product.sell.items[1], p: t.product.sell.prices?.[1] ?? "$25", img: fitness.avatar },
                     ].map((item) => (
                       <div key={item.t} className="flex items-center gap-3 rounded-2xl bg-white p-2 shadow-sm transition hover:-translate-y-0.5">
                         <img src={item.img} alt="" className="h-11 w-11 rounded-xl object-cover" />
@@ -212,7 +212,7 @@ export function LandingPage({ latestPosts, lang = "en" }: { latestPosts?: React.
                   <div className="mt-5 grid grid-cols-3 gap-2">
                     {GRID_IDS.map((id) => (
                       <div key={id} className="overflow-hidden rounded-xl">
-                        <img src={photo(id, 200, 200)} alt="" loading="lazy" className="aspect-square w-full object-cover transition duration-500 hover:scale-110" />
+                        <img src={localPhoto(photo(id, 200, 200), lang)} alt="" loading="lazy" className="aspect-square w-full object-cover transition duration-500 hover:scale-110" />
                       </div>
                     ))}
                   </div>
@@ -410,7 +410,7 @@ export function LandingPage({ latestPosts, lang = "en" }: { latestPosts?: React.
                   </div>
                 </div>
                 <div className="relative h-64 overflow-hidden">
-                  <img src={photo("1542038784456-1ea8e935640e", 900, 500)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                  <img src={localPhoto(photo("1542038784456-1ea8e935640e", 900, 500), lang)} alt="" className="absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-black/45" />
                   <div className="relative flex h-full flex-col items-center justify-center text-white">
                     <img src={photographer.avatar} alt="" className="h-16 w-16 rounded-full object-cover ring-2 ring-white/60" />

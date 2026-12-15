@@ -201,7 +201,8 @@ const en = {
   },
 };
 
-export type LandingCopy = typeof en;
+/** Prices on the "sell" mockup; defaults to US dollars when a language leaves them out. */
+export type LandingCopy = typeof en & { product: { sell: { prices?: [string, string] } } };
 
 const es: LandingCopy = {
   meta: {
@@ -605,7 +606,209 @@ const pt: LandingCopy = {
   },
 };
 
-export const LANDING: Record<SiteLang, LandingCopy> = { en, es, pt };
+const id: LandingCopy = {
+  meta: {
+    title: "Bitlink — Link di bio + link pendek, gratis selamanya",
+    description:
+      "Link di bio dan link pendek tanpa batas dengan statistik, kode QR, UTM, embed, dan tema — gratis selamanya. Tanpa batas bulanan.",
+  },
+  common: { skip: "Langsung ke konten utama", mainNav: "Navigasi utama", verified: "Terverifikasi", examplePages: "Contoh halaman" },
+  nav: {
+    shorten: "Pendekkan link",
+    how: "Cara kerja",
+    product: "Produk",
+    faq: "Pertanyaan",
+    blog: "Blog",
+    resources: "Sumber daya",
+    about: "Apa itu Bitlink",
+    login: "Masuk",
+    cta: "Buat link kamu",
+    ctaShort: "Buat link",
+    openMenu: "Buka menu",
+    closeMenu: "Tutup menu",
+    menu: "Menu",
+    language: "Bahasa",
+  },
+  claim: {
+    placeholder: "namakamu",
+    aria: "Amankan nama pengguna kamu di Bitlink",
+    idle: "Amankan nama pengguna kamu di Bitlink",
+    checking: "Mengecek…",
+    available: "Pilihan bagus — nama ini masih tersedia",
+    taken: "Sudah dipakai — coba yang lain",
+    invalid: "Gunakan minimal 3 huruf, angka, atau _",
+    claimFree: "Amankan gratis",
+    getFree: "Buat Bitlink kamu gratis",
+  },
+  hero: {
+    badge: "Gratis selamanya · tanpa paket berbayar",
+    line1: "Satu link untuk",
+    words: ["musisi", "chef", "kreator", "coach", "toko online", "podcaster"],
+    lead: "Musik, video, produk, dan jadwal kamu dalam satu halaman — plus link pendek, kode QR, dan statistik untuk melihat apa yang benar-benar diklik.",
+    shortenPrompt: "Cuma butuh link pendek?",
+    shortenLink: "Pendekkan URL gratis, tanpa daftar →",
+    included: ["Link tanpa batas", "Link pendek + QR", "Produk dan tip", "Domain sendiri"],
+  },
+  shortener: {
+    eyebrow: "Pemendek link gratis",
+    title: "Pendekkan link sekarang juga.",
+    body: "Tanpa akun dan tanpa batas. Daftar gratis untuk melihat statistik klik dan menyimpan link kamu selamanya.",
+    more: "Selengkapnya",
+  },
+  creators: {
+    title: "Dibuat untuk orang yang berkarya.",
+    body: "Halaman di bawah ini adalah contoh yang bisa kamu buat dalam beberapa menit.",
+    showcase: ["Musisi", "Chef", "Fotografer", "Coach", "Toko online", "DJ", "Podcaster", "Fashion", "Kreator", "Startup"],
+  },
+  product: {
+    eyebrow: "Halaman kamu",
+    title: "Lebih dari sekadar daftar link.",
+    play: {
+      title: "Putar langsung di halaman",
+      body: "Tempel link YouTube atau Spotify dan link itu jadi pemutar di halaman kamu. Dengan link lagu, pengunjung melihat semua platform dan cuplikan 30 detik.",
+      single: "Single",
+      videoTitle: "Live di Jakarta — konser lengkap",
+    },
+    sell: {
+      title: "Jualan tanpa toko online",
+      body: "Kartu produk dengan harga dan link pembayaran kamu sendiri. Kami tidak mengambil komisi.",
+      items: ["Program 12 minggu", "Sesi coaching 1:1"],
+      prices: ["Rp 249rb", "Rp 150rb"],
+      gateways: "Shopee · Tokopedia · PayPal · WhatsApp",
+    },
+    collections: { title: "Koleksi dalam grid", body: "Kelompokkan link dengan foto: portofolio, menu, atau lookbook." },
+    tips: {
+      title: "Tip dan daftar email",
+      body: "Biarkan penggemar mendukung kamu dan tetap terhubung, tanpa bergantung pada algoritma.",
+      coffee: "Traktir aku kopi ☕",
+      emailPlaceholder: "kamu@email.com",
+      join: "Gabung",
+    },
+    drops: {
+      title: "Rilis terjadwal dan link privat",
+      body: "Jadwalkan link agar tayang tepat saat rilis, atau lindungi dengan kata sandi.",
+      merch: "Rilis merchandise",
+      when: "Jum 18.00",
+      presskit: "Press kit",
+      locked: "🔒 Terkunci",
+    },
+  },
+  design: {
+    eyebrow: "Desain",
+    title: "Buat sesuai gayamu.",
+    body: "Unggah latar belakang sendiri, pilih font dan bentuk tombol, tambahkan animasi pada link penting — lalu terbitkan di domain kamu sendiri.",
+    variants: { paper: "Kertas", photo: "Latar foto", midnight: "Tengah malam", blush: "Merah muda" },
+    chips: ["Foto latar", "Pil · bulat · kotak", "Animasi link ✨"],
+  },
+  share: {
+    eyebrow: "Bagikan",
+    title: "Di mana pun audiens kamu berada.",
+    body: "Satu URL untuk setiap bio dan deskripsi video, plus kode QR untuk menu, poster, atau meja merchandise.",
+    steps: [
+      { title: "Amankan nama kamu", body: "Pilih bitlink.click/namakamu — hanya butuh beberapa detik." },
+      { title: "Tambahkan yang kamu bagikan", body: "Link, video, musik, produk, tip, formulir pendaftaran." },
+      { title: "Pasang di mana saja", body: "Bio, deskripsi video, QR yang dicetak. Lalu pantau kliknya." },
+    ],
+    cards: { qr: "Dicetak di menu", youtube: "Deskripsi video", tiktok: "Bio TikTok", instagram: "Bio Instagram" },
+    scan: "Pindai untuk lihat resep dan reservasi",
+  },
+  shortLinks: {
+    eyebrow: "Link pendek",
+    title: "Link pendek, tanpa batas bulanan.",
+    body: "Alias kustom, tag UTM, arahkan pengguna iPhone dan Android ke toko aplikasi yang berbeda, alihkan per negara — dan ubah tujuan bahkan setelah QR dicetak.",
+    cta: "Buat link pendek",
+    panel: "Link pendek",
+    newBtn: "+ Baru",
+    clicks: "klik",
+    rows: [
+      { dest: "tiket.dimasaditya.id/tur", clicks: "4.812", rule: "utm_source=ig" },
+      { dest: "iOS → App Store · Android → Play", clicks: "1.306", rule: "Pengalihan per perangkat" },
+      { dest: "tokosari.id/promo", clicks: "967", rule: "Hanya Indonesia" },
+    ],
+  },
+  analytics: {
+    eyebrow: "Statistik",
+    title: "Ketahui apa yang diklik.",
+    body: "Tayangan, klik, sumber, dan negara untuk setiap link. Ekspor ke CSV kapan saja.",
+    last14: "Klik · 14 hari terakhir",
+    total: "8.214",
+    topSources: "Sumber teratas",
+    sources: ["Instagram", "TikTok", "Kode QR", "Langsung"],
+    countries: [
+      { flag: "🇮🇩", name: "Indonesia", n: "5,3 rb" },
+      { flag: "🇲🇾", name: "Malaysia", n: "1,4 rb" },
+      { flag: "🇸🇬", name: "Singapura", n: "720" },
+    ],
+  },
+  domain: {
+    eyebrow: "Domain sendiri",
+    title: "Merek kamu di bilah alamat.",
+    body: "Tambahkan record TXT untuk verifikasi, arahkan CNAME ke Bitlink, dan halaman kamu tayang di links.merekkamu.com.",
+    portfolio: "Portofolio",
+    book: "Pesan sesi",
+  },
+  faqTitle: "Pertanyaan yang sering diajukan",
+  faqs: [
+    {
+      q: "Apa itu Bitlink? Apakah sama dengan Bitly?",
+      a: "Bitlink (bitlink.click) adalah link di bio dan pemendek link gratis. Bitlink adalah produk independen: bukan Bitly dan tidak berafiliasi dengan Bitly, yang memakai kata “bitlink” untuk link pendek yang dibuat di bit.ly.",
+    },
+    {
+      q: "Bisakah saya membagikan lagu ke semua platform dengan satu link?",
+      a: "Bisa. Tempel link Spotify, Apple Music, YouTube Music, atau Deezer dan Bitlink mengubahnya menjadi smart link musik gratis: kartu dengan semua platform, cuplikan 30 detik, dan jumlah klik per platform.",
+    },
+    {
+      q: "Apakah gratis?",
+      a: "Ya. Link di bio, link pendek, tema, statistik, kode QR, pengumpulan email dan nomor telepon, penjadwalan, kunci kata sandi, produk, dan domain sendiri — semuanya termasuk. Tanpa paket berbayar.",
+    },
+    {
+      q: "Bisakah saya memendekkan link tanpa membuat akun?",
+      a: "Bisa. Pakai pemendek link gratis di bitlink.click, tempel link apa saja, dan langsung dapat URL pendek tanpa daftar. Kalau ingin melihat statistik klik, cukup buat akun gratis.",
+    },
+    {
+      q: "Ada fitur link pendek juga?",
+      a: "Ada. Link pendek tanpa batas dengan alias kustom, UTM, aturan per perangkat dan lokasi, tujuan yang bisa diubah, statistik klik, dan kode QR — tanpa batas gratis seperti di Bitly.",
+    },
+    {
+      q: "Bisakah saya memakai domain sendiri?",
+      a: "Bisa. Verifikasi kepemilikan dengan record DNS TXT, arahkan CNAME ke Bitlink, dan terbitkan profil kamu di links.merekkamu.com.",
+    },
+    {
+      q: "Bisakah saya menjual produk?",
+      a: "Bisa. Tambahkan kartu produk dengan harga dan URL pembayaran eksternal (Shopee, Tokopedia, link pembayaran, WhatsApp…). Kami tidak mengambil komisi sama sekali.",
+    },
+    {
+      q: "Apakah saya perlu website?",
+      a: "Tidak. Bitlink adalah halaman kamu. Pasang satu URL di Instagram, TikTok, YouTube, atau cetak kode QR.",
+    },
+    {
+      q: "Bisakah saya mengunci atau menjadwalkan link?",
+      a: "Bisa. Lindungi halaman atau satu link dengan kata sandi dan atur kapan link muncul.",
+    },
+    {
+      q: "Bisakah tombol Bitlink disembunyikan?",
+      a: "Tidak. Setiap halaman publik menampilkan “Buat Bitlink kamu” agar pengunjung juga bisa membuat halamannya sendiri.",
+    },
+  ],
+  finalCta: { title: "Amankan nama kamu.", body: "Tanpa kartu. Tanpa paket berbayar. Halaman kamu tayang dalam hitungan menit." },
+  footer: {
+    tagline: "Link di bio + link pendek, gratis selamanya. Tanpa paket berbayar, tanpa batas bulanan.",
+    product: "Produk",
+    linkInBio: "Link di bio",
+    freeShortener: "Pemendek link gratis",
+    shortAndQr: "Link pendek dan kode QR",
+    faq: "Pertanyaan umum",
+    signUp: "Daftar gratis",
+    login: "Masuk",
+    guides: "Panduan",
+    blog: "Blog",
+    note: "Halaman dan foto contoh hanya ilustrasi.",
+    about: "Apa itu Bitlink?",
+    notBitly: "Bitlink adalah produk independen dan tidak berafiliasi dengan Bitly. “Bitlink” di bit.ly adalah nama yang dipakai Bitly untuk link pendeknya sendiri.",
+  },
+};
+
+export const LANDING: Record<SiteLang, LandingCopy> = { en, es, pt, id };
 
 /* ------------------------------------------------------------------ */
 /* Example profiles shown in the phone mockups (text overlays by id).  */
@@ -620,9 +823,20 @@ export type BlockText = {
   cta?: string;
   placeholder?: string;
   itemTitles?: string[];
+  price?: string;
 };
 
-export type ExampleText = { tag: string; role: string; bio: string; stat: string; blocks: BlockText[] };
+export type ExampleText = {
+  tag: string;
+  role: string;
+  bio: string;
+  stat: string;
+  blocks: BlockText[];
+  /** Local name/handle/domain, so a market sees names that look like its own creators. */
+  name?: string;
+  handle?: string;
+  domain?: string;
+};
 
 export const EXAMPLES_TEXT: Record<Exclude<SiteLang, "en">, Record<string, ExampleText>> = {
   es: {
@@ -722,6 +936,65 @@ export const EXAMPLES_TEXT: Record<Exclude<SiteLang, "en">, Record<string, Examp
         { title: "Coaching 1:1 — inscreva-se" },
         { title: "Corpo inteiro em 20 min" },
         { title: "Me chame no WhatsApp" },
+      ],
+    },
+  },
+  id: {
+    music: {
+      name: "Laras Wulandari",
+      handle: "laraswulan",
+      tag: "Musik",
+      role: "Penyanyi dan penulis lagu",
+      bio: "Single baruku “Marea” sudah rilis 🌊 Tur 2026",
+      stat: "+2,4 rb pemutaran minggu ini",
+      blocks: [
+        { artist: "Laras Wulandari" },
+        { title: "Tiket tur — Jakarta" },
+        { title: "EP Sesi Akustik", description: "Unduhan digital · 5 lagu", price: "Rp 49rb" },
+        { label: "Traktir aku kopi ☕" },
+      ],
+    },
+    chef: {
+      name: "Dimas Pratama",
+      handle: "dapurdimas",
+      tag: "Kuliner",
+      role: "Chef dan pembuat resep",
+      bio: "Resep gampang untuk sehari-hari · Private dining di Bandung",
+      stat: "38 reservasi makan malam",
+      blocks: [
+        { title: "Nasi goreng kampung 15 menit" },
+        { title: "Resep", itemTitles: ["Sate ayam", "Es cendol"] },
+        { title: "Buku resep harian", description: "PDF · 60 resep", price: "Rp 79rb" },
+        { title: "Pesan private dining" },
+      ],
+    },
+    photo: {
+      name: "Ayu Kartika",
+      handle: "ayukartika",
+      domain: "links.ayukartika.com",
+      tag: "Fotografi",
+      role: "Fotografer perjalanan",
+      bio: "Berburu cahaya di tempat-tempat jauh 📷",
+      stat: "312 pelanggan baru",
+      blocks: [
+        { title: "Portofolio", itemTitles: ["Tanah Lot", "Peralatan"] },
+        { title: "Preset Lightroom", description: "12 nuansa film · langsung unduh", price: "Rp 99rb" },
+        { title: "Pesan sesi foto" },
+        { prompt: "Surat foto bulanan", cta: "Gabung", placeholder: "kamu@email.com" },
+      ],
+    },
+    fitness: {
+      name: "Putri Anggraini",
+      handle: "putrifit",
+      tag: "Kebugaran",
+      role: "Pelatih kekuatan",
+      bio: "Lebih kuat dalam 20 menit sehari. Coaching online 🇮🇩",
+      stat: "Rp 18,6 jt penjualan",
+      blocks: [
+        { title: "Program 12 minggu", description: "Latihan + panduan makan", price: "Rp 249rb" },
+        { title: "Coaching 1:1 — daftar" },
+        { title: "Latihan seluruh tubuh 20 menit" },
+        { title: "Chat aku di WhatsApp" },
       ],
     },
   },

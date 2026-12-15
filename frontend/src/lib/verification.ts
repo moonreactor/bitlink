@@ -76,6 +76,20 @@ export const VERIFICATION_COPY: Record<SiteLang, VerificationCopy> = {
     domain: (domain) => `Dona do domínio ${domain}`,
     close: "Fechar",
   },
+  id: {
+    verified: "Terverifikasi",
+    types: {
+      creator: "Kreator",
+      public_figure: "Tokoh publik",
+      brand: "Merek",
+      organization: "Organisasi",
+    },
+    title: (type) => `Akun terverifikasi · ${type}`,
+    explanation: "Tim Bitlink telah meninjau akun ini dan memastikan akun ini milik pihak yang disebutkan.",
+    since: (date) => `Terverifikasi sejak ${date}`,
+    domain: (domain) => `Pemilik domain ${domain}`,
+    close: "Tutup",
+  },
 };
 
 export function verifiedSince(iso: string | null | undefined, lang: SiteLang): string | null {

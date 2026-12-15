@@ -169,5 +169,52 @@ export const WHATSAPP_TOOL: Record<SiteLang, Solution> = {
         label: "Medir os cliques que chegam do WhatsApp"
       }
     ]
+  },
+  id: {
+    "slug": "buat-link-whatsapp",
+    "nav": "Buat link WhatsApp",
+    "title": "Buat link WhatsApp (wa.me) gratis dengan pesan dan QR | Bitlink",
+    "description": "Buat link WhatsApp dengan pesan otomatis dan kode QR. Gratis, tanpa akun, langsung di browser kamu.",
+    "h1": "Buat link WhatsApp gratis",
+    "lead": "Masukkan nomor dan pesan untuk mendapatkan link wa.me dan kode QR yang membuka chat dengan sekali ketuk.",
+    "benefits": [
+      {
+        "title": "Chat dengan sekali ketuk",
+        "text": "Orang mengetuk link dan langsung membuka chat dengan nomor kamu, tanpa menyimpan kontak."
+      },
+      {
+        "title": "Pesan siap kirim",
+        "text": "Isi teksnya sebelumnya agar pelanggan mengirim informasi yang kamu butuhkan."
+      },
+      {
+        "title": "Termasuk QR",
+        "text": "Pasang di brosur, etalase, atau menu."
+      },
+      {
+        "title": "Pendek dan terukur",
+        "text": "Pendekkan dengan Bitlink untuk melihat berapa orang yang mengetuk."
+      }
+    ],
+    "steps": [
+      "Masukkan kode negara dan nomor, tanpa angka 0 di depan, spasi, atau tanda hubung (misalnya 62 812…).",
+      "Jika mau, tulis pesan yang akan dikirim.",
+      "Salin link-nya atau unduh kode QR.",
+      "Pendekkan dengan Bitlink kalau ingin menghitung klik."
+    ],
+    "faqs": [
+      {
+        "q": "Seperti apa link WhatsApp itu?",
+        "a": "Formatnya https://wa.me/ diikuti nomor lengkap dalam format internasional, misalnya https://wa.me/62812XXXXXXX. Pesan ditambahkan dengan ?text= dan harus dienkode. Generator ini melakukannya untuk kamu."
+      },
+      {
+        "q": "Apakah perlu WhatsApp Business?",
+        "a": "Tidak. Fitur klik untuk chat berfungsi dengan nomor WhatsApp mana pun, menurut pusat bantuan WhatsApp."
+      },
+      {
+        "q": "Apakah nomor saya disimpan?",
+        "a": "Link disusun di browser kamu. Hanya gambar QR yang dibuat di server kami dari link tersebut, dan tidak ada yang disimpan."
+      }
+    ],
+    "guides": [{"slug": "cara-membuat-link-whatsapp", "label": "Cara membuat link WhatsApp dengan pesan"}]
   }
 };

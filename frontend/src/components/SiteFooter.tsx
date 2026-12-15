@@ -7,12 +7,12 @@ import { FEATURE_IDS, featurePath, FEATURES } from "@/lib/features";
 import { TOOL_IDS, toolPath, TOOLS } from "@/lib/tools";
 import { aboutPath, examplesPath, homePath, linkInBioPath, resourcesPath, shortenerPath, successStoriesPath, type SiteLang } from "@/lib/i18n/site";
 
-const SOLUTIONS_TITLE: Record<SiteLang, string> = { en: "Solutions", es: "Soluciones", pt: "Soluções" };
-const FEATURES_TITLE: Record<SiteLang, string> = { en: "Features", es: "Funciones", pt: "Funcionalidades" };
-const TOOLS_TITLE: Record<SiteLang, string> = { en: "Free tools", es: "Herramientas", pt: "Ferramentas" };
-const RESOURCES_LABEL: Record<SiteLang, string> = { en: "All resources", es: "Todos los recursos", pt: "Todos os recursos" };
-const EXAMPLES_LABEL: Record<SiteLang, string> = { en: "Examples", es: "Ejemplos", pt: "Exemplos" };
-const STORIES_LABEL: Record<SiteLang, string> = { en: "Success stories", es: "Casos de éxito", pt: "Casos de sucesso" };
+const SOLUTIONS_TITLE: Record<SiteLang, string> = { en: "Solutions", es: "Soluciones", pt: "Soluções", id: "Solusi" };
+const FEATURES_TITLE: Record<SiteLang, string> = { en: "Features", es: "Funciones", pt: "Funcionalidades", id: "Fitur" };
+const TOOLS_TITLE: Record<SiteLang, string> = { en: "Free tools", es: "Herramientas", pt: "Ferramentas", id: "Alat gratis" };
+const RESOURCES_LABEL: Record<SiteLang, string> = { en: "All resources", es: "Todos los recursos", pt: "Todos os recursos", id: "Semua sumber daya" };
+const EXAMPLES_LABEL: Record<SiteLang, string> = { en: "Examples", es: "Ejemplos", pt: "Exemplos", id: "Contoh" };
+const STORIES_LABEL: Record<SiteLang, string> = { en: "Success stories", es: "Casos de éxito", pt: "Casos de sucesso", id: "Kisah sukses" };
 
 type Column = { title: string; links: { href: string; label: string }[] };
 
@@ -29,6 +29,7 @@ function columns(lang: SiteLang): Column[] {
         ? [
             { href: shortenerPath("es"), label: "Acortador de links gratis" },
             { href: shortenerPath("pt"), label: "Encurtador de links grátis" },
+            { href: shortenerPath("id"), label: "Pemendek link gratis" },
           ]
         : lang === "es"
           ? [{ href: shortenerPath("pt"), label: "Encurtador de links grátis" }]
@@ -37,6 +38,30 @@ function columns(lang: SiteLang): Column[] {
       { href: "/login", label: f.login },
     ],
   };
+
+  if (lang === "id") {
+    return [
+      product,
+      {
+        title: f.guides,
+        links: [
+          { href: "/id/blog/apa-itu-link-di-bio", label: "Apa itu link di bio" },
+          { href: "/id/blog/cara-menaruh-banyak-link-di-bio-instagram", label: "Banyak link di Instagram" },
+          { href: "/id/blog/cara-membuat-link-whatsapp", label: "Cara membuat link WhatsApp" },
+          { href: "/id/blog", label: "Semua artikel" },
+        ],
+      },
+      {
+        title: f.blog,
+        links: [
+          { href: "/id/blog", label: "Blog Bitlink" },
+          { href: "/blog", label: "Blog in English" },
+          { href: "/es/blog", label: "Blog en español" },
+          { href: "/pt/blog", label: "Blog em português" },
+        ],
+      },
+    ];
+  }
 
   if (lang === "pt") {
     return [

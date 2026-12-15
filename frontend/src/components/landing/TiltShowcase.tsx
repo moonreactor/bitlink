@@ -3,12 +3,11 @@
 import { useState } from "react";
 import { LANDING } from "@/lib/i18n/landing-copy";
 import type { SiteLang } from "@/lib/i18n/site";
-import { EXAMPLES, getExamples, photo, type ExampleProfile } from "./examples";
+import { EXAMPLES, getExamples, localizePhotos, photo, type ExampleProfile } from "./examples";
 import { useScrollProgress } from "./motion";
 import { PhoneFrame, ProfilePreview } from "./ProfilePreview";
 
 const BASE_THEME = EXAMPLES.find((e) => e.id === "photo")!.theme;
-const DOMAIN = EXAMPLES.find((e) => e.id === "photo")!.domain!;
 
 type VariantId = "paper" | "photo" | "midnight" | "blush";
 const VARIANTS: { id: VariantId; swatch: string; theme: ExampleProfile["theme"] }[] = [
@@ -43,9 +42,11 @@ const CHIP_POS = ["left-0 top-[14%]", "right-0 top-[30%]", "left-[2%] bottom-[22
 export function TiltShowcase({ lang = "en" }: { lang?: SiteLang }) {
   const t = LANDING[lang].design;
   const BASE = getExamples(lang).find((e) => e.id === "photo")!;
-  const CHIPS = [...t.chips, DOMAIN].map((text, i) => ({ text, pos: CHIP_POS[i] }));
+  const CHIPS = [...t.chips, BASE.domain!].map((text, i) => ({ text, pos: CHIP_POS[i] }));
   const [ref, p] = useScrollProgress<HTMLDivElement>();
-  const [variant, setVariant] = useState(VARIANTS[1]);
+  const variants = localizePhotos(VARIANTS, lang);
+  const [variantId, setVariantId] = useState<VariantId>("photo");
+  const variant = variants.find((v) => v.id === variantId)!;
   const inv = 1 - p;
 
   return (
@@ -79,11 +80,11 @@ export function TiltShowcase({ lang = "en" }: { lang?: SiteLang }) {
           {t.body}
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          {VARIANTS.map((v) => (
+          {variants.map((v) => (
             <button
               key={v.id}
               type="button"
-              onClick={() => setVariant(v)}
+              onClick={() => setVariantId(v.id)}
               aria-pressed={variant.id === v.id}
               className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-semibold transition ${
                 variant.id === v.id ? "border-ink bg-ink text-white" : "border-meetup-border bg-white text-ink hover:border-ink/40"

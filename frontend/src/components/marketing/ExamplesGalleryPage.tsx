@@ -41,6 +41,16 @@ const COPY: Record<
     seoTitle: "Exemplos: páginas reais do Bitlink | Bitlink",
     seoDescription: "Galeria de perfis verificados do Bitlink que consentiram em aparecer no nosso site.",
   },
+  id: {
+    crumb: "Contoh",
+    title: "Halaman Bitlink sungguhan",
+    lead: "Profil terverifikasi yang memberi izin untuk ditampilkan. Nama, foto, dan link ke halamannya — tidak lebih.",
+    empty: "Belum ada profil yang setuju ditampilkan di sini. Saat akun terverifikasi menjawab ya di email persetujuan, akun itu masuk ke galeri ini.",
+    note: "Hanya profil dengan persetujuan showcase yang ditampilkan. Yang menolak atau tidak menjawab tidak pernah dicantumkan.",
+    open: "Buka halaman",
+    seoTitle: "Contoh: halaman Bitlink sungguhan | Bitlink",
+    seoDescription: "Galeri profil Bitlink terverifikasi yang setuju ditampilkan di situs kami.",
+  },
 };
 
 function Card({ item, openLabel }: { item: PublicDirectoryItem; openLabel: string }) {

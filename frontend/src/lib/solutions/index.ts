@@ -200,6 +200,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "QR code editável"
         }
       ]
+    },
+    id: {
+      "slug": "restoran",
+      "nav": "Restoran",
+      "title": "Menu QR dan halaman link untuk restoran, gratis | Bitlink",
+      "description": "Halaman gratis untuk restoran kamu: menu, reservasi, pesan antar, dan WhatsApp di balik kode QR yang bisa diubah. Dengan statistik, tanpa paket berbayar.",
+      "h1": "Satu QR di meja dan semua yang dibutuhkan pelanggan",
+      "lead": "Satukan menu, reservasi, aplikasi pesan antar (GoFood, GrabFood, ShopeeFood), dan WhatsApp di satu halaman cepat, lalu cetak kode QR yang tujuannya bisa diganti tanpa cetak ulang.",
+      "benefits": [
+        {
+          "title": "Kode QR yang bisa diubah",
+          "text": "Kode mengarah ke link pendek, jadi kamu bisa mengganti menu atau promo kapan saja."
+        },
+        {
+          "title": "Menu, reservasi, dan pesan antar jadi satu",
+          "text": "Atur dalam bagian: makan siang, minuman, reservasi meja, pesan antar, petunjuk arah."
+        },
+        {
+          "title": "Link terjadwal",
+          "text": "Tampilkan menu brunch akhir pekan atau menu Ramadan hanya saat waktunya tepat."
+        },
+        {
+          "title": "Ketahui apa yang dibuka",
+          "text": "Klik per link dan pindaian per hari untuk memahami apa yang dicari pelanggan."
+        }
+      ],
+      "steps": [
+        "Buat halaman kamu dan amankan nama restoran.",
+        "Tambahkan menu (PDF atau situs), reservasi, pesan antar, dan WhatsApp.",
+        "Buat kode QR dan cetak untuk meja dan etalase.",
+        "Pantau klik setiap minggu dan naikkan link yang paling sering dipakai."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah menu QR gratis?",
+          "a": "Ya. Halaman, kode QR, link pendek, dan statistik semuanya gratis, tanpa paket berbayar."
+        },
+        {
+          "q": "Bisakah saya mengganti menu tanpa mencetak ulang QR?",
+          "a": "Bisa, kalau QR mengarah ke link pendek atau ke halaman kamu: kamu mengubah tujuannya dan kode yang sudah dicetak tetap berfungsi."
+        },
+        {
+          "q": "Apakah Bitlink menerima pesanan atau pembayaran?",
+          "a": "Tidak. Bitlink mengarahkan ke alat reservasi, pesan antar, dan pembayaran milikmu; Bitlink tidak memproses pembayaran."
+        }
+      ],
+      "guides": []
     }
   },
   musicians: {
@@ -370,6 +417,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "Link na bio para músicos"
         }
       ]
+    },
+    id: {
+      "slug": "musisi",
+      "nav": "Musisi",
+      "title": "Link di bio untuk musisi dengan smart link musik, gratis | Bitlink",
+      "description": "Satu halaman untuk rilisan kamu: Spotify, Apple Music, YouTube Music, dan Deezer dalam satu kartu, dengan cuplikan 30 detik dan klik per platform. Gratis.",
+      "h1": "Rilis sekali dan biarkan setiap penggemar memilih platformnya",
+      "lead": "Link di bio yang dirancang untuk rilisan: kartu musik, video YouTube dan Spotify, tiket, merchandise, dan tip dalam satu halaman.",
+      "benefits": [
+        {
+          "title": "Kartu rilisan",
+          "text": "Satu kartu dengan Spotify, Apple Music, YouTube Music, dan Deezer, plus cuplikan 30 detik."
+        },
+        {
+          "title": "Klik per platform",
+          "text": "Lihat ke mana pendengar kamu benar-benar pergi."
+        },
+        {
+          "title": "Penggemar yang bisa kamu hubungi",
+          "text": "Kumpulkan email atau nomor telepon lewat halaman kamu."
+        },
+        {
+          "title": "Tiket, merchandise, dan tip",
+          "text": "Kartu produk dengan checkout milikmu tanpa komisi, plus tombol tip."
+        }
+      ],
+      "steps": [
+        "Buat halaman dengan nama panggung kamu.",
+        "Tambahkan kartu lagu atau album terbaru.",
+        "Masukkan jadwal manggung, merchandise, dan video.",
+        "Pasang link-nya di bio Instagram, TikTok, dan YouTube."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah smart link musik gratis?",
+          "a": "Ya, lengkap dengan cuplikan dan klik per platform. Tidak ada paket berbayar."
+        },
+        {
+          "q": "Bisakah saya menjadwalkan rilisan?",
+          "a": "Kamu bisa menjadwalkan link agar muncul tepat di hari rilis."
+        },
+        {
+          "q": "Apakah kalian mengambil bagian dari merchandise atau tip?",
+          "a": "Tidak. Penggemar membayar di platform milikmu sendiri."
+        }
+      ],
+      "guides": [{"slug": "cara-memasang-link-di-bio-tiktok", "label": "Cara memasang link di bio TikTok"}]
     }
   },
   shops: {
@@ -540,6 +634,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "Métricas do link na bio"
         }
       ]
+    },
+    id: {
+      "slug": "toko-online",
+      "nav": "Toko online",
+      "title": "Link di bio untuk jualan di Instagram, gratis | Bitlink",
+      "description": "Tampilkan produk dengan harga dan link pembayaran atau link Shopee dan Tokopedia kamu di bio Instagram atau TikTok. Komisi 0%, dengan UTM dan Meta Pixel.",
+      "h1": "Jualan lewat bio tanpa harus bikin toko online",
+      "lead": "Kartu produk dengan foto, harga, dan link pembelian kamu (Shopee, Tokopedia, link pembayaran, WhatsApp…), di satu halaman yang dibuka pengikut dari Instagram atau TikTok.",
+      "benefits": [
+        {
+          "title": "Kartu produk",
+          "text": "Foto, harga, dan tombol menuju checkout kamu."
+        },
+        {
+          "title": "Komisi 0%",
+          "text": "Bitlink tidak memproses pembayaran dan tidak mengambil bagian."
+        },
+        {
+          "title": "Ukur kampanye kamu",
+          "text": "Link pendek dengan UTM, Meta Pixel, dan Google Analytics."
+        },
+        {
+          "title": "Bangun daftar pelanggan",
+          "text": "Kumpulkan email atau nomor WhatsApp calon pembeli."
+        }
+      ],
+      "steps": [
+        "Buat halaman kamu.",
+        "Tambahkan produk dengan link pembelian atau pembayarannya.",
+        "Sertakan WhatsApp untuk pertanyaan.",
+        "Sebarkan satu link pendek per kampanye dan bandingkan hasilnya."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah saya perlu toko online?",
+          "a": "Tidak. Cukup link pembelian atau pembayaran; Bitlink menampilkan produk dan mengarahkan pembeli ke sana."
+        },
+        {
+          "q": "Apakah ada komisi per penjualan?",
+          "a": "Bitlink mengenakan 0%. Marketplace atau metode pembayaran kamu mungkin punya biaya sendiri."
+        },
+        {
+          "q": "Apakah Bitlink mengatur stok atau ongkir?",
+          "a": "Tidak. Untuk itu gunakan marketplace atau platform e-commerce dan pasang link-nya."
+        }
+      ],
+      "guides": [{"slug": "jualan-di-instagram-tanpa-toko-online", "label": "Jualan di Instagram tanpa toko online"}, {"slug": "cara-membuat-link-whatsapp", "label": "Cara membuat link WhatsApp"}]
     }
   },
   creators: {
@@ -722,6 +863,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "Conectar domínio próprio"
         }
       ]
+    },
+    id: {
+      "slug": "kreator",
+      "nav": "Kreator",
+      "title": "Link di bio untuk kreator dengan statistik, gratis | Bitlink",
+      "description": "Satu halaman untuk video, kerja sama brand, dan produk: embed, statistik dengan CSV, link pendek, lencana terverifikasi, dan domain sendiri. Gratis.",
+      "h1": "Semua konten kamu di balik satu link yang kamu kendalikan",
+      "lead": "Untuk kreator YouTube, TikTok, dan Instagram: sematkan video terbaru, rapikan link, dan lihat dari media sosial mana audiens datang.",
+      "benefits": [
+        {
+          "title": "Embed yang bisa diputar",
+          "text": "YouTube dan Spotify diputar langsung di halaman kamu."
+        },
+        {
+          "title": "Statistik yang bisa diekspor",
+          "text": "Sumber, negara, dan klik per link, dengan CSV untuk laporan ke brand."
+        },
+        {
+          "title": "Satu link pendek per kerja sama",
+          "text": "Akhiran kustom dan UTM untuk membuktikan hasil setiap kampanye."
+        },
+        {
+          "title": "Terverifikasi dan dengan domain sendiri",
+          "text": "Ajukan verifikasi gratis dan hubungkan domain milikmu."
+        }
+      ],
+      "steps": [
+        "Amankan nama pengguna yang sama dengan media sosialmu.",
+        "Tambahkan konten terbaru dan atur dalam bagian.",
+        "Buat link pendek untuk setiap sponsor.",
+        "Pantau statistik dan lampirkan di laporan."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah gratis untuk kreator?",
+          "a": "Ya, semua fitur, tanpa paket berbayar."
+        },
+        {
+          "q": "Bisakah saya menunjukkan hasil ke brand?",
+          "a": "Ekspor statistik ke CSV dan bagikan klik per link."
+        },
+        {
+          "q": "Bisakah saya memakai domain sendiri?",
+          "a": "Bisa, untuk halaman profil kamu, tanpa biaya dari Bitlink."
+        }
+      ],
+      "guides": [{"slug": "apa-itu-link-di-bio", "label": "Apa itu link di bio"}, {"slug": "cara-menaruh-banyak-link-di-bio-instagram", "label": "Banyak link di bio Instagram"}]
     }
   },
   whatsapp: {
@@ -916,6 +1104,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "Medir cliques do WhatsApp"
         }
       ]
+    },
+    id: {
+      "slug": "whatsapp",
+      "nav": "WhatsApp",
+      "title": "Bitlink untuk WhatsApp: satu link untuk grup, status, dan Business | Bitlink",
+      "description": "Pasang Bitlink di profil WhatsApp Business, sematkan di grup, dan lihat berapa orang yang membukanya. Gratis, tanpa paket berbayar.",
+      "h1": "Satu link untuk semua yang kamu bagikan di WhatsApp",
+      "lead": "Satukan katalog, formulir, peta, dan media sosial di satu halaman, bagikan di grup dan chat, lalu lihat mana yang dibuka.",
+      "benefits": [
+        {
+          "title": "Satu link, bukan sepuluh",
+          "text": "Kumpulkan link kamu di satu halaman dan bagikan satu alamat saja."
+        },
+        {
+          "title": "Sematkan di grup",
+          "text": "WhatsApp memungkinkan menyematkan hingga empat pesan di satu chat, selama 24 jam, 7 hari, atau selamanya."
+        },
+        {
+          "title": "Profil bisnis",
+          "text": "Pakai Bitlink kamu sebagai situs web di profil WhatsApp Business agar orang bisa menemukan semua media sosialmu."
+        },
+        {
+          "title": "Ketahui asal klik",
+          "text": "Tambahkan ?src=whatsapp atau pakai tombol WhatsApp di dasbor, dan statistik kamu akan menampilkan “whatsapp”."
+        }
+      ],
+      "steps": [
+        "Buat halaman Bitlink kamu dan tambahkan link.",
+        "Salin link dengan tombol WhatsApp di dasbor, atau tambahkan ?src=whatsapp sendiri.",
+        "Tempel di profil WhatsApp Business atau kirim ke grup lalu sematkan.",
+        "Pantau klik di statistik."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah Bitlink terhubung dengan WhatsApp?",
+          "a": "Tidak. Bitlink tidak berafiliasi dengan WhatsApp maupun Meta. Kamu menyalin link-nya dan menempelkannya di WhatsApp."
+        },
+        {
+          "q": "Bisakah saya menyematkan link di grup?",
+          "a": "Bisa, kalau kamu punya izin. Admin dapat mengizinkan anggota menyematkan pesan di pengaturan grup, menurut pusat bantuan WhatsApp."
+        },
+        {
+          "q": "Kenapa klik dari WhatsApp muncul sebagai langsung?",
+          "a": "WhatsApp tidak mengirim informasi sumber. Tandai link dengan ?src=whatsapp dan Bitlink akan mengenali kunjungan itu sebagai “whatsapp”."
+        }
+      ],
+      "guides": [{"slug": "cara-membuat-link-whatsapp", "label": "Cara membuat link WhatsApp"}]
     }
   },
   events: {
@@ -1086,6 +1321,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "Links curtos com UTM e regras"
         }
       ]
+    },
+    id: {
+      "slug": "acara",
+      "nav": "Acara dan tiket",
+      "title": "Link di bio dan kode QR untuk acara dan tiket, gratis | Bitlink",
+      "description": "Satu halaman untuk acara kamu: tiket, jadwal, peta, dan WhatsApp, plus kode QR yang bisa diubah untuk poster. Gratis, dengan statistik pindaian dan klik.",
+      "h1": "Satu link dan satu QR untuk seluruh acara kamu",
+      "lead": "Satukan tiket, jadwal, lokasi, dan kontak di satu halaman, lalu cetak kode QR yang tujuannya bisa diganti kalau ada perubahan.",
+      "benefits": [
+        {
+          "title": "Tiket di checkout milikmu",
+          "text": "Kartu produk mengarah ke platform penjualan tiket yang sudah kamu pakai; Bitlink tidak mengambil komisi."
+        },
+        {
+          "title": "Poster yang tidak kedaluwarsa",
+          "text": "QR mengarah ke link pendek, jadi tujuannya bisa diubah setelah dicetak."
+        },
+        {
+          "title": "Link yang muncul tepat waktu",
+          "text": "Jadwalkan link untuk hari penjualan dibuka, atau sembunyikan setelah acara selesai."
+        },
+        {
+          "title": "Ketahui apa yang berhasil",
+          "text": "Klik dan sumber per link menunjukkan apakah poster, Instagram, atau WhatsApp yang paling banyak menjual."
+        }
+      ],
+      "steps": [
+        "Buat halaman kamu dan tambahkan tiket, jadwal, peta, dan kontak.",
+        "Buat satu link pendek per kanal: poster, Instagram, WhatsApp, brosur.",
+        "Unduh QR dalam format SVG untuk dicetak.",
+        "Pantau statistik dan ubah tujuan jika rencana berubah."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah Bitlink menjual tiket?",
+          "a": "Tidak. Bitlink mengarahkan ke platform tempat kamu menjual; Bitlink tidak memproses pembayaran."
+        },
+        {
+          "q": "Bisakah QR diubah setelah dicetak?",
+          "a": "Bisa, kalau QR mengarah ke link pendek atau halaman Bitlink: kamu mengganti tujuannya dan kode yang dicetak tetap berfungsi."
+        },
+        {
+          "q": "Bisakah saya menyembunyikan link setelah acara?",
+          "a": "Kamu bisa menjadwalkan kapan link muncul dan menghilang."
+        }
+      ],
+      "guides": []
     }
   },
   print: {
@@ -1256,11 +1538,58 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           label: "Ver quantos cliques tem um link curto"
         }
       ]
+    },
+    id: {
+      "slug": "cetak",
+      "nav": "Cetak dan kemasan",
+      "title": "Kode QR dan link pendek untuk brosur, poster, dan kemasan | Bitlink",
+      "description": "Cetak kode QR yang bisa diubah di brosur, poster, menu, atau kemasan dan lihat berapa orang yang memindainya. SVG untuk percetakan, gratis dan tanpa paket berbayar.",
+      "h1": "Cetak sekali, perbarui kapan pun perlu",
+      "lead": "Hubungkan kertas ke layar: QR yang mengarah ke link pendek yang bisa kamu ubah, dengan statistik pindaian, negara, dan perangkat.",
+      "benefits": [
+        {
+          "title": "SVG untuk percetakan",
+          "text": "Unduh kode dalam SVG agar tetap tajam di ukuran berapa pun."
+        },
+        {
+          "title": "Ubah setelah dicetak",
+          "text": "Edit tujuan link pendek dan semua kode yang sudah dicetak ikut berubah."
+        },
+        {
+          "title": "Satu link berbeda per materi",
+          "text": "Satu link pendek per brosur, poster, atau kemasan menunjukkan mana yang berhasil."
+        },
+        {
+          "title": "Aturan per perangkat atau negara",
+          "text": "Arahkan ponsel ke toko aplikasi dan komputer ke situs web, atau arahkan per negara."
+        }
+      ],
+      "steps": [
+        "Buat link pendek dengan nama yang mengenali materinya, misalnya brosur-maret.",
+        "Buka kode QR, pilih warna dengan kontras yang baik, lalu unduh SVG.",
+        "Uji hasil cetak percobaan dengan dua ponsel sebelum cetak penuh.",
+        "Lihat statistik dan ubah tujuan saat kampanye selesai."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah kode QR yang dicetak bisa kedaluwarsa?",
+          "a": "Tidak karena paket: Bitlink tidak punya paket berbayar. Kode berfungsi selama link pendeknya ada."
+        },
+        {
+          "q": "Seberapa besar ukuran QR?",
+          "a": "Cukup besar agar mudah dipindai dari jarak biasa. Uji cetak percobaan sebelum mencetak semuanya."
+        },
+        {
+          "q": "Bisakah saya tahu brosur mana yang dipindai?",
+          "a": "Buat satu link pendek per brosur atau lokasi dan bandingkan kliknya."
+        }
+      ],
+      "guides": []
     }
   }
 };
 
-const BASE: Record<SiteLang, string> = { en: "/solutions", es: "/es/soluciones", pt: "/pt/solucoes" };
+const BASE: Record<SiteLang, string> = { en: "/solutions", es: "/es/soluciones", pt: "/pt/solucoes", id: "/id/solusi" };
 
 export function solutionPath(id: SolutionId, lang: SiteLang): string {
   return `${BASE[lang]}/${SOLUTIONS[id][lang].slug}`;

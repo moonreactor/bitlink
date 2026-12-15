@@ -23,6 +23,16 @@ export function LandingNav({
     ...(hasBlog(lang) ? [{ href: lang === "en" ? "/blog" : `/${lang}/blog`, label: t.blog }] : []),
   ];
   const [scrolled, setScrolled] = useState(false);
+
+  // The root layout is shared by every language, so <html lang> starts as "en";
+  // align it with the page language for screen readers, translators and crawlers that render JS.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.lang = LANG_LABEL[lang].html;
+    return () => {
+      root.lang = "en";
+    };
+  }, [lang]);
   const [open, setOpen] = useState(false);
 
   // Remember the language of the page the visitor is on, so auto-detection and auth pages follow it.
@@ -57,7 +67,7 @@ export function LandingNav({
       >
         <BitlinkLogo height={30} priority href={homePath(lang)} />
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {LINKS.map((link) => (
             <a
               key={link.href}
@@ -69,7 +79,7 @@ export function LandingNav({
           ))}
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <Link
             href="/login"
             className="rounded-full px-4 py-2 text-sm font-semibold text-ink transition hover:bg-mist"
@@ -77,12 +87,12 @@ export function LandingNav({
             {t.login}
           </Link>
           <LanguageSwitcher lang={lang} label={t.language} alternates={alternates} />
-          <Link href="/register" className="mu-btn-primary">
+          <Link href="/register" className="mu-btn-primary whitespace-nowrap">
             {t.cta}
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <Link href="/register" className="mu-btn-primary px-4 py-2 text-xs">
             {t.ctaShort}
           </Link>
@@ -116,7 +126,7 @@ export function LandingNav({
       </nav>
 
       {open && (
-        <div className="fixed inset-0 z-40 bg-ink/30 md:hidden" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-40 bg-ink/30 lg:hidden" onClick={() => setOpen(false)}>
           <div
             className="absolute inset-x-3 top-[4.5rem] rounded-meetup-lg bg-white p-5 shadow-meetup-lg"
             onClick={(e) => e.stopPropagation()}

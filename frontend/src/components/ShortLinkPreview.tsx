@@ -58,6 +58,15 @@ const COPY: Record<
     continueTo: (h) => `Continuar para ${h}`,
     note: "Adicione um + ao final de qualquer link curto do Bitlink para ver para onde ele leva antes de abrir.",
   },
+  id: {
+    heading: "Pratinjau link",
+    sharedBy: "Dibagikan oleh",
+    anonymous: "Dibuat tanpa akun",
+    created: (d) => `Dibuat pada ${d}`,
+    goesTo: "Link ini mengarah ke",
+    continueTo: (h) => `Lanjut ke ${h}`,
+    note: "Tambahkan + di akhir link pendek Bitlink mana pun untuk melihat tujuannya sebelum membukanya.",
+  },
 };
 
 /** `bitlink.click/{code}+`: where a short link goes and who shared it, before opening it. */

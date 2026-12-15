@@ -59,6 +59,19 @@ const COPY: Record<
       "Crie um link curto grátis no Bitlink e o QR continua funcionando mesmo que você mude o destino. Você também vê quantas pessoas escaneiam.",
     inviteCta: "Criar minha conta grátis",
   },
+  id: {
+    url: "Alamat web",
+    fg: "Warna QR",
+    bg: "Latar",
+    make: "Buat kode QR",
+    busy: "Membuat…",
+    error: "Kode tidak bisa dibuat. Periksa alamatnya lalu coba lagi.",
+    alt: "Kode QR kamu",
+    inviteTitle: "Mau kode QR yang bisa diubah nanti?",
+    inviteText:
+      "Buat link pendek gratis di Bitlink dan QR tetap berfungsi meski kamu mengganti tujuannya. Kamu juga bisa melihat berapa orang yang memindainya.",
+    inviteCta: "Buat akun gratis saya",
+  },
 };
 
 export function QrGenerator({ lang }: { lang: SiteLang }) {

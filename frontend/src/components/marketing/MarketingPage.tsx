@@ -5,7 +5,8 @@ import { LandingNav } from "@/components/landing/LandingNav";
 import { ProductPreview } from "@/components/marketing/ProductPreview";
 import { SiteFooter } from "@/components/SiteFooter";
 import { articlePath } from "@/lib/content";
-import { LANG_LABEL, linkInBioPath, type SiteLang } from "@/lib/i18n/site";
+import type { Lang } from "@/lib/content/types";
+import { hasBlog, LANG_LABEL, linkInBioPath, type SiteLang } from "@/lib/i18n/site";
 import { breadcrumbLd, faqLd, howToLd, JsonLd, softwareLd, webApplicationLd } from "@/lib/jsonld";
 import { siteUrl } from "@/lib/site";
 import type { Solution } from "@/lib/solutions";
@@ -40,6 +41,15 @@ const UI: Record<
     faq: "Perguntas frequentes",
     guides: "Guias",
     bio: "Todos os recursos do link na bio",
+  },
+  id: {
+    cta: "Buat halaman saya",
+    note: "Gratis selamanya. Tanpa paket berbayar, tanpa kartu.",
+    steps: "Cara kerjanya",
+    examples: "Contoh nyata",
+    faq: "Pertanyaan yang sering diajukan",
+    guides: "Panduan",
+    bio: "Semua fitur link di bio",
   },
 };
 
@@ -177,9 +187,9 @@ export function MarketingPage({
           <nav aria-label={t.guides} className="mt-14">
             <h2 className="font-display text-xl font-bold">{t.guides}</h2>
             <ul className="mt-3 space-y-2">
-              {s.guides.map((g) => (
+              {(hasBlog(lang) ? s.guides : []).map((g) => (
                 <li key={g.slug}>
-                  <Link href={articlePath(lang, g.slug)} className="font-medium underline underline-offset-4">
+                  <Link href={articlePath(lang as Lang, g.slug)} className="font-medium underline underline-offset-4">
                     {g.label}
                   </Link>
                 </li>

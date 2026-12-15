@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import {
   articlePath,
   blogBase,
-  CATEGORIES,
+  getActiveCategories,
   categoryPath,
   getArticle,
   getArticles,
@@ -141,7 +141,7 @@ function categoryPaths(id: CategoryId): Partial<Record<Lang, string>> {
 }
 
 export function categoryParams(lang: Lang) {
-  return CATEGORIES[lang].map((c) => ({ category: c.slug }));
+  return getActiveCategories(lang).map((c) => ({ category: c.slug }));
 }
 
 export function categoryMetadata(lang: Lang, slug: string): Metadata {

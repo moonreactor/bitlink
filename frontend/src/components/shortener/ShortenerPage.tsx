@@ -170,6 +170,59 @@ const TEXT = {
       },
     ],
   },
+  id: {
+    path: "/pemendek-link",
+    h1: "Pemendek link gratis",
+    lead: "Pendekkan link apa pun dengan satu klik. Tanpa daftar dan tanpa batas. Buat akun gratis untuk melihat klik per hari, negara, perangkat, dan sumber, serta menyimpan link kamu selamanya.",
+    points: [
+      "Link pendek tanpa batas, gratis selamanya",
+      "Link dari akun gratis tidak pernah kedaluwarsa; link tanpa akun disimpan selama 60 hari",
+      "Dengan akun kamu mendapat statistik klik, UTM, aturan per perangkat/negara, dan kode QR",
+    ],
+    stepsTitle: "Cara memendekkan link",
+    steps: [
+      "Tempel URL panjang kamu di kotak di atas.",
+      "Ketuk Pendekkan: link pendek bitlink.click kamu langsung siap.",
+      "Salin dan bagikan, atau buat akun gratis untuk mengubah akhiran link dan melihat kliknya.",
+    ],
+    guidesTitle: "Alat lainnya",
+    guides: [
+      { href: "/id/cek-link-pendek", label: "Cek ke mana link pendek mengarah" },
+      { href: "/id/generator-kode-qr", label: "Buat kode QR untuk link kamu" },
+      { href: "/id/generator-utm", label: "Tambahkan parameter UTM ke link" },
+    ],
+    faqTitle: "Pertanyaan yang sering diajukan",
+    faqs: [
+      {
+        q: "Apakah pemendek link Bitlink gratis?",
+        a: "Ya. Ini pemendek link gratis: kamu bisa memendekkan link sebanyak apa pun, tanpa akun dan tanpa batas.",
+      },
+      {
+        q: "Apakah ini Bitly? Apakah Bitly gratis?",
+        a: "Bukan: Bitlink adalah pemendek link independen, bukan Bitly. Bitly punya paket gratis yang dibatasi 5 link pendek, 2 kode QR, dan 3 link kustom per bulan (menurut halaman harganya, November 2026). Bitlink tidak punya kuota bulanan.",
+      },
+      {
+        q: "Bisakah link pendeknya dikustomisasi?",
+        a: "Bisa. Dengan akun gratis kamu memilih akhiran setiap link (2 sampai 40 karakter), seperti bitlink.click/promo, dan bisa mengubah tujuannya nanti. Link kustom tidak punya batas bulanan.",
+      },
+      {
+        q: "Apakah perlu akun untuk memendekkan link?",
+        a: "Tidak. Tempel URL kamu dan langsung dapat link pendek. Akun hanya diperlukan kalau kamu ingin melihat berapa orang yang mengklik.",
+      },
+      {
+        q: "Bisakah saya melacak klik link pendek?",
+        a: "Bisa. Buat akun gratis dan link yang kamu pendekkan di perangkat ini akan ditambahkan ke akunmu, dengan klik tercatat sejak hari pertama. Untuk setiap link kamu bisa melihat klik per hari, negara, perangkat, dan sumber.",
+      },
+      {
+        q: "Apakah link pendek bisa kedaluwarsa?",
+        a: "Link yang dibuat dengan akun gratis tidak pernah kedaluwarsa: tetap aktif sampai kamu menonaktifkan atau menghapusnya. Link yang dibuat tanpa akun dihapus setelah 60 hari, kecuali kamu membuat akun dan mengklaimnya sebelum itu.",
+      },
+      {
+        q: "Apakah aman? Apakah link berbahaya diblokir?",
+        a: "Tujuan link diperiksa dengan Google Safe Browsing, dan link phishing atau malware ditolak.",
+      },
+    ],
+  },
 } as const;
 
 export function ShortenerPage({ lang }: { lang: SiteLang }) {

@@ -1,11 +1,12 @@
 import type { Lang } from "./types";
 
-export const LANGS: Lang[] = ["en", "es", "pt"];
+export const LANGS: Lang[] = ["en", "es", "pt", "id"];
 
 export const LOCALE: Record<Lang, { og: string; date: string; hreflang: string }> = {
   en: { og: "en_US", date: "en-US", hreflang: "en" },
   es: { og: "es_419", date: "es-AR", hreflang: "es" },
   pt: { og: "pt_BR", date: "pt-BR", hreflang: "pt-BR" },
+  id: { og: "id_ID", date: "id-ID", hreflang: "id" },
 };
 
 /** Label of the “read this in …” link pointing at each language. */
@@ -13,6 +14,7 @@ export const READ_IN: Record<Lang, string> = {
   en: "Read in English",
   es: "Leer en español",
   pt: "Ler em português",
+  id: "Baca dalam bahasa Indonesia",
 };
 
 /** hreflang map (incl. x-default → English) for a page that exists in several languages. */
@@ -36,7 +38,8 @@ export function articlePath(lang: Lang, slug: string): string {
 }
 
 export function categoryPath(lang: Lang, slug: string): string {
-  return `${blogBase(lang)}/${lang === "en" ? "category" : "categoria"}/${slug}`;
+  const segment = { en: "category", es: "categoria", pt: "categoria", id: "kategori" }[lang];
+  return `${blogBase(lang)}/${segment}/${slug}`;
 }
 
 export function rssPath(lang: Lang): string {
@@ -139,6 +142,38 @@ export const UI = {
     latestTitle: "Guias para conseguir mais cliques.",
     latestAll: "Ver todos os guias →",
     rssDescription: "Novidades do Bitlink e guias sobre link na bio, links curtos, QR code, UTMs e análise de dados.",
+  },
+  id: {
+    blog: "Blog",
+    blogName: "Blog Bitlink",
+    all: "Semua",
+    categoriesNav: "Kategori blog",
+    categoryEyebrow: "Blog · Kategori",
+    indexEyebrow: "Blog",
+    indexTitle: "Panduan, kabar, dan ide untuk link di bio kamu.",
+    indexIntro:
+      "Semua yang kamu butuhkan agar link di bio, link pendek, dan kode QR kamu mendapat lebih banyak klik — dijelaskan langkah demi langkah.",
+    metaTitle: "Blog Bitlink: panduan link di bio, link pendek, dan kode QR",
+    metaDescription:
+      "Kabar Bitlink dan panduan praktis untuk link di bio kamu: Instagram, TikTok, WhatsApp, UTM, kode QR, jualan online, dan statistik.",
+    minRead: "menit baca",
+    author: "Tim Bitlink",
+    updated: "Diperbarui",
+    quickAnswer: "Jawaban singkat",
+    inThisArticle: "Di artikel ini",
+    faq: "Pertanyaan yang sering diajukan",
+    relatedLandings: "Alat dan fitur terkait",
+    keepReading: "Baca juga",
+    sideCtaTitle: "Link di bio kamu, gratis selamanya.",
+    sideCtaText: "Link tanpa batas, link pendek, kode QR, dan statistik.",
+    ctaTitle: "Buat Bitlink kamu gratis",
+    ctaText: "Link di bio, link pendek, kode QR, dan statistik. Tanpa paket berbayar, tanpa kartu.",
+    ctaLabel: "Buat Bitlink saya",
+    callout: { tip: "Tips", note: "Perlu diketahui", warn: "Perhatian" },
+    latestEyebrow: "Blog",
+    latestTitle: "Panduan untuk mendapat lebih banyak klik.",
+    latestAll: "Lihat semua panduan →",
+    rssDescription: "Kabar Bitlink dan panduan tentang link di bio, link pendek, kode QR, UTM, dan analitik.",
   },
 } as const;
 

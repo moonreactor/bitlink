@@ -165,6 +165,53 @@ export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
           label: "QR estático ou editável"
         }
       ]
+    },
+    id: {
+      "slug": "generator-kode-qr",
+      "nav": "Generator kode QR",
+      "title": "Generator kode QR gratis: PNG dan SVG, tanpa daftar | Bitlink",
+      "description": "Buat kode QR untuk alamat apa pun, pilih warnanya, dan unduh dalam PNG atau SVG. Gratis, tanpa akun, dan tanpa menyimpan apa pun.",
+      "h1": "Generator kode QR gratis",
+      "lead": "Tempel alamat, pilih warna, lalu unduh. Tidak perlu akun.",
+      "benefits": [
+        {
+          "title": "Tanpa daftar",
+          "text": "Buat dan unduh langsung."
+        },
+        {
+          "title": "Siap cetak",
+          "text": "SVG bisa diperbesar tanpa kehilangan kualitas."
+        },
+        {
+          "title": "Kode statis",
+          "text": "Alamat tersimpan di dalam kode, tanpa bergantung pada link pendek."
+        },
+        {
+          "title": "Mau bisa diubah nanti?",
+          "text": "Buat link pendek di akun gratis dan pakai kode QR-nya."
+        }
+      ],
+      "steps": [
+        "Tempel alamat lengkap, diawali https://.",
+        "Pilih warna dengan kontras yang baik.",
+        "Unduh dalam PNG atau SVG.",
+        "Uji dengan ponsel sebelum mencetak."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah kode QR ini bisa kedaluwarsa?",
+          "a": "Tidak. Kode statis berisi alamatnya, jadi tetap berfungsi selama halamannya ada."
+        },
+        {
+          "q": "Bisakah tujuannya diubah nanti?",
+          "a": "Tidak untuk kode statis. Untuk kode yang bisa diubah, pakai link pendek dari akun gratis."
+        },
+        {
+          "q": "Apakah alamat saya disimpan?",
+          "a": "Generator hanya membuat gambar dan tidak menyimpan link atau catatan apa pun di akun mana pun."
+        }
+      ],
+      "guides": []
     }
   },
   utm: {
@@ -311,13 +358,56 @@ export const TOOLS: Record<ToolId, Record<SiteLang, Solution>> = {
           label: "O que são parâmetros UTM"
         }
       ]
+    },
+    id: {
+      "slug": "generator-utm",
+      "nav": "Generator UTM",
+      "title": "Generator UTM gratis untuk kampanye kamu | Bitlink",
+      "description": "Susun URL kampanye dengan utm_source, utm_medium, dan utm_campaign. Gratis, berjalan di browser, tanpa akun.",
+      "h1": "Generator UTM gratis",
+      "lead": "Isi kolomnya lalu salin URL yang sudah ditandai. Semuanya terjadi di browser kamu.",
+      "benefits": [
+        {
+          "title": "Penamaan konsisten",
+          "text": "Huruf kecil dan garis bawah membuat laporan tetap rapi."
+        },
+        {
+          "title": "Privat",
+          "text": "Tidak ada yang kamu ketik dikirim ke kami."
+        },
+        {
+          "title": "URL kamu tetap utuh",
+          "text": "Parameter dan anchor yang sudah ada tetap dipertahankan."
+        },
+        {
+          "title": "Pendekkan",
+          "text": "Pendekkan hasilnya sebelum dibagikan."
+        }
+      ],
+      "steps": [
+        "Tempel alamat tujuan.",
+        "Tambahkan sumber, media, dan kampanye.",
+        "Salin URL yang dihasilkan.",
+        "Pendekkan dan sebarkan satu per kanal."
+      ],
+      "faqs": [
+        {
+          "q": "Apa itu parameter UTM?",
+          "a": "Penanda di akhir URL yang memberi tahu alat analitik dari mana kunjungan berasal."
+        },
+        {
+          "q": "Kolom mana yang wajib?",
+          "a": "Sumber, media, dan kampanye adalah minimum yang biasa dipakai."
+        }
+      ],
+      "guides": [{"slug": "apa-itu-parameter-utm", "label": "Apa itu parameter UTM"}]
     }
   },
   whatsapp: WHATSAPP_TOOL,
   checker: CHECKER_TOOL
 };
 
-const PREFIX: Record<SiteLang, string> = { en: "", es: "/es", pt: "/pt" };
+const PREFIX: Record<SiteLang, string> = { en: "", es: "/es", pt: "/pt", id: "/id" };
 
 export function toolPath(id: ToolId, lang: SiteLang): string {
   return `${PREFIX[lang]}/${TOOLS[id][lang].slug}`;

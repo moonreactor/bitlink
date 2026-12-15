@@ -9,9 +9,10 @@ const COPY: Record<SiteLang, Record<string, string>> = {
   en: { cc: "Country code", phone: "Phone number", msg: "Message (optional)", msgPh: "Hi! I'd like to know more about…", link: "Your WhatsApp link", copy: "Copy", copied: "Copied", qr: "Download QR", short: "Shorten it to count clicks", bad: "Enter the country code and number with 8 to 15 digits in total.", err: "Could not create the QR code." },
   es: { cc: "Código de país", phone: "Número de teléfono", msg: "Mensaje (opcional)", msgPh: "¡Hola! Quisiera saber más sobre…", link: "Tu link de WhatsApp", copy: "Copiar", copied: "Copiado", qr: "Descargar QR", short: "Acórtalo para contar clics", bad: "Escribe el código de país y el número, con 8 a 15 dígitos en total.", err: "No pudimos crear el QR." },
   pt: { cc: "Código do país", phone: "Número de telefone", msg: "Mensagem (opcional)", msgPh: "Olá! Gostaria de saber mais sobre…", link: "Seu link do WhatsApp", copy: "Copiar", copied: "Copiado", qr: "Baixar QR", short: "Encurte para contar cliques", bad: "Digite o código do país e o número, com 8 a 15 dígitos no total.", err: "Não foi possível criar o QR code." },
+  id: { cc: "Kode negara", phone: "Nomor telepon", msg: "Pesan (opsional)", msgPh: "Halo! Saya mau tanya tentang…", link: "Link WhatsApp kamu", copy: "Salin", copied: "Disalin", qr: "Unduh QR", short: "Pendekkan untuk menghitung klik", bad: "Masukkan kode negara dan nomor, total 8 sampai 15 digit.", err: "Kode QR tidak bisa dibuat." },
 };
 
-const PLACEHOLDER_CC: Record<SiteLang, string> = { en: "1", es: "54", pt: "55" };
+const PLACEHOLDER_CC: Record<SiteLang, string> = { en: "1", es: "54", pt: "55", id: "62" };
 
 /** https://wa.me/<number>?text=<message>, as described in WhatsApp's click-to-chat help page. */
 export function buildWhatsappLink(countryCode: string, phone: string, message: string): string | null {

@@ -151,6 +151,49 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
           label: "QR code editável"
         }
       ]
+    },
+    id: {
+      "slug": "kode-qr",
+      "nav": "Kode QR",
+      "title": "Kode QR dinamis untuk link pendek kamu, gratis | Bitlink",
+      "description": "Ubah link pendek Bitlink mana pun menjadi kode QR yang tujuannya bisa diganti nanti. PNG atau SVG, warna kamu, dan statistik. Gratis.",
+      "h1": "Kode QR yang tetap jalan meski rencana berubah",
+      "lead": "Setiap kode mengarah ke link pendek: kamu bisa mengganti tujuan setelah dicetak dan melihat berapa orang yang memakainya.",
+      "benefits": [
+        {
+          "title": "Tujuan bisa diubah",
+          "text": "Ganti ke mana link pendek mengarah; kode yang dicetak tetap sama."
+        },
+        {
+          "title": "PNG dan SVG",
+          "text": "SVG untuk dicetak di ukuran berapa pun, PNG untuk layar."
+        },
+        {
+          "title": "Warna dan fotomu",
+          "text": "Pilih warna dan pasang foto profil di tengah (PNG)."
+        },
+        {
+          "title": "Statistik",
+          "text": "Klik per hari, negara, perangkat, dan sumber."
+        }
+      ],
+      "steps": [
+        "Buat link pendek di dasbor.",
+        "Buka Kode QR dan pilih link-nya.",
+        "Pilih warna lalu unduh dalam PNG atau SVG.",
+        "Ubah tujuannya kapan pun diperlukan."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah kodenya bisa kedaluwarsa?",
+          "a": "Kode dari link di akun kamu tidak kedaluwarsa karena paket: tidak ada paket berbayar."
+        },
+        {
+          "q": "Apa bedanya dengan generator QR gratis?",
+          "a": "Generator membuat kode statis yang menyimpan alamatnya langsung. Kode dari dasbor melewati link pendek, jadi bisa diubah dan diukur."
+        }
+      ],
+      "guides": []
     }
   },
   analytics: {
@@ -309,6 +352,49 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
           label: "O que são parâmetros UTM"
         }
       ]
+    },
+    id: {
+      "slug": "statistik",
+      "nav": "Statistik",
+      "title": "Statistik gratis untuk link dan bio kamu, dengan CSV | Bitlink",
+      "description": "Lihat kunjungan, klik, negara, perangkat, dan sumber dari halaman dan link pendek kamu. Ekspor ke CSV. Gratis, tanpa paket berbayar.",
+      "h1": "Temukan link mana yang paling banyak diklik",
+      "lead": "Kunjungan dan klik profil kamu, plus detail setiap link pendek.",
+      "benefits": [
+        {
+          "title": "Kunjungan dan klik",
+          "text": "Bandingkan berapa orang yang datang dengan berapa yang mengklik."
+        },
+        {
+          "title": "Dari mana mereka datang",
+          "text": "Sumber, negara, dan perangkat."
+        },
+        {
+          "title": "Per platform musik",
+          "text": "Lihat apakah penggemar memilih Spotify, Apple Music, YouTube Music, atau Deezer."
+        },
+        {
+          "title": "Ekspor CSV",
+          "text": "Bawa data klik dan pelanggan ke spreadsheet."
+        }
+      ],
+      "steps": [
+        "Terbitkan halaman atau buat link pendek.",
+        "Sebarkan link pendek yang berbeda untuk setiap kanal.",
+        "Buka dasbor dan pilih periodenya.",
+        "Naikkan link terbaik dan ekspor laporannya."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah statistik lanjutan berbayar?",
+          "a": "Tidak. Bitlink tidak punya paket berbayar."
+        },
+        {
+          "q": "Bisakah saya juga memakai Google Analytics atau Meta Pixel?",
+          "a": "Bisa, keduanya dapat ditambahkan ke halaman kamu."
+        }
+      ],
+      "guides": [{"slug": "apa-itu-parameter-utm", "label": "Apa itu parameter UTM"}]
     }
   },
   "custom-domain": {
@@ -467,6 +553,53 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
           label: "Conectar o domínio passo a passo"
         }
       ]
+    },
+    id: {
+      "slug": "domain-sendiri",
+      "nav": "Domain sendiri",
+      "title": "Link di bio di domain kamu sendiri, gratis | Bitlink",
+      "description": "Terbitkan halaman Bitlink kamu di links.merekkamu.com dengan record TXT dan CNAME. Bitlink tidak memungut biaya untuk ini.",
+      "h1": "Halaman kamu, di domain kamu",
+      "lead": "Pakai subdomain yang sudah kamu miliki agar merekmu tampil di bilah alamat.",
+      "benefits": [
+        {
+          "title": "Merek kamu",
+          "text": "links.merekkamu.com, bukan alamat generik."
+        },
+        {
+          "title": "Verifikasi sederhana",
+          "text": "Record TXT membuktikan kepemilikan dan CNAME mengarahkan subdomain."
+        },
+        {
+          "title": "Tanpa biaya tambahan",
+          "text": "Bitlink tidak memungut biaya; kamu hanya membayar domain di registrar."
+        },
+        {
+          "title": "Tetap milikmu",
+          "text": "Domain tetap milikmu meski kamu pindah alat."
+        }
+      ],
+      "steps": [
+        "Masukkan subdomain di Pengaturan, Domain sendiri.",
+        "Buat record TXT yang ditampilkan.",
+        "Buat CNAME dan aktifkan HTTPS di penyedia DNS atau hosting kamu.",
+        "Klik verifikasi."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah Bitlink memberi saya domain?",
+          "a": "Tidak. Kamu memakai domain yang sudah kamu miliki."
+        },
+        {
+          "q": "Siapa yang mengatur HTTPS?",
+          "a": "Kamu mengaktifkan sertifikat di penyedia DNS atau hosting."
+        },
+        {
+          "q": "Apakah berlaku untuk link pendek?",
+          "a": "Domain sendiri berlaku untuk halaman profil."
+        }
+      ],
+      "guides": []
     }
   },
   "music-smart-link": {
@@ -613,11 +746,54 @@ export const FEATURES: Record<FeatureId, Record<SiteLang, Solution>> = {
           label: "Smart link de música grátis"
         }
       ]
+    },
+    id: {
+      "slug": "smart-link-musik",
+      "nav": "Smart link musik",
+      "title": "Smart link musik dengan cuplikan dan klik per platform | Bitlink",
+      "description": "Satu kartu rilisan dengan Spotify, Apple Music, YouTube Music, dan Deezer, cuplikan 30 detik, dan klik per platform. Gratis.",
+      "h1": "Satu kartu rilisan, semua platform",
+      "lead": "Pasang lagu atau album di halaman kamu dan biarkan setiap penggemar mendengarkan di tempat yang sudah mereka pakai.",
+      "benefits": [
+        {
+          "title": "Empat platform",
+          "text": "Spotify, Apple Music, YouTube Music, dan Deezer."
+        },
+        {
+          "title": "Cuplikan 30 detik",
+          "text": "Penggemar bisa mendengarkan sebelum memilih."
+        },
+        {
+          "title": "Klik per platform",
+          "text": "Lihat layanan mana yang dipakai audiens kamu."
+        },
+        {
+          "title": "Di halaman kamu",
+          "text": "Tiket, merchandise, dan video di samping rilisan."
+        }
+      ],
+      "steps": [
+        "Buat halaman kamu.",
+        "Tambahkan kartu rilisan untuk lagu atau album.",
+        "Periksa link setiap platform.",
+        "Sebarkan halamannya dan pantau kliknya."
+      ],
+      "faqs": [
+        {
+          "q": "Apakah gratis?",
+          "a": "Ya, tanpa paket berbayar."
+        },
+        {
+          "q": "Bisakah dijadwalkan?",
+          "a": "Kamu bisa menjadwalkan link agar muncul tepat di hari rilis."
+        }
+      ],
+      "guides": []
     }
   }
 };
 
-const BASE: Record<SiteLang, string> = { en: "/features", es: "/es/funciones", pt: "/pt/funcionalidades" };
+const BASE: Record<SiteLang, string> = { en: "/features", es: "/es/funciones", pt: "/pt/funcionalidades", id: "/id/fitur" };
 
 export function featurePath(id: FeatureId, lang: SiteLang): string {
   return `${BASE[lang]}/${FEATURES[id][lang].slug}`;

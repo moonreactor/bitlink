@@ -7,6 +7,7 @@ const OTHERS: Record<SiteLang, string> = {
   en: "More features",
   es: "Más funciones",
   pt: "Mais funcionalidades",
+  id: "Fitur lainnya",
 };
 
 export function FeaturePage({ id, lang }: { id: FeatureId; lang: SiteLang }) {

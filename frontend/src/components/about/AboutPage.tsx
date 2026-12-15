@@ -61,7 +61,7 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
       ["Website", "bitlink.click"],
       ["Category", "Link-in-bio tool and URL shortener"],
       ["Price", "Free (no paid plans)"],
-      ["Languages", "English, Spanish, Brazilian Portuguese"],
+      ["Languages", "English, Spanish, Brazilian Portuguese, Indonesian"],
       ["Launched", "November 2026"],
       ["Affiliated with Bitly?", "No"],
     ],
@@ -126,7 +126,7 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
       ["Sitio web", "bitlink.click"],
       ["Categoría", "Link en bio y acortador de links"],
       ["Precio", "Gratis (sin planes pagos)"],
-      ["Idiomas", "Español, inglés y portugués de Brasil"],
+      ["Idiomas", "Español, inglés, portugués de Brasil e indonesio"],
       ["Lanzamiento", "Noviembre de 2026"],
       ["¿Está afiliado a Bitly?", "No"],
     ],
@@ -191,7 +191,7 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
       ["Site", "bitlink.click"],
       ["Categoria", "Link na bio e encurtador de links"],
       ["Preço", "Grátis (sem planos pagos)"],
-      ["Idiomas", "Português do Brasil, espanhol e inglês"],
+      ["Idiomas", "Português do Brasil, espanhol, inglês e indonésio"],
       ["Lançamento", "Novembro de 2026"],
       ["É afiliado ao Bitly?", "Não"],
     ],
@@ -219,6 +219,71 @@ export const ABOUT_COPY: Record<SiteLang, Copy> = {
       },
     ],
     cta: { shortener: "Encurtar um link grátis", signUp: "Crie seu Bitlink", compare: "Bitlink vs Bitly, comparados", compareHref: "/pt/blog/bitlink-vs-bitly" },
+  },
+  id: {
+    title: "Bitlink: link di bio dan pemendek link gratis — apa itu (bukan Bitly)",
+    description:
+      "Bitlink (bitlink.click) adalah link di bio dan pemendek link gratis, dengan statistik, kode QR, dan UTM. Bukan Bitly: “bitlink” adalah nama yang dipakai Bitly untuk link bit.ly.",
+    h1: "Apa itu Bitlink?",
+    definition:
+      "Bitlink adalah halaman link di bio dan pemendek link gratis di bitlink.click. Dengan satu akun kamu mendapat profil di bitlink.click/nama-kamu dan link pendek tanpa batas di bitlink.click/kode, lengkap dengan statistik klik, kode QR, parameter UTM, pengalihan per perangkat dan negara, domain sendiri, dan produk. Tidak ada paket berbayar maupun batas bulanan.",
+    disambiguationTitle: "Bitlink vs “sebuah bitlink” dari Bitly",
+    disambiguation: [
+      "Kata “bitlink” punya dua arti yang berbeda. **Bitlink** (huruf besar, di bitlink.click) adalah produk yang dijelaskan di halaman ini. Sebuah **bitlink** (huruf kecil) adalah nama yang dipakai Bitly untuk setiap link pendek yang dibuat di platformnya, yaitu yang diawali bit.ly/.",
+      "Bitlink adalah produk independen: bukan Bitly, bukan milik Bitly, dan tidak berafiliasi dengan Bitly. Kalau kamu butuh bantuan untuk link bit.ly, kunjungi bitly.com. Kalau kamu mencari alternatif gratis tanpa batas bulanan, kamu sudah di tempat yang tepat.",
+    ],
+    table: {
+      head: ["", "Bitlink (bitlink.click)", "“sebuah bitlink” (Bitly)"],
+      rows: [
+        ["Apa itu", "Produk: link di bio + pemendek link", "Link pendek yang dibuat di Bitly"],
+        ["Alamat", "bitlink.click/nama dan bitlink.click/kode", "bit.ly/kode"],
+        ["Harga", "Gratis, tanpa paket berbayar", "Bitly Free: 5 link per bulan; paket berbayar mulai US$ 10/bulan"],
+        ["Halaman link di bio", "Termasuk", "Produk terpisah"],
+      ],
+    },
+    whatTitle: "Yang bisa kamu lakukan dengan Bitlink",
+    what: [
+      "**Link di bio:** satu halaman berisi semua link, judul, koleksi, video YouTube dan Spotify, tema, font, dan latar belakang kamu.",
+      "**Link pendek:** tanpa batas, dengan akhiran kustom, kolom UTM, tujuan berbeda untuk ponsel dan komputer, serta tujuan per negara.",
+      "**Kode QR:** warna sesukamu dan logo kamu di tengah, unduh dalam PNG dan SVG, tujuan bisa diubah.",
+      "**Statistik:** kunjungan, klik per link, sumber, negara, dan perangkat, dengan ekspor CSV.",
+      "**Jualan:** kartu produk dengan link pembayaran kamu sendiri (Shopee, Tokopedia, PayPal…) dan komisi 0%, plus tombol tip.",
+      "**Pemendek link gratis tanpa daftar:** tempel link dan langsung dapat link pendek.",
+    ],
+    factsTitle: "Bitlink secara singkat",
+    facts: [
+      ["Nama", "Bitlink"],
+      ["Situs", "bitlink.click"],
+      ["Kategori", "Link di bio dan pemendek link"],
+      ["Harga", "Gratis (tanpa paket berbayar)"],
+      ["Bahasa", "Bahasa Indonesia, Inggris, Spanyol, dan Portugis (Brasil)"],
+      ["Diluncurkan", "November 2026"],
+      ["Berafiliasi dengan Bitly?", "Tidak"],
+    ],
+    faqTitle: "Pertanyaan yang sering diajukan",
+    faqs: [
+      {
+        q: "Apakah Bitlink sama dengan Bitly?",
+        a: "Tidak. Bitlink (bitlink.click) adalah link di bio dan pemendek link yang independen. Bitly adalah perusahaan lain; Bitly memakai kata “bitlink” untuk link pendek yang dibuat di bit.ly.",
+      },
+      {
+        q: "Apa itu bitlink?",
+        a: "Di Bitly, bitlink adalah link pendek yang dibuat di bit.ly. Bitlink dengan huruf besar adalah produk lain yang gratis di bitlink.click, yang membuat link pendek di bitlink.click dan halaman link di bio.",
+      },
+      {
+        q: "Apakah Bitlink gratis?",
+        a: "Ya. Semua fitur gratis untuk semua akun dan tidak ada batas bulanan untuk link, kode QR, atau akhiran kustom.",
+      },
+      {
+        q: "Apa situs resmi Bitlink?",
+        a: "bitlink.click. Profil ada di bitlink.click/namapengguna dan link pendek di bitlink.click/kode.",
+      },
+      {
+        q: "Bisakah saya memindahkan link Bitly ke Bitlink?",
+        a: "Kamu bisa membuatnya ulang secara gratis di Bitlink. Link bit.ly kamu tetap mengarah ke tujuan yang sama di Bitly; Bitlink tidak bisa mengedit link yang di-hosting di bit.ly.",
+      },
+    ],
+    cta: { shortener: "Pendekkan link gratis", signUp: "Buat Bitlink kamu", compare: "Perbandingan Bitlink vs Bitly (bahasa Inggris)", compareHref: "/blog/bitlink-vs-bitly" },
   },
 };
 

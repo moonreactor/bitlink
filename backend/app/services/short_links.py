@@ -40,6 +40,8 @@ RESERVED_CODES = {
     "encurtador-de-links",
     "es",
     "forgot-password",
+    "id",
+    "pemendek-link",
     "links",
     "login",
     "me",

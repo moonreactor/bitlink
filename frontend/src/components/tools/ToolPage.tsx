@@ -10,6 +10,7 @@ const OTHERS: Record<SiteLang, [string, string]> = {
   en: ["More free tools", "URL shortener"],
   es: ["Más herramientas gratis", "Acortador de links"],
   pt: ["Mais ferramentas grátis", "Encurtador de links"],
+  id: ["Alat gratis lainnya", "Pemendek link"],
 };
 
 /** Sign-up invite under tools that don't show one after a successful result (QR/UTM do). */
@@ -27,6 +28,10 @@ const AFTER: Partial<Record<ToolId, Record<SiteLang, { title: string; text: stri
       title: "Quer saber quantas pessoas tocam?",
       text: "Encurte o link numa conta grátis, ou coloque todos os seus links numa página Bitlink para o perfil do WhatsApp Business.",
     },
+    id: {
+      title: "Mau tahu berapa orang yang mengekliknya?",
+      text: "Pendekkan link-nya di akun gratis, atau taruh semua link kamu di satu halaman Bitlink untuk profil WhatsApp Business.",
+    },
   },
   checker: {
     en: {
@@ -40,6 +45,10 @@ const AFTER: Partial<Record<ToolId, Record<SiteLang, { title: string; text: stri
     pt: {
       title: "Quer links em que as pessoas possam confiar?",
       text: "Crie seus próprios links curtos e peça grátis o selo de verificado para o seu perfil.",
+    },
+    id: {
+      title: "Mau link yang bisa dipercaya orang?",
+      text: "Buat link pendek kamu sendiri dan ajukan lencana terverifikasi untuk profilmu, gratis.",
     },
   },
 };
