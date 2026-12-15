@@ -582,6 +582,15 @@ export const publicApi = {
     link_id?: string;
     short_code?: string;
   }) => request<void>("/public/reports", { method: "POST", body: JSON.stringify(body) }),
+  shortLinkPreview: (code: string) =>
+    request<{
+      code: string;
+      url: string;
+      host: string;
+      title: string | null;
+      created_at: string;
+      owner: { username: string; display_name: string } | null;
+    }>(`/r/${encodeURIComponent(code)}/preview`),
   qr: async (body: { url: string; fmt: "png" | "svg"; fg: string; bg: string }) => {
     const res = await fetch(`${BROWSER_API}/api/v1/public/qr`, {
       method: "POST",
@@ -605,12 +614,12 @@ export const publicApi = {
     request<PublicProfile>(`/public/${username}`, {
       headers: unlockToken ? { "X-Profile-Unlock": unlockToken } : {},
     }),
-  trackView: (username: string, body?: { referrer?: string; visitor_id?: string }) =>
+  trackView: (username: string, body?: { referrer?: string; visitor_id?: string; source?: string }) =>
     request<void>(`/public/${username}/view`, {
       method: "POST",
       body: JSON.stringify(body || {}),
     }),
-  trackCtaClick: (username: string, body?: { referrer?: string; visitor_id?: string }) =>
+  trackCtaClick: (username: string, body?: { referrer?: string; visitor_id?: string; source?: string }) =>
     request<void>(`/public/${username}/cta-click`, {
       method: "POST",
       body: JSON.stringify(body || {}),
@@ -618,7 +627,7 @@ export const publicApi = {
   click: (
     username: string,
     linkId: string,
-    body?: { referrer?: string; visitor_id?: string; unlock_code?: string; platform?: string },
+    body?: { referrer?: string; visitor_id?: string; unlock_code?: string; platform?: string; source?: string },
   ) =>
     request<{ url: string }>(`/public/${username}/links/${linkId}/click`, {
       method: "POST",

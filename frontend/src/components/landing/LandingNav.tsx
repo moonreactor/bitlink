@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { BitlinkLogo } from "@/components/BitlinkLogo";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LANDING } from "@/lib/i18n/landing-copy";
-import { aboutPath, hasBlog, homePath, LANG_LABEL, rememberLang, shortenerPath, type SiteLang } from "@/lib/i18n/site";
+import { aboutPath, hasBlog, homePath, LANG_LABEL, rememberLang, resourcesPath, shortenerPath, type SiteLang } from "@/lib/i18n/site";
 
 export function LandingNav({
   lang = "en",
@@ -19,6 +19,7 @@ export function LandingNav({
   const LINKS = [
     { href: shortenerPath(lang), label: t.shorten },
     { href: aboutPath(lang), label: t.about },
+    { href: resourcesPath(lang), label: { en: "Resources", es: "Recursos", pt: "Recursos" }[lang] },
     ...(hasBlog(lang) ? [{ href: lang === "en" ? "/blog" : `/${lang}/blog`, label: t.blog }] : []),
   ];
   const [scrolled, setScrolled] = useState(false);

@@ -1,0 +1,173 @@
+import type { SiteLang } from "@/lib/i18n/site";
+import type { Solution } from "@/lib/solutions";
+
+export const WHATSAPP_TOOL: Record<SiteLang, Solution> = {
+  en: {
+    slug: "whatsapp-link-generator",
+    nav: "WhatsApp link generator",
+    title: "Free WhatsApp Link Generator (wa.me) with message and QR | Bitlink",
+    description: "Create a click-to-chat WhatsApp link with a pre-filled message and a QR code. Free, no account, runs in your browser.",
+    "h1": "Free WhatsApp link generator",
+    lead: "Type the number and a message to get a wa.me link and a QR code that open a chat in one tap.",
+    benefits: [
+      {
+        title: "Click to chat",
+        text: "People tap the link and a chat with your number opens, without saving your contact."
+      },
+      {
+        title: "Message ready",
+        text: "Pre-fill the text so customers send what you need to know."
+      },
+      {
+        title: "QR included",
+        text: "Put it on a flyer, a window or a menu."
+      },
+      {
+        title: "Short and trackable",
+        text: "Shorten it with Bitlink to see how many people tap it."
+      }
+    ],
+    steps: [
+      "Enter the country code and the number, without zeros, spaces or dashes.",
+      "Optionally write the message people will send.",
+      "Copy the link or download the QR code.",
+      "Shorten it with Bitlink if you want to count clicks."
+    ],
+    faqs: [
+      {
+        q: "What does a WhatsApp link look like?",
+        a: "It is https://wa.me/ followed by the full number in international format, for example https://wa.me/1XXXXXXXXXX. A message is added with ?text= and must be URL-encoded. This generator does it for you."
+      },
+      {
+        q: "Do I need a WhatsApp Business account?",
+        a: "No. Click to chat works with any WhatsApp number, according to WhatsApp's help center."
+      },
+      {
+        q: "Is the number stored?",
+        a: "The link is built in your browser. Only the QR image is created on our server from the link, and nothing is saved."
+      }
+    ],
+    guides: [
+      {
+        slug: "create-a-whatsapp-link",
+        label: "How to create a WhatsApp link with a message"
+      },
+      {
+        slug: "track-clicks-from-whatsapp",
+        label: "Track clicks from WhatsApp"
+      }
+    ]
+  },
+  es: {
+    slug: "generador-link-whatsapp",
+    nav: "Generador de link de WhatsApp",
+    title: "Generador de link de WhatsApp (wa.me) gratis con mensaje y QR | Bitlink",
+    description: "Crea un link de WhatsApp con mensaje predefinido y un código QR. Gratis, sin cuenta y en tu navegador.",
+    "h1": "Generador de link de WhatsApp gratis",
+    lead: "Escribe el número y un mensaje para obtener un link wa.me y un QR que abren un chat con un toque.",
+    benefits: [
+      {
+        title: "Chat con un toque",
+        text: "La persona toca el link y se abre un chat con tu número, sin guardar tu contacto."
+      },
+      {
+        title: "Mensaje listo",
+        text: "Predefine el texto para que tus clientes envíen lo que necesitas saber."
+      },
+      {
+        title: "QR incluido",
+        text: "Ponlo en un volante, una vidriera o una carta."
+      },
+      {
+        title: "Corto y medible",
+        text: "Acórtalo con Bitlink para ver cuántas personas lo tocan."
+      }
+    ],
+    steps: [
+      "Escribe el código de país y el número, sin ceros, espacios ni guiones.",
+      "Si quieres, escribe el mensaje que enviarán.",
+      "Copia el link o descarga el QR.",
+      "Acórtalo con Bitlink si quieres contar los clics."
+    ],
+    faqs: [
+      {
+        q: "¿Cómo es un link de WhatsApp?",
+        a: "Es https://wa.me/ seguido del número completo en formato internacional, por ejemplo https://wa.me/1XXXXXXXXXX. El mensaje se agrega con ?text= y debe ir codificado. Este generador lo hace por ti."
+      },
+      {
+        q: "¿Necesito WhatsApp Business?",
+        a: "No. El chat con un clic funciona con cualquier número de WhatsApp, según el centro de ayuda de WhatsApp."
+      },
+      {
+        q: "¿Guardan el número?",
+        a: "El link se arma en tu navegador. Solo la imagen del QR se crea en nuestro servidor a partir del link, y no se guarda nada."
+      }
+    ],
+    guides: [
+      {
+        slug: "como-crear-un-link-de-whatsapp",
+        label: "Cómo crear un link de WhatsApp con mensaje"
+      },
+      {
+        slug: "medir-clics-desde-whatsapp",
+        label: "Medir los clics que llegan desde WhatsApp"
+      }
+    ]
+  },
+  pt: {
+    slug: "gerador-link-whatsapp",
+    nav: "Gerador de link do WhatsApp",
+    title: "Gerador de link do WhatsApp (wa.me) grátis com mensagem e QR | Bitlink",
+    description: "Crie um link do WhatsApp com mensagem pronta e um QR code. Grátis, sem conta e no seu navegador.",
+    "h1": "Gerador de link do WhatsApp grátis",
+    lead: "Digite o número e uma mensagem para obter um link wa.me e um QR code que abrem uma conversa com um toque.",
+    benefits: [
+      {
+        title: "Conversa com um toque",
+        text: "A pessoa toca no link e abre uma conversa com o seu número, sem salvar o contato."
+      },
+      {
+        title: "Mensagem pronta",
+        text: "Deixe o texto preenchido para o cliente enviar o que você precisa saber."
+      },
+      {
+        title: "QR incluído",
+        text: "Coloque em um panfleto, na vitrine ou no cardápio."
+      },
+      {
+        title: "Curto e medível",
+        text: "Encurte com o Bitlink para ver quantas pessoas tocam."
+      }
+    ],
+    steps: [
+      "Digite o código do país e o número, sem zeros, espaços ou traços.",
+      "Se quiser, escreva a mensagem que será enviada.",
+      "Copie o link ou baixe o QR code.",
+      "Encurte com o Bitlink se quiser contar os cliques."
+    ],
+    faqs: [
+      {
+        q: "Como é um link do WhatsApp?",
+        a: "É https://wa.me/ seguido do número completo em formato internacional, por exemplo https://wa.me/1XXXXXXXXXX. A mensagem entra com ?text= e precisa estar codificada. Este gerador faz isso por você."
+      },
+      {
+        q: "Preciso do WhatsApp Business?",
+        a: "Não. O clique para conversar funciona com qualquer número de WhatsApp, segundo a central de ajuda do WhatsApp."
+      },
+      {
+        q: "Vocês guardam o número?",
+        a: "O link é montado no seu navegador. Só a imagem do QR é criada no nosso servidor a partir do link, e nada é salvo."
+      }
+    ],
+    guides: [
+      {
+        slug: "como-criar-um-link-do-whatsapp",
+        label: "Como criar um link do WhatsApp com mensagem"
+      },
+      {
+        slug: "medir-cliques-do-whatsapp",
+        label: "Medir os cliques que chegam do WhatsApp"
+      }
+    ]
+  }
+};

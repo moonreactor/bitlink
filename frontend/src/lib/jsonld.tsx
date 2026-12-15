@@ -132,6 +132,34 @@ export function shortenerLd(lang: SiteLang) {
   };
 }
 
+/** A free tool that runs in the browser (QR, UTM and WhatsApp link generators). */
+export function webApplicationLd(name: string, description: string, path: string, lang: SiteLang) {
+  return {
+    "@type": "WebApplication",
+    "@id": `${WEB}${path}#app`,
+    name,
+    description,
+    url: `${WEB}${path}`,
+    inLanguage: lang,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    isPartOf: { "@id": `${WEB}/#software` },
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function howToLd(name: string, steps: string[], path: string) {
+  return {
+    "@type": "HowTo",
+    "@id": `${WEB}${path}#howto`,
+    name,
+    step: steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
+  };
+}
+
 export function faqLd(faqs: Faq[], id?: string) {
   return {
     "@type": "FAQPage",

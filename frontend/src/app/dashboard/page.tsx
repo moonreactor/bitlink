@@ -8,7 +8,7 @@ import { SetupChecklist, type SetupStep } from "@/components/dashboard/SetupChec
 import { useToast } from "@/components/Toast";
 import { analyticsApi, linksApi, profileApi } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
-import { displayPageUrl, hasSharedPage, publicPageUrl, sharePage } from "@/lib/share";
+import { displayPageUrl, hasSharedPage, openWhatsappShare, publicPageUrl, sharePage } from "@/lib/share";
 import type { AnalyticsSummary, LinkItem, Profile, Subscriber } from "@/lib/types";
 
 const PLATFORM_LABELS: Record<string, string> = {
@@ -590,6 +590,14 @@ function PageLinkCard({ username, onShare }: { username: string; onShare: () => 
       </a>
       <button type="button" onClick={copy} className="mu-btn-ghost min-h-[40px] shrink-0 !px-3.5">
         {copied ? "Copied ✓" : "Copy"}
+      </button>
+      <button
+        type="button"
+        onClick={() => openWhatsappShare(publicPageUrl(username))}
+        className="mu-btn-ghost min-h-[40px] shrink-0 !px-3.5"
+        title="Opens WhatsApp with your link ready to send. Clicks show up as “whatsapp” in your stats."
+      >
+        WhatsApp
       </button>
       <button type="button" onClick={onShare} className="mu-btn-primary min-h-[40px] shrink-0 !px-4">
         Share

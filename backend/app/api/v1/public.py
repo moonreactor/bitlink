@@ -90,12 +90,12 @@ def _public_products(profile: Profile) -> list[PublicProductOut]:
     ]
 
 
-def _client_meta(request: Request, referrer: str | None, visitor_id: str | None) -> dict:
+def _client_meta(request: Request, referrer: str | None, visitor_id: str | None, source: str | None = None) -> dict:
     ua = request.headers.get("user-agent")
     ip = client_ip(request)
     return {
         "visitor_hash": hash_visitor(visitor_id, ua, ip),
-        "referrer": normalize_referrer(referrer or request.headers.get("referer")),
+        "referrer": normalize_referrer(referrer or request.headers.get("referer"), source),
         "user_agent": ua,
         "country": visitor_country(request),
         "device": detect_device(ua),
@@ -333,6 +333,7 @@ def track_view(
         request,
         payload.referrer if payload else None,
         payload.visitor_id if payload else None,
+        payload.source if payload else None,
     )
     db.add(PageView(profile_id=profile.id, **meta))
     db.commit()
@@ -355,6 +356,7 @@ def track_create_cta_click(
         request,
         payload.referrer if payload else None,
         payload.visitor_id if payload else None,
+        payload.source if payload else None,
     )
     ua = meta.get("user_agent")
     referrer = meta.get("referrer")
@@ -399,7 +401,7 @@ def track_click(
         if found:
             target, platform = found, payload.platform
 
-    meta = _client_meta(request, payload.referrer, payload.visitor_id)
+    meta = _client_meta(request, payload.referrer, payload.visitor_id, payload.source)
     db.add(LinkClick(link_id=link.id, profile_id=profile.id, platform=platform, **meta))
     db.commit()
     return ClickResponse(url=target, unlocked=True)

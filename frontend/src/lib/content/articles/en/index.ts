@@ -34,6 +34,10 @@ import instagramLinks from "./can-you-add-links-to-instagram-captions-and-reels"
 import bestLinktree2027 from "./best-linktree-alternatives-2027";
 import bitlinkVsTinyurl from "./bitlink-vs-tinyurl";
 import bitlinkVsCuttly from "./bitlink-vs-cuttly";
+import createWhatsappLink from "./create-a-whatsapp-link";
+import pinLinksWhatsappGroup from "./pin-several-links-in-a-whatsapp-group";
+import whatsappBusinessBio from "./whatsapp-business-link-in-bio";
+import trackWhatsappClicks from "./track-clicks-from-whatsapp";
 
 export const ARTICLES_EN: Article[] = [
   introducingBitlink,
@@ -70,4 +74,8 @@ export const ARTICLES_EN: Article[] = [
   bestLinktree2027,
   bitlinkVsTinyurl,
   bitlinkVsCuttly,
+  createWhatsappLink,
+  pinLinksWhatsappGroup,
+  whatsappBusinessBio,
+  trackWhatsappClicks,
 ];

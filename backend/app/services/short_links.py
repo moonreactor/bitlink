@@ -18,6 +18,8 @@ RESERVED_CODES = {
     "url-shortener",
     "link-in-bio",
     "solutions",
+    "short-link-checker",
+    "whatsapp-link-generator",
     "qr-code-generator",
     "utm-builder",
     "features",

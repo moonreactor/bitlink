@@ -1,7 +1,7 @@
 import type { SiteLang } from "@/lib/i18n/site";
 
 /** Industry / use-case landings (/solutions/{slug}, /es/soluciones/{slug}, /pt/solucoes/{slug}). */
-export type SolutionId = "restaurants" | "musicians" | "shops" | "creators";
+export type SolutionId = "restaurants" | "musicians" | "shops" | "creators" | "whatsapp" | "events" | "print";
 
 export type Solution = {
   slug: string;
@@ -17,13 +17,16 @@ export type Solution = {
   guides: { slug: string; label: string }[];
 };
 
-export const SOLUTION_IDS: SolutionId[] = ["restaurants", "musicians", "shops", "creators"];
+export const SOLUTION_IDS: SolutionId[] = ["restaurants", "musicians", "shops", "creators", "whatsapp", "events", "print"];
 
 export const SOLUTION_IMAGE: Record<SolutionId, string> = {
   "restaurants": "/landing/1504674900247-0877df9cc836-900x1100.webp",
   "musicians": "/landing/1459749411175-04bf5292ceea-900x600.webp",
   "shops": "/landing/1490481651871-ab68de25d43d-360x440.webp",
-  "creators": "/landing/1517841905240-472988babdf9-360x440.webp"
+  "creators": "/landing/1517841905240-472988babdf9-360x440.webp",
+  "whatsapp": "/landing/1490481651871-ab68de25d43d-360x440.webp",
+  "events": "/landing/1459749411175-04bf5292ceea-900x600.webp",
+  "print": "/landing/1460925895917-afdab827c52f-360x440.webp"
 };
 
 export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
@@ -715,6 +718,540 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
         {
           slug: "conectar-dominio-proprio",
           label: "Conectar domínio próprio"
+        }
+      ]
+    }
+  },
+  whatsapp: {
+    en: {
+      slug: "whatsapp",
+      nav: "WhatsApp",
+      title: "Bitlink for WhatsApp: one link for groups, status and Business | Bitlink",
+      description: "Put one Bitlink in your WhatsApp Business profile, pin it in a group and see how many people open it. Free, no plans.",
+      "h1": "One link for everything you share on WhatsApp",
+      lead: "Group your catalog, form, map and social networks on one page, share it in groups and chats, and see which ones get opened.",
+      benefits: [
+        {
+          title: "One link instead of ten",
+          text: "Bundle your links on one page and share a single address."
+        },
+        {
+          title: "Pin it in a group",
+          text: "WhatsApp lets you pin up to four messages in a chat, for 24 hours, 7 days or always."
+        },
+        {
+          title: "Business profile",
+          text: "Use your Bitlink as the website in your WhatsApp Business profile, so people reach all your networks."
+        },
+        {
+          title: "Know where clicks come from",
+          text: "Add ?src=whatsapp or use the WhatsApp button in your dashboard, and your stats show “whatsapp”."
+        }
+      ],
+      steps: [
+        "Create your Bitlink page and add your links.",
+        "Copy your link with the WhatsApp button in the dashboard, or add ?src=whatsapp yourself.",
+        "Paste it in your WhatsApp Business profile or send it to a group and pin it.",
+        "Check the clicks in your stats."
+      ],
+      faqs: [
+        {
+          q: "Is Bitlink connected to WhatsApp?",
+          a: "No. Bitlink isn't affiliated with WhatsApp or Meta. You copy your link and paste it in WhatsApp."
+        },
+        {
+          q: "Can I pin the link in a group?",
+          a: "Yes, if you are allowed to. Group admins can let members pin messages in Group permissions, according to WhatsApp's help center."
+        },
+        {
+          q: "Why do clicks from WhatsApp show as direct?",
+          a: "WhatsApp doesn't send a referrer. Tag the link with ?src=whatsapp and Bitlink labels those visits “whatsapp”."
+        }
+      ],
+      guides: [
+        {
+          slug: "pin-several-links-in-a-whatsapp-group",
+          label: "Pin several links in a WhatsApp group"
+        },
+        {
+          slug: "whatsapp-business-link-in-bio",
+          label: "Link in bio for WhatsApp Business"
+        },
+        {
+          slug: "create-a-whatsapp-link",
+          label: "Create a WhatsApp link"
+        },
+        {
+          slug: "track-clicks-from-whatsapp",
+          label: "Track clicks from WhatsApp"
+        }
+      ]
+    },
+    es: {
+      slug: "whatsapp",
+      nav: "WhatsApp",
+      title: "Bitlink para WhatsApp: un link para grupos, estados y Business | Bitlink",
+      description: "Pon un Bitlink en tu perfil de WhatsApp Business, fíjalo en un grupo y mira cuántas personas lo abren. Gratis, sin planes.",
+      "h1": "Un solo link para todo lo que compartes por WhatsApp",
+      lead: "Reúne tu catálogo, formulario, mapa y redes en una página, compártela en grupos y chats, y mira cuáles se abren.",
+      benefits: [
+        {
+          title: "Un link en vez de diez",
+          text: "Junta tus links en una página y comparte una sola dirección."
+        },
+        {
+          title: "Fíjalo en un grupo",
+          text: "WhatsApp permite fijar hasta cuatro mensajes en un chat, por 24 horas, 7 días o siempre."
+        },
+        {
+          title: "Perfil de empresa",
+          text: "Usa tu Bitlink como sitio web en el perfil de WhatsApp Business para que lleguen a todas tus redes."
+        },
+        {
+          title: "Sabe de dónde vienen los clics",
+          text: "Agrega ?src=whatsapp o usa el botón de WhatsApp del panel y tus estadísticas mostrarán “whatsapp”."
+        }
+      ],
+      steps: [
+        "Crea tu página Bitlink y agrega tus links.",
+        "Copia tu link con el botón de WhatsApp del panel, o agrega ?src=whatsapp tú mismo.",
+        "Pégalo en tu perfil de WhatsApp Business o envíalo a un grupo y fíjalo.",
+        "Revisa los clics en tus estadísticas."
+      ],
+      faqs: [
+        {
+          q: "¿Bitlink está conectado a WhatsApp?",
+          a: "No. Bitlink no tiene relación con WhatsApp ni con Meta. Copias tu link y lo pegas en WhatsApp."
+        },
+        {
+          q: "¿Puedo fijar el link en un grupo?",
+          a: "Sí, si tienes permiso. Los administradores pueden dejar que los miembros fijen mensajes en Permisos del grupo, según el centro de ayuda de WhatsApp."
+        },
+        {
+          q: "¿Por qué los clics desde WhatsApp aparecen como directos?",
+          a: "WhatsApp no envía el origen. Etiqueta el link con ?src=whatsapp y Bitlink marcará esas visitas como “whatsapp”."
+        }
+      ],
+      guides: [
+        {
+          slug: "fijar-varios-links-en-un-grupo-de-whatsapp",
+          label: "Fijar varios links en un grupo de WhatsApp"
+        },
+        {
+          slug: "link-en-bio-en-whatsapp-business",
+          label: "Link en bio para WhatsApp Business"
+        },
+        {
+          slug: "como-crear-un-link-de-whatsapp",
+          label: "Crear un link de WhatsApp"
+        },
+        {
+          slug: "medir-clics-desde-whatsapp",
+          label: "Medir clics desde WhatsApp"
+        }
+      ]
+    },
+    pt: {
+      slug: "whatsapp",
+      nav: "WhatsApp",
+      title: "Bitlink para WhatsApp: um link para grupos, status e Business | Bitlink",
+      description: "Coloque um Bitlink no perfil do WhatsApp Business, fixe em um grupo e veja quantas pessoas abrem. Grátis, sem planos.",
+      "h1": "Um só link para tudo o que você compartilha no WhatsApp",
+      lead: "Reúna catálogo, formulário, mapa e redes sociais em uma página, compartilhe em grupos e conversas e veja quais são abertos.",
+      benefits: [
+        {
+          title: "Um link no lugar de dez",
+          text: "Junte seus links em uma página e compartilhe um único endereço."
+        },
+        {
+          title: "Fixe em um grupo",
+          text: "O WhatsApp permite fixar até quatro mensagens em uma conversa, por 24 horas, 7 dias ou sempre."
+        },
+        {
+          title: "Perfil comercial",
+          text: "Use o seu Bitlink como site no perfil do WhatsApp Business para chegarem a todas as suas redes."
+        },
+        {
+          title: "Saiba de onde vêm os cliques",
+          text: "Adicione ?src=whatsapp ou use o botão de WhatsApp do painel e suas estatísticas mostram “whatsapp”."
+        }
+      ],
+      steps: [
+        "Crie sua página Bitlink e adicione os links.",
+        "Copie seu link com o botão de WhatsApp do painel, ou adicione ?src=whatsapp você mesmo.",
+        "Cole no perfil do WhatsApp Business ou envie a um grupo e fixe.",
+        "Acompanhe os cliques nas estatísticas."
+      ],
+      faqs: [
+        {
+          q: "O Bitlink é conectado ao WhatsApp?",
+          a: "Não. O Bitlink não é afiliado ao WhatsApp nem à Meta. Você copia o link e cola no WhatsApp."
+        },
+        {
+          q: "Posso fixar o link em um grupo?",
+          a: "Sim, se tiver permissão. Administradores podem liberar que membros fixem mensagens em Permissões do grupo, segundo a central de ajuda do WhatsApp."
+        },
+        {
+          q: "Por que os cliques do WhatsApp aparecem como diretos?",
+          a: "O WhatsApp não envia a origem. Marque o link com ?src=whatsapp e o Bitlink identifica essas visitas como “whatsapp”."
+        }
+      ],
+      guides: [
+        {
+          slug: "fixar-varios-links-em-um-grupo-do-whatsapp",
+          label: "Fixar vários links em um grupo do WhatsApp"
+        },
+        {
+          slug: "link-na-bio-no-whatsapp-business",
+          label: "Link na bio para WhatsApp Business"
+        },
+        {
+          slug: "como-criar-um-link-do-whatsapp",
+          label: "Criar um link do WhatsApp"
+        },
+        {
+          slug: "medir-cliques-do-whatsapp",
+          label: "Medir cliques do WhatsApp"
+        }
+      ]
+    }
+  },
+  events: {
+    en: {
+      slug: "events",
+      nav: "Events and tickets",
+      title: "Link in bio and QR codes for events and tickets, free | Bitlink",
+      description: "One page for your event: tickets, schedule, map and WhatsApp, plus an editable QR code for posters. Free, with scan and click stats.",
+      "h1": "One link and one QR for your whole event",
+      lead: "Put tickets, schedule, location and contact on one page, and print a QR code you can redirect if something changes.",
+      benefits: [
+        {
+          title: "Tickets on your own checkout",
+          text: "Product cards send people to the ticketing platform you already use; Bitlink doesn't take a commission."
+        },
+        {
+          title: "A poster that never goes stale",
+          text: "The QR points to a short link, so you can change the destination after printing."
+        },
+        {
+          title: "Links that appear on time",
+          text: "Schedule a link to show on the day tickets go on sale, or hide it after the event."
+        },
+        {
+          title: "Know what works",
+          text: "Clicks and sources per link tell you if the poster, Instagram or WhatsApp sells more."
+        }
+      ],
+      steps: [
+        "Create your page and add tickets, schedule, map and contact.",
+        "Create a short link for each channel: poster, Instagram, WhatsApp, flyers.",
+        "Download the QR as SVG for print.",
+        "Check the stats and update the destination if the plan changes."
+      ],
+      faqs: [
+        {
+          q: "Does Bitlink sell the tickets?",
+          a: "No. It links to the platform where you sell them; Bitlink doesn't process payments."
+        },
+        {
+          q: "Can I change the QR after printing?",
+          a: "Yes, if the QR points to a Bitlink short link or page: change the destination and the printed code keeps working."
+        },
+        {
+          q: "Can I hide a link after the event?",
+          a: "You can schedule links to appear and disappear."
+        }
+      ],
+      guides: [
+        {
+          slug: "editable-dynamic-qr-code",
+          label: "Editable QR codes"
+        },
+        {
+          slug: "short-links-utm-device-country-routing",
+          label: "Short links with UTMs and rules"
+        }
+      ]
+    },
+    es: {
+      slug: "eventos",
+      nav: "Eventos y entradas",
+      title: "Link en bio y códigos QR para eventos y entradas, gratis | Bitlink",
+      description: "Una página para tu evento: entradas, programa, mapa y WhatsApp, más un QR editable para afiches. Gratis, con estadísticas de escaneos y clics.",
+      "h1": "Un link y un QR para todo tu evento",
+      lead: "Reúne entradas, programa, ubicación y contacto en una página, e imprime un QR que puedes redirigir si algo cambia.",
+      benefits: [
+        {
+          title: "Entradas en tu propio checkout",
+          text: "Las tarjetas de producto llevan a la plataforma de venta que ya usas; Bitlink no cobra comisión."
+        },
+        {
+          title: "Un afiche que no caduca",
+          text: "El QR apunta a un link corto, así puedes cambiar el destino después de imprimir."
+        },
+        {
+          title: "Links que aparecen a tiempo",
+          text: "Programa un link para el día que sale la venta, u ocúltalo al terminar el evento."
+        },
+        {
+          title: "Sabe qué funciona",
+          text: "Clics y orígenes por link te dicen si vende más el afiche, Instagram o WhatsApp."
+        }
+      ],
+      steps: [
+        "Crea tu página y agrega entradas, programa, mapa y contacto.",
+        "Crea un link corto por canal: afiche, Instagram, WhatsApp, volantes.",
+        "Descarga el QR en SVG para imprimir.",
+        "Revisa las estadísticas y actualiza el destino si cambia el plan."
+      ],
+      faqs: [
+        {
+          q: "¿Bitlink vende las entradas?",
+          a: "No. Enlaza a la plataforma donde las vendes; Bitlink no procesa pagos."
+        },
+        {
+          q: "¿Puedo cambiar el QR después de imprimir?",
+          a: "Sí, si el QR apunta a un link corto o a una página de Bitlink: cambias el destino y el código impreso sigue funcionando."
+        },
+        {
+          q: "¿Puedo ocultar un link al terminar el evento?",
+          a: "Puedes programar links para que aparezcan y desaparezcan."
+        }
+      ],
+      guides: [
+        {
+          slug: "codigo-qr-editable",
+          label: "Códigos QR editables"
+        },
+        {
+          slug: "novedad-links-cortos",
+          label: "Links cortos con UTM y reglas"
+        }
+      ]
+    },
+    pt: {
+      slug: "eventos",
+      nav: "Eventos e ingressos",
+      title: "Link na bio e QR codes para eventos e ingressos, grátis | Bitlink",
+      description: "Uma página para o seu evento: ingressos, programação, mapa e WhatsApp, mais um QR code editável para cartazes. Grátis, com estatísticas de leituras e cliques.",
+      "h1": "Um link e um QR para todo o seu evento",
+      lead: "Reúna ingressos, programação, localização e contato em uma página, e imprima um QR code que dá para redirecionar se algo mudar.",
+      benefits: [
+        {
+          title: "Ingressos no seu próprio checkout",
+          text: "Os cards de produto levam à plataforma de vendas que você já usa; o Bitlink não cobra comissão."
+        },
+        {
+          title: "Um cartaz que não vence",
+          text: "O QR aponta para um link curto, então dá para mudar o destino depois de imprimir."
+        },
+        {
+          title: "Links que aparecem na hora",
+          text: "Programe um link para o dia em que as vendas abrem, ou oculte depois do evento."
+        },
+        {
+          title: "Saiba o que funciona",
+          text: "Cliques e origens por link mostram se o cartaz, o Instagram ou o WhatsApp vende mais."
+        }
+      ],
+      steps: [
+        "Crie sua página e adicione ingressos, programação, mapa e contato.",
+        "Crie um link curto por canal: cartaz, Instagram, WhatsApp, panfletos.",
+        "Baixe o QR em SVG para imprimir.",
+        "Acompanhe as estatísticas e atualize o destino se o plano mudar."
+      ],
+      faqs: [
+        {
+          q: "O Bitlink vende os ingressos?",
+          a: "Não. Ele leva à plataforma onde você vende; o Bitlink não processa pagamentos."
+        },
+        {
+          q: "Posso mudar o QR depois de imprimir?",
+          a: "Sim, se o QR apontar para um link curto ou para uma página do Bitlink: você troca o destino e o código impresso continua funcionando."
+        },
+        {
+          q: "Posso ocultar um link depois do evento?",
+          a: "Você pode programar links para aparecerem e desaparecerem."
+        }
+      ],
+      guides: [
+        {
+          slug: "codigo-qr-editavel",
+          label: "QR code editável"
+        },
+        {
+          slug: "novidade-links-curtos",
+          label: "Links curtos com UTM e regras"
+        }
+      ]
+    }
+  },
+  print: {
+    en: {
+      slug: "print",
+      nav: "Print and packaging",
+      title: "QR codes and short links for flyers, posters and packaging | Bitlink",
+      description: "Print an editable QR code on flyers, posters, menus or packaging and see how many people scan it. SVG for print, free, no plans.",
+      "h1": "Print once, update whenever you need",
+      lead: "Connect paper and screen: a QR that points to a short link you can change, with scan stats and country and device data.",
+      benefits: [
+        {
+          title: "SVG for print",
+          text: "Download the code as SVG so it stays sharp at any size."
+        },
+        {
+          title: "Change it after printing",
+          text: "Edit the destination of the short link and every printed code follows."
+        },
+        {
+          title: "Different link per piece",
+          text: "One short link per flyer, poster or box tells you which one works."
+        },
+        {
+          title: "Rules by device or country",
+          text: "Send phones to the app store and desktops to the site, or route by country."
+        }
+      ],
+      steps: [
+        "Create a short link with a name that identifies the piece, such as flyer-march.",
+        "Open QR codes, pick colors with strong contrast and download the SVG.",
+        "Test the printed proof with two phones before the full run.",
+        "Read the stats and change the destination when the campaign ends."
+      ],
+      faqs: [
+        {
+          q: "Do printed QR codes expire?",
+          a: "Not by plan: Bitlink has no paid plans. The code works while the short link exists."
+        },
+        {
+          q: "How big should the QR be?",
+          a: "Big enough to scan comfortably from the distance people will be at. Test a proof before printing."
+        },
+        {
+          q: "Can I track which flyer was scanned?",
+          a: "Create one short link per flyer or location and compare their clicks."
+        }
+      ],
+      guides: [
+        {
+          slug: "editable-dynamic-qr-code",
+          label: "Editable QR codes"
+        },
+        {
+          slug: "how-to-track-clicks-on-a-short-link",
+          label: "Track clicks on a short link"
+        }
+      ]
+    },
+    es: {
+      slug: "impresos",
+      nav: "Impresos y packaging",
+      title: "Códigos QR y links cortos para volantes, afiches y packaging | Bitlink",
+      description: "Imprime un QR editable en volantes, afiches, cartas o packaging y mira cuántas personas lo escanean. SVG para imprenta, gratis y sin planes.",
+      "h1": "Imprime una vez y actualiza cuando lo necesites",
+      lead: "Conecta el papel con la pantalla: un QR que apunta a un link corto que puedes cambiar, con estadísticas de escaneos, países y dispositivos.",
+      benefits: [
+        {
+          title: "SVG para imprenta",
+          text: "Descarga el código en SVG para que se vea nítido a cualquier tamaño."
+        },
+        {
+          title: "Cámbialo después de imprimir",
+          text: "Edita el destino del link corto y todos los códigos impresos lo siguen."
+        },
+        {
+          title: "Un link distinto por pieza",
+          text: "Un link corto por volante, afiche o caja te dice cuál funciona."
+        },
+        {
+          title: "Reglas por dispositivo o país",
+          text: "Envía los teléfonos a la tienda de apps y los computadores al sitio, o enruta por país."
+        }
+      ],
+      steps: [
+        "Crea un link corto con un nombre que identifique la pieza, como volante-marzo.",
+        "Abre Códigos QR, elige colores con buen contraste y descarga el SVG.",
+        "Prueba la prueba impresa con dos teléfonos antes de la tirada completa.",
+        "Lee las estadísticas y cambia el destino cuando termine la campaña."
+      ],
+      faqs: [
+        {
+          q: "¿Los QR impresos vencen?",
+          a: "No por plan: Bitlink no tiene planes pagos. El código funciona mientras exista el link corto."
+        },
+        {
+          q: "¿De qué tamaño debe ser el QR?",
+          a: "Lo bastante grande para escanearlo cómodamente a la distancia habitual. Prueba una muestra antes de imprimir."
+        },
+        {
+          q: "¿Puedo saber qué volante se escaneó?",
+          a: "Crea un link corto por volante o ubicación y compara sus clics."
+        }
+      ],
+      guides: [
+        {
+          slug: "codigo-qr-editable",
+          label: "Códigos QR editables"
+        },
+        {
+          slug: "como-ver-cuantos-clics-tiene-un-link-corto",
+          label: "Ver cuántos clics tiene un link corto"
+        }
+      ]
+    },
+    pt: {
+      slug: "impressos",
+      nav: "Impressos e embalagens",
+      title: "QR codes e links curtos para panfletos, cartazes e embalagens | Bitlink",
+      description: "Imprima um QR code editável em panfletos, cartazes, cardápios ou embalagens e veja quantas pessoas escaneiam. SVG para gráfica, grátis e sem planos.",
+      "h1": "Imprima uma vez e atualize quando precisar",
+      lead: "Conecte o papel à tela: um QR que aponta para um link curto que você pode mudar, com estatísticas de leituras, países e dispositivos.",
+      benefits: [
+        {
+          title: "SVG para gráfica",
+          text: "Baixe o código em SVG para ficar nítido em qualquer tamanho."
+        },
+        {
+          title: "Mude depois de imprimir",
+          text: "Edite o destino do link curto e todos os códigos impressos acompanham."
+        },
+        {
+          title: "Um link diferente por peça",
+          text: "Um link curto por panfleto, cartaz ou caixa mostra qual funciona."
+        },
+        {
+          title: "Regras por dispositivo ou país",
+          text: "Envie celulares para a loja de apps e computadores para o site, ou direcione por país."
+        }
+      ],
+      steps: [
+        "Crie um link curto com um nome que identifique a peça, como panfleto-marco.",
+        "Abra QR codes, escolha cores com bom contraste e baixe o SVG.",
+        "Teste a prova impressa com dois celulares antes da tiragem completa.",
+        "Veja as estatísticas e mude o destino quando a campanha acabar."
+      ],
+      faqs: [
+        {
+          q: "QR codes impressos expiram?",
+          a: "Não por plano: o Bitlink não tem planos pagos. O código funciona enquanto o link curto existir."
+        },
+        {
+          q: "Qual deve ser o tamanho do QR?",
+          a: "Grande o bastante para escanear com conforto na distância usual. Teste uma prova antes de imprimir."
+        },
+        {
+          q: "Dá para saber qual panfleto foi escaneado?",
+          a: "Crie um link curto por panfleto ou local e compare os cliques."
+        }
+      ],
+      guides: [
+        {
+          slug: "codigo-qr-editavel",
+          label: "QR code editável"
+        },
+        {
+          slug: "como-ver-quantos-cliques-tem-um-link-curto",
+          label: "Ver quantos cliques tem um link curto"
         }
       ]
     }

@@ -5,6 +5,7 @@ import { ShortLinkStats } from "@/components/ShortLinkStats";
 import { useToast } from "@/components/Toast";
 import { shortLinksApi } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
+import { openWhatsappShare } from "@/lib/share";
 import type { ShortLinkItem } from "@/lib/types";
 
 type Draft = {
@@ -385,6 +386,7 @@ export default function ShortLinksPage() {
                 </MiniBtn>
                 <MiniBtn onClick={() => copyText(item.short_url)}>Copy</MiniBtn>
                 <MiniBtn onClick={() => copyText(`${item.short_url}+`)}>Copy preview link (+)</MiniBtn>
+                <MiniBtn onClick={() => openWhatsappShare(item.short_url)}>Share on WhatsApp</MiniBtn>
                 <MiniBtn
                   onClick={() => {
                     setEditingId(item.id);

@@ -56,3 +56,27 @@ export async function sharePage(
   }
   return (await copyPageUrl(username)) ? "copied" : "failed";
 }
+
+/** Tag for links shared on WhatsApp: the app sends no referrer, so `?src=whatsapp` tells the stats where people came from. */
+export const WHATSAPP_SOURCE = "whatsapp";
+
+export function withSource(url: string, source: string): string {
+  return `${url}${url.includes("?") ? "&" : "?"}src=${source}`;
+}
+
+/** The `src` (or `utm_source`) tag on the current page URL, if it is a plain word. */
+export function trackSource(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const q = new URLSearchParams(window.location.search);
+  const tag = (q.get("src") || q.get("utm_source") || "").toLowerCase();
+  return /^[a-z0-9_-]{1,24}$/.test(tag) ? tag : undefined;
+}
+
+/** wa.me link that opens WhatsApp's contact picker with the text ready to send. */
+export function whatsappShareUrl(text: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+export function openWhatsappShare(url: string) {
+  window.open(whatsappShareUrl(withSource(url, WHATSAPP_SOURCE)), "_blank", "noopener,noreferrer");
+}

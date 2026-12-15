@@ -33,6 +33,10 @@ import linksInstagram from "./se-pueden-poner-links-en-publicaciones-y-reels-de-
 import mejoresLinktree2027 from "./mejores-alternativas-a-linktree-2027";
 import bitlinkVsTinyurl from "./bitlink-vs-tinyurl";
 import bitlinkVsCuttly from "./bitlink-vs-cuttly";
+import createWhatsappLink from "./como-crear-un-link-de-whatsapp";
+import pinLinksWhatsappGroup from "./fijar-varios-links-en-un-grupo-de-whatsapp";
+import whatsappBusinessBio from "./link-en-bio-en-whatsapp-business";
+import trackWhatsappClicks from "./medir-clics-desde-whatsapp";
 
 export const ARTICLES_ES: Article[] = [
   lanzamientoBitlink,
@@ -68,4 +72,8 @@ export const ARTICLES_ES: Article[] = [
   mejoresLinktree2027,
   bitlinkVsTinyurl,
   bitlinkVsCuttly,
+  createWhatsappLink,
+  pinLinksWhatsappGroup,
+  whatsappBusinessBio,
+  trackWhatsappClicks,
 ];

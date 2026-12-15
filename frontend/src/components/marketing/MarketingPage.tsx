@@ -5,7 +5,7 @@ import { LandingNav } from "@/components/landing/LandingNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { articlePath } from "@/lib/content";
 import { LANG_LABEL, linkInBioPath, type SiteLang } from "@/lib/i18n/site";
-import { breadcrumbLd, faqLd, JsonLd, softwareLd } from "@/lib/jsonld";
+import { breadcrumbLd, faqLd, howToLd, JsonLd, softwareLd, webApplicationLd } from "@/lib/jsonld";
 import { siteUrl } from "@/lib/site";
 import type { Solution } from "@/lib/solutions";
 
@@ -23,12 +23,14 @@ type Props = {
   image?: string;
   /** Interactive tool shown instead of the sign-up button. */
   children?: ReactNode;
+  /** Sign-up invitation shown under an interactive tool. */
+  afterTool?: { title: string; text: string };
   othersTitle: string;
   others: { href: string; label: string }[];
 };
 
 /** Shared layout for solution, feature and tool landings. */
-export function MarketingPage({ lang, content: s, path, alternates, image, children, othersTitle, others }: Props) {
+export function MarketingPage({ lang, content: s, path, alternates, image, children, afterTool, othersTitle, others }: Props) {
   const t = UI[lang];
   const WEB = siteUrl();
   return (
@@ -38,6 +40,8 @@ export function MarketingPage({ lang, content: s, path, alternates, image, child
           "@context": "https://schema.org",
           "@graph": [
             softwareLd(),
+            ...(children ? [webApplicationLd(s.nav, s.description, path, lang)] : []),
+            howToLd(s.h1, s.steps, path),
             faqLd([...s.faqs], `${WEB}${path}#faq`),
             breadcrumbLd([
               { name: "Bitlink", path: lang === "en" ? "/" : `/${lang}` },
@@ -58,6 +62,15 @@ export function MarketingPage({ lang, content: s, path, alternates, image, child
               </Link>
               <span className="text-sm text-meetup-muted">{t.note}</span>
             </div>
+          )}
+          {children && afterTool && (
+            <aside className="mt-8 rounded-2xl bg-mist p-5">
+              <p className="font-display text-lg font-bold">{afterTool.title}</p>
+              <p className="mt-1 text-meetup-muted">{afterTool.text}</p>
+              <Link href="/register" className="mu-btn-primary mt-4 inline-block">
+                {t.cta}
+              </Link>
+            </aside>
           )}
           {image && <Image src={image} alt="" width={900} height={600} priority className="mt-10 h-56 w-full rounded-2xl object-cover md:h-80" />}
 

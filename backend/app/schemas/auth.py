@@ -77,6 +77,8 @@ class RegisterRequest(BaseModel):
             "directory",
             "report",
             "solutions",
+            "short-link-checker",
+            "whatsapp-link-generator",
             "qr-code-generator",
             "utm-builder",
             "features",
