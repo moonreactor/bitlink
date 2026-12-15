@@ -79,6 +79,25 @@ const COPY: Record<
       "Encurte a URL marcada numa conta grátis e veja cliques por país, dispositivo e origem.",
     inviteCta: "Criar minha conta grátis",
   },
+  id: {
+    url: "Alamat tujuan",
+    result: "URL kampanye kamu",
+    copy: "Salin",
+    copied: "Disalin",
+    shorten: "Pendekkan URL ini",
+    empty: "Isi alamat, sumber, media, dan kampanye.",
+    labels: {
+      source: "Sumber (instagram)",
+      medium: "Media (social)",
+      campaign: "Kampanye (promo_gajian)",
+      term: "Istilah (opsional)",
+      content: "Konten (opsional)",
+    },
+    inviteTitle: "Mau lihat kampanye mana yang berhasil?",
+    inviteText:
+      "Pendekkan URL yang sudah ditandai di akun gratis dan lihat klik per negara, perangkat, dan sumber.",
+    inviteCta: "Buat akun gratis saya",
+  },
 };
 
 function buildUrl(base: string, values: Record<Field, string>): string | null {

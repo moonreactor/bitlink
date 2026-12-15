@@ -2,9 +2,9 @@
  * Site-wide UI languages (landing, shortener, auth). The blog uses its own `Lang`
  * type in lib/content, which covers the same three languages.
  */
-export type SiteLang = "en" | "es" | "pt";
+export type SiteLang = "en" | "es" | "pt" | "id";
 
-export const SITE_LANGS: SiteLang[] = ["en", "es", "pt"];
+export const SITE_LANGS: SiteLang[] = ["en", "es", "pt", "id"];
 export const DEFAULT_LANG: SiteLang = "en";
 export const LANG_COOKIE = "bl_lang";
 
@@ -12,10 +12,11 @@ export const LANG_LABEL: Record<SiteLang, { short: string; name: string; html: s
   en: { short: "EN", name: "English", html: "en", og: "en_US" },
   es: { short: "ES", name: "Español", html: "es", og: "es_419" },
   pt: { short: "PT", name: "Português", html: "pt-BR", og: "pt_BR" },
+  id: { short: "ID", name: "Bahasa Indonesia", html: "id", og: "id_ID" },
 };
 
 export function isSiteLang(v: unknown): v is SiteLang {
-  return v === "en" || v === "es" || v === "pt";
+  return v === "en" || v === "es" || v === "pt" || v === "id";
 }
 
 /** Home page for each language. */
@@ -25,32 +26,32 @@ export function homePath(lang: SiteLang): string {
 
 /** Free URL shortener landing for each language. */
 export function shortenerPath(lang: SiteLang): string {
-  return { en: "/url-shortener", es: "/acortador-de-links", pt: "/encurtador-de-links" }[lang];
+  return { en: "/url-shortener", es: "/acortador-de-links", pt: "/encurtador-de-links", id: "/pemendek-link" }[lang];
 }
 
 /** Commercial link-in-bio landing for each language. */
 export function linkInBioPath(lang: SiteLang): string {
-  return { en: "/link-in-bio", es: "/es/link-en-bio", pt: "/pt/link-na-bio" }[lang];
+  return { en: "/link-in-bio", es: "/es/link-en-bio", pt: "/pt/link-na-bio", id: "/id/link-di-bio" }[lang];
 }
 
 /** Brand page ("What is Bitlink") for each language — the canonical answer to the brand query. */
 export function aboutPath(lang: SiteLang): string {
-  return { en: "/about", es: "/es/que-es-bitlink", pt: "/pt/o-que-e-bitlink" }[lang];
+  return { en: "/about", es: "/es/que-es-bitlink", pt: "/pt/o-que-e-bitlink", id: "/id/apa-itu-bitlink" }[lang];
 }
 
 /** Hub with tools, features, solutions and guides. */
 export function resourcesPath(lang: SiteLang): string {
-  return { en: "/resources", es: "/es/recursos", pt: "/pt/recursos" }[lang];
+  return { en: "/resources", es: "/es/recursos", pt: "/pt/recursos", id: "/id/sumber-daya" }[lang];
 }
 
 /** Public gallery of profiles that accepted showcase consent. */
 export function examplesPath(lang: SiteLang): string {
-  return { en: "/examples", es: "/es/ejemplos", pt: "/pt/exemplos" }[lang];
+  return { en: "/examples", es: "/es/ejemplos", pt: "/pt/exemplos", id: "/id/contoh" }[lang];
 }
 
 /** Success-story page template (filled only with real user answers). */
 export function successStoriesPath(lang: SiteLang): string {
-  return { en: "/success-stories", es: "/es/casos-de-exito", pt: "/pt/casos-de-sucesso" }[lang];
+  return { en: "/success-stories", es: "/es/casos-de-exito", pt: "/pt/casos-de-sucesso", id: "/id/kisah-sukses" }[lang];
 }
 
 /** In-page anchor on the home page of a language (e.g. /pt#faq). */
@@ -63,6 +64,7 @@ export function hasBlog(_lang: SiteLang): boolean {
   return true;
 }
 
+const ID_COUNTRIES = new Set(["ID"]);
 const PT_COUNTRIES = new Set(["BR", "PT", "AO", "MZ"]);
 const ES_COUNTRIES = new Set([
   "AR", "MX", "ES", "CL", "CO", "PE", "UY", "PY", "BO", "EC", "VE", "CR", "PA", "GT", "HN", "SV", "NI", "DO", "CU", "PR",
@@ -70,6 +72,7 @@ const ES_COUNTRIES = new Set([
 
 export function langFromCountry(country: string | null | undefined): SiteLang | null {
   const c = (country || "").trim().toUpperCase();
+  if (ID_COUNTRIES.has(c)) return "id";
   if (PT_COUNTRIES.has(c)) return "pt";
   if (ES_COUNTRIES.has(c)) return "es";
   return null;
@@ -97,9 +100,9 @@ export function langFromAcceptLanguage(header: string | null | undefined): SiteL
 
 /**
  * Pick the language for a first-time visitor.
- * 1. A Portuguese/Spanish Accept-Language wins (the visitor told their browser).
+ * 1. A Portuguese/Spanish/Indonesian Accept-Language wins (the visitor told their browser).
  * 2. Otherwise (English or nothing) fall back to the visitor's country, so a Brazilian
- *    with an English browser still lands on Portuguese.
+ *    with an English browser still lands on Portuguese (and an Indonesian on Indonesian).
  */
 export function detectLang(acceptLanguage: string | null | undefined, country: string | null | undefined): SiteLang {
   const fromHeader = langFromAcceptLanguage(acceptLanguage);

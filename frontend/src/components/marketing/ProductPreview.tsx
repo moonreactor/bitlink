@@ -6,6 +6,7 @@ const CAPTION: Record<SiteLang, string> = {
   en: "Product preview — how a Bitlink page can look",
   es: "Vista del producto — así puede verse una página Bitlink",
   pt: "Prévia do produto — assim pode ficar uma página Bitlink",
+  id: "Pratinjau produk — contoh tampilan halaman Bitlink",
 };
 
 /** Reuses the same profile UI as the homepage (real link types, not a stock photo). */

@@ -32,7 +32,7 @@ class RegisterRequest(BaseModel):
         if v is None:
             return None
         v = v.strip().lower()[:2]
-        return v if v in {"en", "es", "pt"} else None
+        return v if v in {"en", "es", "pt", "id"} else None
 
     @field_validator("password")
     @classmethod
@@ -74,6 +74,7 @@ class RegisterRequest(BaseModel):
             "en",
             "es",
             "pt",
+            "pemendek-link",
             "directory",
             "report",
             "solutions",

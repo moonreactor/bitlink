@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { blogBase, CATEGORIES, categoryPath, LOCALE, READ_IN, UI, type CategoryId, type Lang } from "@/lib/content";
+import { blogBase, categoryPath, getActiveCategories, LOCALE, READ_IN, UI, type CategoryId, type Lang } from "@/lib/content";
 
 export function BlogHeader({
   lang,
@@ -40,7 +40,7 @@ export function BlogHeader({
           <Link href={blogBase(lang)} className={`mu-chip ${!active ? "mu-chip-active" : ""}`} aria-current={!active ? "page" : undefined}>
             {t.all}
           </Link>
-          {CATEGORIES[lang].map((c) => (
+          {getActiveCategories(lang).map((c) => (
             <Link
               key={c.id}
               href={categoryPath(lang, c.slug)}

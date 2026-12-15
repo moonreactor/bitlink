@@ -1,8 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
-import { SHOWCASE } from "./examples";
+import type { SiteLang } from "@/lib/i18n/site";
+import { localPhoto, SHOWCASE } from "./examples";
 
 /** Infinite strip of mixed-shape photo tiles; hover pauses it. */
-export function CreatorMarquee({ labels }: { labels: string[] }) {
+export function CreatorMarquee({ labels, lang }: { labels: string[]; lang: SiteLang }) {
   const tiles = [...SHOWCASE, ...SHOWCASE];
   return (
     <div className="landing-marquee group relative overflow-hidden py-2">
@@ -13,7 +14,7 @@ export function CreatorMarquee({ labels }: { labels: string[] }) {
           <figure key={`${tile.label}-${i}`} className="shrink-0" aria-hidden={i >= SHOWCASE.length}>
             <div className={`h-44 w-36 overflow-hidden md:h-60 md:w-48 ${tile.shape}`}>
               <img
-                src={tile.img}
+                src={localPhoto(tile.img, lang)}
                 alt=""
                 loading="lazy"
                 className="h-full w-full object-cover transition duration-500 hover:scale-110"

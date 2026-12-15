@@ -68,6 +68,26 @@ const COPY: Record<SiteLang, Record<string, string>> = {
     back: "Editar link",
     invalidEmail: "Informe um e-mail válido.",
   },
+  id: {
+    placeholder: "Tempel link panjang…",
+    button: "Pendekkan",
+    loading: "Memendekkan…",
+    copy: "Salin",
+    copied: "Disalin",
+    note: "Link tanpa akun dihapus setelah 60 hari. Buat akun gratis untuk menyimpannya selamanya dan melihat berapa orang yang mengklik.",
+    cta: "Buat akun gratis untuk melacak klik",
+    login: "Saya sudah punya akun",
+    error: "Link tidak bisa dipendekkan. Coba lagi.",
+    label: "URL panjang",
+    askTitle: "Mau melacak link ini?",
+    askBody: "Masukkan email kamu untuk membuat akun gratis, melihat klik per negara, perangkat, dan sumber, serta menyimpan link selamanya. Link tanpa akun dihapus setelah 60 hari.",
+    emailLabel: "Email kamu",
+    emailPlaceholder: "kamu@email.com",
+    withAccount: "Buat akun dan lacak",
+    anonymous: "Lanjut tanpa akun",
+    back: "Edit link",
+    invalidEmail: "Masukkan email yang valid.",
+  },
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

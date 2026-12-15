@@ -5,12 +5,14 @@ import {
   SOLUTION_EXTRA_FAQS,
   SOLUTION_PREVIEW,
 } from "@/lib/marketing/landingExtras";
+import { localPhoto } from "@/components/landing/examples";
 import { SOLUTION_IDS, SOLUTION_IMAGE, solutionPath, SOLUTIONS, type SolutionId } from "@/lib/solutions";
 
 const OTHERS: Record<SiteLang, string> = {
   en: "Bitlink for other uses",
   es: "Bitlink para otros usos",
   pt: "Bitlink para outros usos",
+  id: "Bitlink untuk kebutuhan lain",
 };
 
 export function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteLang }) {
@@ -26,7 +28,7 @@ export function SolutionPage({ id, lang }: { id: SolutionId; lang: SiteLang }) {
       content={content}
       path={solutionPath(id, lang)}
       alternates={Object.fromEntries(SITE_LANGS.map((l) => [l, solutionPath(id, l)])) as Record<SiteLang, string>}
-      image={SOLUTION_IMAGE[id]}
+      image={localPhoto(SOLUTION_IMAGE[id], lang)}
       previewExampleId={SOLUTION_PREVIEW[id]}
       othersTitle={OTHERS[lang]}
       others={SOLUTION_IDS.filter((o) => o !== id).map((o) => ({

@@ -2,6 +2,7 @@ import { slugify } from "@/lib/slugify";
 import { ARTICLES_EN } from "./articles/en";
 import { ARTICLES_ES } from "./articles/es";
 import { ARTICLES_PT } from "./articles/pt";
+import { ARTICLES_ID } from "./articles/id";
 import { LANGS, LOCALE } from "./i18n";
 import type { Article, Block, Category, CategoryId, Lang } from "./types";
 
@@ -100,9 +101,39 @@ export const CATEGORIES: Record<Lang, Category[]> = {
       description: "Ideias concretas para músicos, restaurantes, criadores, pequenos negócios e marcas.",
     },
   ],
+  id: [
+    {
+      id: "novedades",
+      slug: "kabar",
+      name: "Kabar",
+      title: "Kabar Bitlink",
+      description: "Peluncuran, fitur baru, dan perubahan di Bitlink, dijelaskan dengan bahasa sederhana.",
+    },
+    {
+      id: "guias",
+      slug: "panduan",
+      name: "Panduan",
+      title: "Panduan langkah demi langkah",
+      description: "Tutorial praktis tentang link di bio, link pendek, kode QR, UTM, dan analitik.",
+    },
+    {
+      id: "comparativas",
+      slug: "perbandingan",
+      name: "Perbandingan",
+      title: "Perbandingan dan alternatif",
+      description: "Apa yang perlu diperhatikan sebelum memilih alat link di bio atau pemendek link.",
+    },
+    {
+      id: "casos-de-uso",
+      slug: "contoh-penggunaan",
+      name: "Contoh penggunaan",
+      title: "Contoh penggunaan",
+      description: "Ide nyata untuk musisi, restoran, kreator, UMKM, dan merek.",
+    },
+  ],
 };
 
-const ALL: Record<Lang, Article[]> = { en: ARTICLES_EN, es: ARTICLES_ES, pt: ARTICLES_PT };
+const ALL: Record<Lang, Article[]> = { en: ARTICLES_EN, es: ARTICLES_ES, pt: ARTICLES_PT, id: ARTICLES_ID };
 
 /** Newest first; articles dated in the future stay hidden until their day. */
 export function getArticles(lang: Lang, now: Date = new Date()): Article[] {
@@ -126,12 +157,21 @@ export function getTranslations(article: Article): Article[] {
     .filter((a): a is Article => Boolean(a));
 }
 
+/**
+ * Categories that have at least one published article in this language. A newer blog
+ * (Indonesian) starts with guides only, and empty category pages should not exist.
+ */
+export function getActiveCategories(lang: Lang): Category[] {
+  const used = new Set(getArticles(lang).map((a) => a.category));
+  return CATEGORIES[lang].filter((c) => used.has(c.id));
+}
+
 export function getCategory(lang: Lang, id: CategoryId): Category | undefined {
-  return CATEGORIES[lang].find((c) => c.id === id);
+  return getActiveCategories(lang).find((c) => c.id === id);
 }
 
 export function getCategoryBySlug(lang: Lang, slug: string): Category | undefined {
-  return CATEGORIES[lang].find((c) => c.slug === slug);
+  return getActiveCategories(lang).find((c) => c.slug === slug);
 }
 
 export function getArticlesByCategory(lang: Lang, id: CategoryId): Article[] {

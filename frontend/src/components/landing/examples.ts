@@ -12,6 +12,42 @@ export function photo(id: string, w: number, h: number) {
   return `/landing/${id}-${w}x${h}.webp`;
 }
 
+/**
+ * Per-language photo swaps (shared Unsplash id → one that fits that market), so a
+ * localized page shows local people, food and places. Every size used for the shared
+ * id must also exist in /public/landing for its replacement.
+ */
+const PHOTO_SWAP: Partial<Record<SiteLang, Record<string, string>>> = {
+  id: {
+    "1529626455594-4ff0802cfb7e": "1773899337957-098246c21026", // singer avatar
+    "1493225457124-a3eb161ffa5f": "1748597603496-a0d58f4d7932", // singer on stage
+    "1556157382-97eda2d62296": "1546567850-8a49d669d37a", // chef avatar
+    "1504674900247-0877df9cc836": "1680674774705-90b4904b3a7f", // nasi goreng
+    "1546069901-ba9599a7e63c": "1696385793103-71f51f6fd3b7", // sate
+    "1565958011703-44f9829ba187": "1758250967379-e041e6207190", // es cendol
+    "1534528741775-53994a69daeb": "1780396700817-2ec700591808", // photographer avatar
+    "1554080353-a576cf803bda": "1537996194471-e657df975ab4", // Pura Ulun Danu Bratan
+    "1542038784456-1ea8e935640e": "1518548419970-58e3b4079ab2", // Tanah Lot
+    "1525134479668-1bee5c7c6845": "1787154604226-30963004641f", // coach avatar
+    "1571019613454-1cb2f99b2d8b": "1787154604266-e29f25f07056", // runner, Jakarta
+    "1441986300917-64674bd600d8": "1642473194881-c7425b3789f1", // traditional market
+    "1517841905240-472988babdf9": "1562904403-a5106bef8319", // creator
+  },
+};
+
+/** The `/landing/…webp` path to use in `lang`, swapped for a local photo when there is one. */
+export function localPhoto(src: string, lang: SiteLang): string {
+  const map = PHOTO_SWAP[lang];
+  const id = map && src.match(/^\/landing\/(.+)-\d+x\d+\.webp$/)?.[1];
+  return id && map[id] ? src.replace(id, map[id]) : src;
+}
+
+/** Applies `localPhoto` to every landing photo path inside plain data. */
+export function localizePhotos<T>(data: T, lang: SiteLang): T {
+  if (!PHOTO_SWAP[lang]) return data;
+  return JSON.parse(JSON.stringify(data).replace(/\/landing\/[^"]+?\.webp/g, (src) => localPhoto(src, lang))) as T;
+}
+
 /** Blocks mirror real link types a Bitlink profile can render. */
 export type ExampleBlock =
   | { kind: "link"; title: string; thumb?: string; animation?: string }
@@ -178,7 +214,7 @@ export const EXAMPLES: ExampleProfile[] = [
 
 const CACHE = new Map<SiteLang, ExampleProfile[]>();
 
-/** Example profiles with their copy translated (images, themes and handles are shared). */
+/** Example profiles with their copy translated and, where a market has them, local photos. */
 export function getExamples(lang: SiteLang): ExampleProfile[] {
   const hit = CACHE.get(lang);
   if (hit) return hit;
@@ -190,6 +226,9 @@ export function getExamples(lang: SiteLang): ExampleProfile[] {
     return {
       ...ex,
       verifiedLabel,
+      name: o.name ?? ex.name,
+      handle: o.handle ?? ex.handle,
+      domain: o.domain ?? ex.domain,
       tag: o.tag,
       role: o.role,
       bio: o.bio,
@@ -204,8 +243,9 @@ export function getExamples(lang: SiteLang): ExampleProfile[] {
       }),
     } satisfies ExampleProfile;
   });
-  CACHE.set(lang, out);
-  return out;
+  const localized = localizePhotos(out, lang);
+  CACHE.set(lang, localized);
+  return localized;
 }
 
 /** Smaller tiles for the scrolling showcase strip. */

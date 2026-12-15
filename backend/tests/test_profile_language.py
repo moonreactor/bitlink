@@ -7,7 +7,7 @@ PROFILE = "/api/v1/me/profile"
 
 @pytest.mark.parametrize(
     ("sent", "stored"),
-    [("es", "es"), ("pt", "pt"), ("en", "en"), ("ES", "es"), ("es-AR", "es"), ("pt-BR", "pt")],
+    [("es", "es"), ("pt", "pt"), ("en", "en"), ("id", "id"), ("ES", "es"), ("es-AR", "es"), ("pt-BR", "pt"), ("id-ID", "id")],
 )
 def test_register_stores_the_signup_language(client, sent, stored):
     headers = register(client, "alice", language=sent)
@@ -56,3 +56,10 @@ def test_other_updates_do_not_touch_language(client):
 
 def test_update_requires_auth(client):
     assert client.patch(PROFILE, json={"language": "es"}).status_code == 401
+
+
+def test_update_language_accepts_indonesian(client):
+    headers = register(client, "alice")
+    res = client.patch(PROFILE, json={"language": "id"}, headers=headers)
+    assert res.status_code == 200
+    assert client.get("/api/v1/public/alice").json()["language"] == "id"

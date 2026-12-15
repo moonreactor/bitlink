@@ -111,7 +111,7 @@ export function shortenerLd(lang: SiteLang) {
   return {
     "@type": "WebApplication",
     "@id": `${WEB}${path}#app`,
-    name: { en: "Bitlink free URL shortener", es: "Acortador de links gratis de Bitlink", pt: "Encurtador de links grátis do Bitlink" }[lang],
+    name: { en: "Bitlink free URL shortener", es: "Acortador de links gratis de Bitlink", pt: "Encurtador de links grátis do Bitlink", id: "Pemendek link gratis Bitlink" }[lang],
     url: `${WEB}${path}`,
     inLanguage: LANG_LABEL[lang].html,
     applicationCategory: "UtilitiesApplication",
@@ -122,11 +122,13 @@ export function shortenerLd(lang: SiteLang) {
       en: "Shorten links for free: no sign-up and no limits. A free account shows clicks by day, country, device and source and keeps your links forever (anonymous links are kept for 60 days).",
       es: "Acortá links gratis, sin registro y sin límites. Con una cuenta gratis ves clics por día, país, dispositivo y origen y conservás tus links para siempre (los anónimos se conservan 60 días).",
       pt: "Encurte links de graça: sem cadastro e sem limites. Com uma conta grátis você vê cliques por dia, país, dispositivo e origem e mantém seus links para sempre (os anônimos ficam guardados por 60 dias).",
+      id: "Pendekkan link secara gratis: tanpa daftar dan tanpa batas. Dengan akun gratis kamu bisa melihat klik per hari, negara, perangkat, dan sumber serta menyimpan link selamanya (link tanpa akun disimpan 60 hari).",
     }[lang],
     featureList: {
       en: ["No sign-up", "Unlimited links", "Links never expire with a free account", "Clicks by country, device and source with a free account", "QR codes", "UTMs and device/country rules"],
       es: ["Sin registro", "Links ilimitados", "Sin vencimiento con cuenta gratis", "Clics por país, dispositivo y origen con cuenta gratis", "Códigos QR", "UTMs y reglas por dispositivo y país"],
       pt: ["Sem cadastro", "Links ilimitados", "Sem expiração com conta grátis", "Cliques por país, dispositivo e origem com conta grátis", "QR codes", "UTMs e regras por dispositivo e país"],
+      id: ["Tanpa daftar", "Link tanpa batas", "Tidak kedaluwarsa dengan akun gratis", "Klik per negara, perangkat, dan sumber dengan akun gratis", "Kode QR", "UTM dan aturan per perangkat dan negara"],
     }[lang],
     publisher: { "@id": ORG_ID },
   };

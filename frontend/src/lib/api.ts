@@ -1,6 +1,7 @@
 import type { SuspiciousReason } from "./suspicious";
 import type { VerificationType } from "@/lib/verification";
 import type {
+  AdminShowcaseItem,
   AdminShowcaseList,
   ShowcaseAnswer,
   AdminVerificationRequestItem,
@@ -286,6 +287,8 @@ export const adminApi = {
     const qs = sp.toString();
     return request<AdminShowcaseList>(`/admin/showcase${qs ? `?${qs}` : ""}`, {}, token);
   },
+  inviteToShowcase: (token: string, profileId: string) =>
+    request<AdminShowcaseItem>(`/admin/showcase/${profileId}/invite`, { method: "POST" }, token),
   recheckVerificationProof: (token: string, id: string) =>
     request<AdminVerificationRequestItem>(
       `/admin/verification-requests/${id}/check`,

@@ -1,4 +1,4 @@
-"""Copy and HTML for every email, in the profile's language (en / es / pt).
+"""Copy and HTML for every email, in the profile's language (en / es / pt / id).
 
 Each kind has a subject, a preheader (inbox preview), a heading, paragraphs and one CTA.
 Values in ``{braces}`` come from the context passed to :func:`render`; they are HTML-escaped.
@@ -9,7 +9,7 @@ from __future__ import annotations
 import html
 from dataclasses import dataclass
 
-LANGUAGES = ("en", "es", "pt")
+LANGUAGES = ("en", "es", "pt", "id")
 DEFAULT_LANGUAGE = "en"
 
 # Kinds that respect the "tips & summaries" opt-out. The rest are about the account itself.
@@ -52,6 +52,17 @@ COPY: dict[str, dict[str, dict]] = {
             ],
             "cta": "Configurar minha página",
         },
+        "id": {
+            "subject": "Selamat datang di Bitlink, {name} 👋",
+            "preheader": "Halamanmu sudah online. Begini cara membuatnya menarik.",
+            "heading": "Halamanmu sudah online!",
+            "body": [
+                "Halo {name}, selamat datang di Bitlink. Halamanmu sudah online di <b>{profile_url}</b>.",
+                "Tiga langkah cepat agar siap dibagikan: pasang foto, tulis bio satu baris, dan tambahkan link terpentingmu.",
+                "Lalu tempel link-mu di bio Instagram, TikTok, atau YouTube, dan selesai.",
+            ],
+            "cta": "Atur halamanku",
+        },
     },
     "password_reset": {
         "en": {
@@ -83,6 +94,16 @@ COPY: dict[str, dict[str, dict]] = {
                 "O botão abaixo vale por 1 hora. Se não foi você, ignore este email — sua senha continua a mesma.",
             ],
             "cta": "Escolher nova senha",
+        },
+        "id": {
+            "subject": "Atur ulang kata sandi Bitlink kamu",
+            "preheader": "Link ini berlaku selama 1 jam.",
+            "heading": "Atur ulang kata sandi",
+            "body": [
+                "Seseorang (semoga kamu) meminta untuk mengatur ulang kata sandi akun Bitlink kamu.",
+                "Tombol di bawah berlaku selama 1 jam. Kalau bukan kamu, abaikan email ini — kata sandimu tidak berubah.",
+            ],
+            "cta": "Buat kata sandi baru",
         },
     },
     "complete_profile": {
@@ -121,6 +142,18 @@ COPY: dict[str, dict[str, dict]] = {
             ],
             "cta": "Terminar minha página",
             "missing": {"avatar": "Uma foto de perfil", "bio": "Uma bio curta", "links": "Seu primeiro link"},
+        },
+        "id": {
+            "subject": "{name}, halamanmu hampir siap",
+            "preheader": "Tinggal beberapa detail lagi dan siap dibagikan.",
+            "heading": "Halamanmu hampir siap",
+            "body": [
+                "Halaman dengan foto, bio singkat, dan beberapa link jauh lebih sering dikunjungi dan diklik. Di halamanmu masih kurang:",
+                "{missing}",
+                "Setelah lengkap, kamu juga bisa mengajukan <b>lencana terverifikasi</b> ✓.",
+            ],
+            "cta": "Lengkapi halamanku",
+            "missing": {"avatar": "Foto profil", "bio": "Bio singkat", "links": "Link pertamamu"},
         },
     },
     "share_link": {
@@ -184,6 +217,26 @@ COPY: dict[str, dict[str, dict]] = {
                 "Um QR code na sua loja, em cartões ou embalagens",
             ],
         },
+        "id": {
+            "subject": "{name}, sudah bagikan Bitlink-mu belum?",
+            "preheader": "Satu link untuk semua yang kamu lakukan — taruh di mana-mana.",
+            "heading": "Taruh link-mu di mana-mana",
+            "body": [
+                "Halamanmu <b>{profile_url}</b> sudah berisi link-linkmu. Sekarang bagian yang membuatnya berguna: membuat orang datang ke sana.",
+                "Idenya sederhana — satu link yang merangkum semua yang kamu lakukan. Pasang di semua tempat kamu aktif:",
+                "{places}",
+                "Kalau ada yang berubah, cukup perbarui sekali di Bitlink dan semuanya ikut berubah, tanpa mengedit setiap bio.",
+            ],
+            "cta": "Bagikan halamanku",
+            "places": [
+                "Bio Instagram dan TikTok",
+                "Deskripsi channel YouTube kamu",
+                "Status dan profil WhatsApp kamu",
+                "X, Threads, Facebook, dan LinkedIn",
+                "Website dan tanda tangan email kamu",
+                "Kode QR di toko, kartu nama, atau kemasan",
+            ],
+        },
     },
     "add_links": {
         "en": {
@@ -219,6 +272,17 @@ COPY: dict[str, dict[str, dict]] = {
             ],
             "cta": "Adicionar um link",
         },
+        "id": {
+            "subject": "Ada lagi yang mau dibagikan, {name}?",
+            "preheader": "Ide untuk link kamu berikutnya.",
+            "heading": "Ada lagi yang mau dibagikan?",
+            "body": [
+                "Halamanmu punya {link_count} link. Setiap link adalah satu cara lagi bagi audiensmu untuk menemukanmu.",
+                "Ide: video atau postingan terbarumu, playlist, toko atau produkmu, tombol kontak lewat WhatsApp atau email, atau sebuah acara.",
+                "Tips: pakai <b>bagian</b> untuk mengelompokkannya dan tonjolkan yang terpenting.",
+            ],
+            "cta": "Tambah link",
+        },
     },
     "verification_invite": {
         "en": {
@@ -253,6 +317,17 @@ COPY: dict[str, dict[str, dict]] = {
                 "Pedir leva um minuto — analisamos cada pedido manualmente.",
             ],
             "cta": "Pedir verificação",
+        },
+        "id": {
+            "subject": "Kamu sudah bisa mengajukan lencana terverifikasi ✓",
+            "preheader": "Tunjukkan ke pengunjung bahwa ini benar-benar kamu.",
+            "heading": "Halamanmu bisa diverifikasi",
+            "body": [
+                "Kabar baik, {name}: halamanmu memenuhi syarat untuk <b>lencana terverifikasi</b>.",
+                "Lencana ini menunjukkan ke pengunjung bahwa halamanmu yang asli, muncul di kode QR kamu, dan melindungi namamu: kami memblokir username yang mirip dan memberi tahu kalau ada yang mencoba menyamar sebagai kamu.",
+                "Mengajukannya hanya semenit — setiap pengajuan kami tinjau secara manual.",
+            ],
+            "cta": "Ajukan verifikasi",
         },
     },
     "verification_approved": {
@@ -307,6 +382,85 @@ COPY: dict[str, dict[str, dict]] = {
                 "note": "Você pode mudar sua resposta quando quiser nesses mesmos botões.",
             },
         },
+        "id": {
+            "subject": "Kamu sudah terverifikasi ✓",
+            "preheader": "Lencanamu sudah tampil di halamanmu.",
+            "heading": "Kamu sudah terverifikasi!",
+            "body": [
+                "Selamat, {name}. Halamanmu kini menampilkan lencana terverifikasi, begitu juga kode QR kamu.",
+                "Mulai sekarang kami memblokir username yang mirip dengan milikmu dan memberi tahu kalau ada yang mencoba menyamar sebagai kamu.",
+            ],
+            "cta": "Lihat halamanku",
+            "showcase": {
+                "heading": "Boleh kami tampilkan kamu di Bitlink?",
+                "text": "Kami ingin menampilkan profil terverifikasi di situs dan promosi kami, lengkap dengan nama, foto, dan link ke halamanmu. Ini cara lain agar orang baru menemukanmu. Apakah kamu mengizinkan?",
+                "accept": "Ya, saya setuju",
+                "decline": "Tidak, terima kasih",
+                "note": "Kamu bisa mengubah jawabanmu kapan saja lewat tombol yang sama.",
+            },
+        },
+    },
+    "showcase_invite": {
+        "en": {
+            "subject": "{name}, can we feature you on Bitlink?",
+            "preheader": "We'd love to showcase your verified page.",
+            "heading": "We'd love to feature your page",
+            "body": [
+                "Hi {name}, your page <b>{profile_url}</b> has the verified badge and we'd love to show it as one of Bitlink's reference profiles.",
+            ],
+            "showcase": {
+                "heading": "Do we have your permission?",
+                "text": "We'd feature verified profiles on our website and in our promotion (social media, ads, newsletters), with your name, your photo and a link to your page. It's another way for new people to find you.",
+                "accept": "Yes, I accept",
+                "decline": "No, thanks",
+                "note": "You can change your answer anytime from these same buttons.",
+            },
+        },
+        "es": {
+            "subject": "{name}, ¿te mostramos en Bitlink?",
+            "preheader": "Queremos destacar tu página verificada.",
+            "heading": "Queremos destacar tu página",
+            "body": [
+                "Hola {name}, tu página <b>{profile_url}</b> tiene el badge de verificado y nos encantaría mostrarla como uno de los perfiles referentes de Bitlink.",
+            ],
+            "showcase": {
+                "heading": "¿Nos das permiso?",
+                "text": "Destacaríamos perfiles verificados en nuestra web y en nuestra promoción (redes sociales, anuncios, newsletters), con tu nombre, tu foto y un enlace a tu página. Es otra forma de que nuevas personas lleguen a ti.",
+                "accept": "Sí, acepto",
+                "decline": "No, gracias",
+                "note": "Puedes cambiar tu respuesta cuando quieras desde estos mismos botones.",
+            },
+        },
+        "pt": {
+            "subject": "{name}, podemos mostrar você no Bitlink?",
+            "preheader": "Queremos destacar sua página verificada.",
+            "heading": "Queremos destacar sua página",
+            "body": [
+                "Oi {name}, sua página <b>{profile_url}</b> tem o selo de verificado e adoraríamos mostrá-la como um dos perfis de referência do Bitlink.",
+            ],
+            "showcase": {
+                "heading": "Você nos dá permissão?",
+                "text": "Destacaríamos perfis verificados no nosso site e na nossa divulgação (redes sociais, anúncios, newsletters), com seu nome, sua foto e um link para sua página. É mais uma forma de novas pessoas chegarem até você.",
+                "accept": "Sim, aceito",
+                "decline": "Não, obrigado",
+                "note": "Você pode mudar sua resposta quando quiser nesses mesmos botões.",
+            },
+        },
+        "id": {
+            "subject": "{name}, boleh kami tampilkan kamu di Bitlink?",
+            "preheader": "Kami ingin menampilkan halaman terverifikasimu.",
+            "heading": "Kami ingin menampilkan halamanmu",
+            "body": [
+                "Halo {name}, halamanmu <b>{profile_url}</b> punya lencana terverifikasi dan kami ingin menampilkannya sebagai salah satu profil rujukan Bitlink.",
+            ],
+            "showcase": {
+                "heading": "Apakah kamu mengizinkan?",
+                "text": "Kami akan menampilkan profil terverifikasi di situs dan promosi kami (media sosial, iklan, newsletter), lengkap dengan nama, foto, dan link ke halamanmu. Ini cara lain agar orang baru menemukanmu.",
+                "accept": "Ya, saya setuju",
+                "decline": "Tidak, terima kasih",
+                "note": "Kamu bisa mengubah jawabanmu kapan saja lewat tombol yang sama.",
+            },
+        },
     },
     "verification_rejected": {
         "en": {
@@ -345,6 +499,18 @@ COPY: dict[str, dict[str, dict]] = {
             "cta": "Ver requisitos",
             "note_label": "Nota do revisor:",
         },
+        "id": {
+            "subject": "Soal pengajuan verifikasimu",
+            "preheader": "Kali ini belum bisa kami setujui.",
+            "heading": "Kali ini kami belum bisa memverifikasi halamanmu",
+            "body": [
+                "Halo {name}, kami sudah meninjau pengajuan lencana terverifikasimu dan belum bisa menyetujuinya.",
+                "{note}",
+                "Kamu bisa mengajukan lagi dalam 14 hari. Sangat membantu kalau kamu menyertakan link profil resmi yang menyebut halaman Bitlink-mu.",
+            ],
+            "cta": "Lihat persyaratan",
+            "note_label": "Catatan peninjau:",
+        },
     },
     "identity_alert": {
         "en": {
@@ -376,6 +542,16 @@ COPY: dict[str, dict[str, dict]] = {
                 "Já bloqueamos nomes de usuário parecidos. Veja os detalhes e denuncie qualquer página que copie você.",
             ],
             "cta": "Ver alertas",
+        },
+        "id": {
+            "subject": "Mungkin ada yang menyamar sebagai kamu",
+            "preheader": "{alert_count} peringatan penyamaran baru di akunmu.",
+            "heading": "Kemungkinan penyamaran",
+            "body": [
+                "Halo {name}, kami menemukan {alert_count} percobaan baru memakai nama yang mirip denganmu di Bitlink (misalnya <b>{subject}</b>).",
+                "Kami sudah memblokir username yang mirip. Lihat detailnya dan laporkan halaman yang meniru kamu.",
+            ],
+            "cta": "Lihat peringatan",
         },
     },
     "weekly_summary": {
@@ -418,6 +594,19 @@ COPY: dict[str, dict[str, dict]] = {
             "stats": {"views": "visitas", "clicks": "cliques em links"},
             "top_link": "Seu link mais clicado: <b>{title}</b>.",
         },
+        "id": {
+            "subject": "Minggumu di Bitlink: {views} kunjungan",
+            "preheader": "{views} kunjungan dan {clicks} klik dalam 7 hari terakhir.",
+            "heading": "7 hari terakhirmu",
+            "body": [
+                "Halo {name}, begini performa halamanmu minggu ini:",
+                "{stats}",
+                "{top_link}",
+            ],
+            "cta": "Lihat statistik",
+            "stats": {"views": "kunjungan", "clicks": "klik link"},
+            "top_link": "Link dengan klik terbanyak: <b>{title}</b>.",
+        },
     },
 }
 
@@ -436,6 +625,11 @@ FOOTER = {
         "marketing": "Você recebe estas dicas porque tem uma conta no Bitlink.",
         "unsubscribe": "Cancelar dicas e resumos",
         "service": "Este é um email de serviço sobre sua conta do Bitlink.",
+    },
+    "id": {
+        "marketing": "Kamu menerima tips ini karena kamu punya akun Bitlink.",
+        "unsubscribe": "Berhenti berlangganan tips dan ringkasan",
+        "service": "Ini adalah email layanan tentang akunmu di Bitlink.",
     },
 }
 
@@ -573,8 +767,16 @@ def render(
         if marketing
         else html.escape(footer["service"])
     )
-    cta_label = html.escape(copy["cta"])
-    safe_cta = html.escape(cta_url, quote=True)
+    # Kinds whose only action is the showcase question have no main button.
+    cta_html = ""
+    if copy.get("cta"):
+        cta_html = (
+            '<table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:8px"><tr>'
+            '<td style="border-radius:999px;background:#6d28d9">'
+            f'<a href="{html.escape(cta_url, quote=True)}" style="display:inline-block;padding:13px 26px;font-size:15px;'
+            f'font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px">{html.escape(copy["cta"])}</a>'
+            "</td></tr></table>"
+        )
     body_html = "".join(
         f'<div style="margin:0 0 16px;font-size:16px;line-height:1.55;color:#374151">{p}</div>'
         for p in paragraphs
@@ -593,16 +795,16 @@ def render(
 <tr><td style="background:#ffffff;border-radius:18px;padding:32px 28px;border:1px solid #ece9f7">
 <h1 style="margin:0 0 18px;font-size:24px;line-height:1.25;color:#111827">{heading}</h1>
 {body_html}
-<table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:8px"><tr><td style="border-radius:999px;background:#6d28d9">
-<a href="{safe_cta}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px">{cta_label}</a>
-</td></tr></table>
+{cta_html}
 {showcase_html}
 </td></tr>
 <tr><td style="padding:18px 8px;font-size:12px;line-height:1.5;color:#9ca3af;text-align:center">{footer_html}</td></tr>
 </table></td></tr></table></body></html>"""
 
     text_parts = [_strip_tags(heading), ""] + [_strip_tags(p) for p in paragraphs]
-    text_parts += ["", f"{copy['cta']}: {cta_url}"] + showcase_text
+    if copy.get("cta"):
+        text_parts += ["", f"{copy['cta']}: {cta_url}"]
+    text_parts += showcase_text
     text_parts += ["", footer["service"] if not marketing else footer["marketing"]]
     if marketing:
         text_parts.append(f"{footer['unsubscribe']}: {unsubscribe_url}")

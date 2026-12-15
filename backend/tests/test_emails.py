@@ -59,7 +59,8 @@ def test_every_kind_renders_in_every_language():
             assert out.subject and "{" not in out.subject
             if "{name}" in str(COPY[kind][lang]["body"]):
                 assert "Ana &lt;b&gt;" in out.html  # values are escaped
-            assert "https://example.com/x" in out.text
+            if COPY[kind][lang].get("cta"):
+                assert "https://example.com/x" in out.text
 
 
 def test_welcome_email_in_profile_language(client, db, outbox):
@@ -70,6 +71,13 @@ def test_welcome_email_in_profile_language(client, db, outbox):
     assert "List-Unsubscribe" not in outbox[0].get("headers", {})
     log = db.query(EmailLog).one()
     assert (log.kind, log.language, log.status) == ("welcome", "es", "sent")
+
+
+def test_indonesian_user_gets_indonesian_emails(client, db, outbox):
+    register(client, "dewi", language="id")
+    assert outbox[0]["subject"].startswith("Selamat datang di Bitlink")
+    log = db.query(EmailLog).one()
+    assert (log.kind, log.language, log.status) == ("welcome", "id", "sent")
 
 
 def test_password_reset_sends_link(client, db, outbox):

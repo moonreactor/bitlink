@@ -7,6 +7,7 @@ const BADGE: Record<SiteLang, string> = {
   en: "bitlink.click",
   es: "bitlink.click/es",
   pt: "bitlink.click/pt",
+  id: "bitlink.click/id",
 };
 
 /** Shared Open Graph card for solution, feature and tool landings. */

@@ -176,6 +176,56 @@ export const LINK_IN_BIO_COPY: Record<SiteLang, Copy> = {
       { href: "/pt/blog/smart-link-musica-gratis", label: "Smart link de música grátis" },
     ],
   },
+  id: {
+    title: "Link di bio gratis: link tanpa batas dengan statistik | Bitlink",
+    description:
+      "Buat link di bio gratis dalam hitungan menit: link tanpa batas, bagian, YouTube dan Spotify, kode QR, dan statistik klik. Tanpa paket berbayar, tanpa kartu.",
+    h1: "Link di bio gratis, dengan link tanpa batas",
+    lead: "Satu link pendek — bitlink.click/namakamu — yang membuka halaman berisi semua yang kamu bagikan: toko, musik, video, WhatsApp, jadwal. Tempel di bio Instagram, TikTok, atau YouTube.",
+    cta: "Buat link di bio saya",
+    ctaNote: "Gratis selamanya. Tanpa paket berbayar, tanpa kartu.",
+    featuresTitle: "Semua termasuk, gratis",
+    features: [
+      { title: "Link dan bagian tanpa batas", text: "Kelompokkan link dalam bagian berjudul dan tampilkan sebagai daftar atau grid." },
+      { title: "Smart link musik dan embed", text: "Tempel link lagu: kartu dengan Spotify, Apple Music, YouTube Music, dan Deezer plus cuplikan 30 detik. Video YouTube diputar langsung di halaman kamu." },
+      { title: "Statistik klik", text: "Kunjungan, klik per link, sumber, negara, dan perangkat, dengan ekspor CSV." },
+      { title: "Link pendek dan kode QR", text: "Satu link pendek dan kode QR untuk setiap kampanye, dengan UTM." },
+      { title: "Jualan dengan komisi 0%", text: "Kartu produk dengan link pembayaran atau link Shopee, Tokopedia, dan WhatsApp kamu." },
+      { title: "Domain sendiri", text: "Hubungkan domain milikmu supaya link di bio jadi lebih pendek." },
+    ],
+    compareTitle: "Bitlink vs paket gratis pada umumnya",
+    compareHead: ["", "Bitlink", "Paket gratis biasa"],
+    compareRows: [
+      ["Link di halaman kamu", "Tanpa batas", "Sering dibatasi"],
+      ["Statistik klik", "Termasuk", "Sering berbayar"],
+      ["Link pendek + kode QR", "Tanpa batas", "Tidak termasuk atau dibatasi"],
+      ["Domain sendiri", "Gratis", "Berbayar"],
+      ["Harga", "Rp 0", "Rp 0 dengan tawaran upgrade"],
+    ],
+    stepsTitle: "Cara membuat link di bio",
+    steps: [
+      "Daftar gratis dan amankan bitlink.click/namakamu.",
+      "Tambahkan link, bagian, dan embed; taruh tujuan utama kamu paling atas.",
+      "Pilih tema, warna, dan font.",
+      "Tempel link-nya di bio Instagram, TikTok, dan YouTube.",
+    ],
+    faqTitle: "Pertanyaan yang sering diajukan",
+    faqs: [
+      { q: "Apa itu link di bio?", a: "Satu link yang kamu pasang di bio media sosial dan membuka halaman berisi semua link kamu. Sering juga disebut bio link, biolink, atau link bio." },
+      { q: "Apakah link di bio Bitlink benar-benar gratis?", a: "Ya. Semua fitur gratis: link tanpa batas, statistik, link pendek, kode QR, dan domain sendiri. Tidak ada paket berbayar." },
+      { q: "Apakah bisa dipakai di Instagram dan TikTok?", a: "Bisa. Tempel bitlink.click/namakamu di kolom situs web profil Instagram, TikTok, YouTube, X, atau Threads kamu." },
+      { q: "Berapa banyak link yang bisa dipasang di bio Instagram?", a: "Instagram menerima hingga 5 link di profil, tapi hanya menampilkan yang pertama. Dengan Bitlink, link pertama itu membuka halaman dengan link sebanyak yang kamu mau." },
+      { q: "Apakah Bitlink sama dengan Bitly atau Linktree?", a: "Tidak. Bitlink adalah produk independen: alternatif gratis untuk Linktree sebagai halaman bio dan untuk Bitly sebagai link pendek." },
+    ],
+    guidesTitle: "Panduan",
+    guides: [
+      { href: "/id/blog/apa-itu-link-di-bio", label: "Apa itu link di bio?" },
+      { href: "/id/blog/cara-menaruh-banyak-link-di-bio-instagram", label: "Cara menaruh banyak link di bio Instagram" },
+      { href: "/id/blog/cara-memasang-link-di-bio-tiktok", label: "Cara memasang link di bio TikTok" },
+      { href: "/id/blog/jualan-di-instagram-tanpa-toko-online", label: "Jualan di Instagram tanpa toko online" },
+      { href: "/id/buat-link-whatsapp", label: "Buat link WhatsApp (wa.me) gratis" },
+    ],
+  },
 };
 
 export function LinkInBioPage({ lang }: { lang: SiteLang }) {

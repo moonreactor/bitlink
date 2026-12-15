@@ -157,5 +157,52 @@ export const CHECKER_TOOL: Record<SiteLang, Solution> = {
         label: "Como saber para onde um link curto leva"
       }
     ]
+  },
+  id: {
+    "slug": "cek-link-pendek",
+    "nav": "Cek link pendek",
+    "title": "Cek link pendek Bitlink: lihat tujuannya | Bitlink",
+    "description": "Tempel link bitlink.click dan lihat tujuan serta pembuatnya, tanpa membukanya dan tanpa menambah klik. Gratis.",
+    "h1": "Lihat ke mana Bitlink mengarah sebelum membukanya",
+    "lead": "Tempel link bitlink.click untuk melihat tujuan, judul, dan pembuatnya. Tidak ada klik yang dihitung.",
+    "benefits": [
+      {
+        "title": "Cek sebelum klik",
+        "text": "Lihat tujuan sebenarnya dari link bitlink.click."
+      },
+      {
+        "title": "Tidak dihitung",
+        "text": "Mengecek tidak menambah klik di statistik link."
+      },
+      {
+        "title": "Siapa pembuatnya",
+        "text": "Menampilkan nama pembuat jika ia punya profil publik."
+      },
+      {
+        "title": "Sama seperti menambahkan +",
+        "text": "Menambahkan + di akhir link bitlink.click mana pun memberi hasil yang sama."
+      }
+    ],
+    "steps": [
+      "Tempel link bitlink.click.",
+      "Ketuk Cek.",
+      "Baca tujuan dan pembuatnya.",
+      "Buka hanya jika kamu memercayai tujuannya."
+    ],
+    "faqs": [
+      {
+        "q": "Apakah bisa untuk pemendek link lain?",
+        "a": "Tidak. Hanya mengecek link bitlink.click."
+      },
+      {
+        "q": "Apakah mengecek dihitung sebagai klik?",
+        "a": "Tidak. Pratinjau tidak mencatat klik."
+      },
+      {
+        "q": "Apakah tujuan link Bitlink diperiksa?",
+        "a": "Saat link dibuat, Bitlink memblokir tujuan yang ditandai oleh Google Safe Browsing, tapi selalu periksa sendiri tujuannya."
+      }
+    ],
+    "guides": []
   }
 };

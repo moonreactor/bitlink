@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import {
   articlePath,
   blogBase,
-  CATEGORIES,
+  getActiveCategories,
   categoryPath,
   getArticles,
   getCategory,
@@ -81,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: alt(Object.fromEntries(LANGS.map((l) => [l, blogBase(l)]))),
     });
 
-    for (const c of CATEGORIES[lang]) {
+    for (const c of getActiveCategories(lang)) {
       const inCat = articles.filter((a) => a.category === c.id);
       const catPaths: Partial<Record<Lang, string>> = {};
       for (const l of LANGS) {

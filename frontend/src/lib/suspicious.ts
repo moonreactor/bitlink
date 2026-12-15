@@ -66,6 +66,20 @@ export const SUSPICIOUS_COPY: Record<
       impersonation: "Possível falsificação de identidade de pessoa ou marca",
     },
   },
+  id: {
+    title: "Profil ini ditandai mencurigakan",
+    reasonLabel: "Alasan",
+    advice: "Hati-hati: jangan bagikan kata sandi, data pribadi, atau uang melalui link-nya.",
+    reasons: {
+      phishing: "Kemungkinan phishing (upaya mencuri data atau kata sandi)",
+      malware: "Kemungkinan malware atau unduhan berbahaya",
+      scam: "Kemungkinan penipuan",
+      spam: "Spam atau konten menyesatkan",
+      adult: "Konten dewasa tanpa peringatan",
+      illegal: "Kemungkinan produk atau aktivitas ilegal",
+      impersonation: "Kemungkinan menyamar sebagai orang atau merek lain",
+    },
+  },
 };
 
 /** The wording for a flag; null when it has no stated reason. */

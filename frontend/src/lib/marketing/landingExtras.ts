@@ -50,6 +50,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         text: "Aponte o mesmo link curto (e o QR) para URLs de cardápio diferentes conforme o turno; o código impresso continua igual.",
       },
     ],
+    id: [
+      {
+        "title": "QR di meja → satu halaman",
+        "text": "Link pendek di balik kode yang dicetak membuka halaman Bitlink kamu: menu makan siang (PDF atau situs), reservasi, aplikasi pesan antar, dan WhatsApp, dikelompokkan dengan judul bagian."
+      },
+      {
+        "title": "Brunch akhir pekan atau menu Ramadan",
+        "text": "Atur tanggal mulai/selesai pada link brunch atau menu spesial agar hanya muncul di rentang tanggal itu; sembunyikan atau hapus setelah selesai."
+      },
+      {
+        "title": "Makan siang atau malam tanpa cetak ulang",
+        "text": "Arahkan link pendek (dan QR) yang sama ke URL menu berbeda sesuai jam; kode yang dicetak tetap sama."
+      }
+    ],
   },
   musicians: {
     en: [
@@ -93,6 +107,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         title: "Dia de estreia sem editar à meia-noite",
         text: "Programe o link do lançamento para o dia da estreia; opcionalmente proteja o press kit com senha só para a imprensa.",
       },
+    ],
+    id: [
+      {
+        "title": "Satu rilisan, empat platform",
+        "text": "Tambahkan blok Music release dari URL Spotify, Apple Music, YouTube Music, atau Deezer: artwork, tombol platform, cuplikan 30 detik, dan klik per platform di statistik."
+      },
+      {
+        "title": "Tur dan merchandise di samping musik",
+        "text": "Pasang link tiket dan kartu produk (checkout milikmu, komisi 0% dari Bitlink) di halaman yang sama dengan rilisan, plus tombol tip."
+      },
+      {
+        "title": "Hari rilis tanpa edit tengah malam",
+        "text": "Jadwalkan link rilisan untuk hari tayang; jika perlu, lindungi press kit dengan kata sandi khusus untuk media."
+      }
     ],
   },
   shops: {
@@ -138,6 +166,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         text: "Adicione um link do WhatsApp ao lado dos produtos e, se quiser, Meta Pixel ou Google Analytics na página para atribuição de anúncios.",
       },
     ],
+    id: [
+      {
+        "title": "Katalog tanpa bikin toko",
+        "text": "Kartu produk dengan foto, harga, dan tombol ke link Shopee, Tokopedia, PayPal, atau link pembayaran kamu — Bitlink tidak memproses pembayaran."
+      },
+      {
+        "title": "Satu link pendek per kampanye",
+        "text": "Buat bitlink.click/promo-gajian dengan kolom UTM terisi, sebarkan di Stories, lalu bandingkan sumbernya di statistik."
+      },
+      {
+        "title": "Pertanyaan lewat WhatsApp",
+        "text": "Tambahkan link WhatsApp di samping produk dan, jika mau, Meta Pixel atau Google Analytics di halaman untuk atribusi iklan."
+      }
+    ],
   },
   creators: {
     en: [
@@ -181,6 +223,20 @@ export const SOLUTION_EXAMPLES: Partial<Record<SolutionId, Record<SiteLang, Land
         title: "Sua marca na barra de endereço",
         text: "Conecte um subdomínio seu (TXT + CNAME) para a página de perfil e peça grátis o selo de verificado quando atender aos requisitos.",
       },
+    ],
+    id: [
+      {
+        "title": "Embed yang diputar di halaman",
+        "text": "Tempel URL YouTube atau Spotify sebagai tipe link tersebut agar bisa ditonton atau didengar tanpa keluar dari Bitlink."
+      },
+      {
+        "title": "Buktikan kerja sama berhasil",
+        "text": "Beri setiap sponsor link pendek dengan akhiran kustom (dan UTM), lalu ekspor klik ke CSV untuk laporan."
+      },
+      {
+        "title": "Merek kamu di bilah alamat",
+        "text": "Hubungkan subdomain milikmu (TXT + CNAME) untuk halaman profil dan ajukan lencana terverifikasi gratis jika memenuhi syarat."
+      }
     ],
   },
 };
@@ -229,6 +285,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         a: "Para um código editável e mensurável, sim: crie um link curto (ou encurte a URL da sua página) e gere o QR no painel. O gerador público grátis faz um código estático que não muda de destino.",
       },
     ],
+    id: [
+      {
+        "q": "Apakah menunya bisa berupa PDF?",
+        "a": "Bisa. Tambahkan link biasa yang mengarah ke PDF kamu (Drive, situs kamu, dll.). Bitlink tidak meng-hosting PDF untukmu."
+      },
+      {
+        "q": "Bisakah saya mengelompokkan makan siang, minuman, dan pesan antar?",
+        "a": "Bisa. Gunakan blok judul sebagai judul bagian dan taruh link terkait di bawahnya."
+      },
+      {
+        "q": "Apakah saya perlu link pendek untuk QR di meja?",
+        "a": "Untuk kode yang bisa diubah dan diukur, ya: buat link pendek (atau pendekkan URL halaman kamu) dan buat QR-nya di dasbor. Generator publik gratis membuat kode statis yang tujuannya tidak bisa diubah."
+      }
+    ],
   },
   musicians: {
     en: [
@@ -272,6 +342,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         q: "As gorjetas são cobradas dentro do Bitlink?",
         a: "As gorjetas usam a sua própria URL (por exemplo Ko-fi ou Mercado Pago). O Bitlink não processa esses pagamentos.",
       },
+    ],
+    id: [
+      {
+        "q": "Platform apa saja yang muncul di kartu rilisan?",
+        "a": "Bitlink menyusun tombol platform utama (termasuk Spotify, Apple Music, YouTube Music, dan Deezer) dari link yang kamu tempel. Statistik menampilkan klik per platform."
+      },
+      {
+        "q": "Apakah ada pre-save Spotify?",
+        "a": "Belum. Pengaturan yang umum adalah link rilisan terjadwal plus formulir email/telepon untuk mengabari penggemar."
+      },
+      {
+        "q": "Apakah tip dibayar di dalam Bitlink?",
+        "a": "Tip memakai URL milikmu sendiri (misalnya Saweria, Trakteer, atau Ko-fi). Bitlink tidak memproses pembayaran tersebut."
+      }
     ],
   },
   shops: {
@@ -317,6 +401,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         a: "Não. O domínio próprio é só para a página de perfil. Os links curtos continuam em bitlink.click.",
       },
     ],
+    id: [
+      {
+        "q": "Apakah Bitlink mengatur stok atau ongkir?",
+        "a": "Tidak. Bitlink menampilkan produk dan mengarahkan pembeli ke link pembayaran atau toko kamu."
+      },
+      {
+        "q": "Bisakah iPhone dan Android diarahkan ke toko berbeda?",
+        "a": "Bisa, di link pendek: atur aturan per perangkat agar setiap sistem membuka tujuan yang berbeda."
+      },
+      {
+        "q": "Apakah domain sendiri berlaku untuk link pendek?",
+        "a": "Tidak. Domain sendiri hanya untuk halaman profil. Link pendek tetap di bitlink.click."
+      }
+    ],
   },
   creators: {
     en: [
@@ -360,6 +458,20 @@ export const SOLUTION_EXTRA_FAQS: Partial<Record<SolutionId, Record<SiteLang, La
         q: "Posso exportar as estatísticas?",
         a: "Sim. Exporte cliques dos links (e inscritos) em CSV pelo painel.",
       },
+    ],
+    id: [
+      {
+        "q": "Embed apa saja yang bisa diputar di halaman?",
+        "a": "Tipe link YouTube dan Spotify tampil sebagai pemutar. URL lain terbuka sebagai link biasa."
+      },
+      {
+        "q": "Bisakah saya mengunci link untuk komunitas berbayar?",
+        "a": "Bisa. Lindungi link tertentu atau seluruh profil dengan kata sandi dan bagikan kata sandinya secara privat."
+      },
+      {
+        "q": "Bisakah statistik diekspor?",
+        "a": "Bisa. Ekspor klik link (dan pelanggan) ke CSV dari dasbor."
+      }
     ],
   },
 };
@@ -408,6 +520,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         text: "Baixe SVG quando o código for ampliado para vitrine ou embalagem; use PNG para Stories e WhatsApp.",
       },
     ],
+    id: [
+      {
+        "title": "Poster yang tahan perubahan URL",
+        "text": "Cetak QR dari bitlink.click/acara-kamu. Jika URL tiket berubah, ubah tujuan link pendeknya — poster tetap berlaku."
+      },
+      {
+        "title": "Warna dan foto di tengah",
+        "text": "Di alat QR pada dasbor kamu memilih warna depan/latar dan, jika mau, memasang foto profil di tengah (PNG)."
+      },
+      {
+        "title": "SVG untuk percetakan",
+        "text": "Unduh SVG saat kode diperbesar untuk etalase atau kemasan; pakai PNG untuk Stories dan WhatsApp."
+      }
+    ],
   },
   analytics: {
     en: [
@@ -451,6 +577,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         title: "CSV para relatórios",
         text: "Exporte cliques e inscritos quando uma marca ou um local pedir números.",
       },
+    ],
+    id: [
+      {
+        "title": "Halaman vs link",
+        "text": "Lihat kunjungan profil bersama klik per link untuk tahu apa yang dibuka setelah orang datang."
+      },
+      {
+        "title": "Sumber, negara, perangkat",
+        "text": "Rinci lalu lintas berdasarkan referrer, negara, dan perangkat di halaman dan di setiap link pendek."
+      },
+      {
+        "title": "CSV untuk laporan",
+        "text": "Ekspor klik dan pelanggan saat brand atau venue meminta angka."
+      }
     ],
   },
   "custom-domain": {
@@ -496,6 +636,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         text: "O Bitlink não cobra por domínio próprio; você só paga o domínio no registrador.",
       },
     ],
+    id: [
+      {
+        "title": "links.merekkamu.com",
+        "text": "Masukkan subdomain di Pengaturan → Domain sendiri, tambahkan TXT verifikasi, lalu CNAME, dan aktifkan HTTPS di penyedia DNS."
+      },
+      {
+        "title": "Hanya profil",
+        "text": "Pengunjung membuka link di bio kamu di domainmu. Link pendek tetap di bitlink.click/{code}."
+      },
+      {
+        "title": "Tanpa biaya dari Bitlink",
+        "text": "Bitlink tidak memungut biaya untuk domain sendiri; kamu hanya membayar domain di registrar."
+      }
+    ],
   },
   "music-smart-link": {
     en: [
@@ -540,6 +694,20 @@ export const FEATURE_EXAMPLES: Record<FeatureId, Record<SiteLang, LandingExample
         text: "Mantenha merch, datas e gorjetas no mesmo perfil para o smart link não ser um beco sem saída.",
       },
     ],
+    id: [
+      {
+        "title": "Tempel sekali",
+        "text": "Tempel URL lagu atau album dari platform yang didukung; Bitlink menyusun kartu multi-platform dengan artwork dan cuplikan jika tersedia."
+      },
+      {
+        "title": "Lihat di mana penggemar mendengarkan",
+        "text": "Statistik blok ini mencakup klik per platform (Spotify, Apple Music, YouTube Music, Deezer, …)."
+      },
+      {
+        "title": "Halaman yang sama dengan tiket",
+        "text": "Simpan merchandise, jadwal, dan tip di profil yang sama agar smart link tidak jadi jalan buntu."
+      }
+    ],
   },
 };
 
@@ -575,6 +743,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         a: "As leituras que abrem o link curto são registradas como cliques desse link (dia, país, dispositivo, origem).",
       },
     ],
+    id: [
+      {
+        "q": "Bisakah saya memasang logo di QR?",
+        "a": "Kamu bisa memasang foto profil di tengah kode PNG lewat dasbor. Sisakan margin dan kontras yang cukup agar mudah dipindai."
+      },
+      {
+        "q": "Apakah pindaian dihitung?",
+        "a": "Pindaian yang membuka link pendek dicatat sebagai klik link tersebut (hari, negara, perangkat, sumber)."
+      }
+    ],
   },
   analytics: {
     en: [
@@ -606,6 +784,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         q: "Posso adicionar Google Analytics ou Meta Pixel?",
         a: "Sim, você pode vinculá-los ao perfil público para as suas próprias tags, além do painel do Bitlink.",
       },
+    ],
+    id: [
+      {
+        "q": "Apakah link pendek tanpa akun punya statistik?",
+        "a": "Statistik klik dan penyimpanan jangka panjang memerlukan akun gratis. Link pendek tanpa akun disimpan 60 hari."
+      },
+      {
+        "q": "Bisakah saya menambahkan Google Analytics atau Meta Pixel?",
+        "a": "Bisa, kamu dapat menghubungkannya ke profil publik untuk tag milikmu sendiri, selain dasbor Bitlink."
+      }
     ],
   },
   "custom-domain": {
@@ -639,6 +827,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         a: "Você ativa HTTPS/SSL no provedor de DNS ou hospedagem para esse subdomínio.",
       },
     ],
+    id: [
+      {
+        "q": "Record DNS apa yang saya perlukan?",
+        "a": "Satu TXT untuk membuktikan kepemilikan dan satu CNAME dari subdomain ke Bitlink. Nilai persisnya muncul di Pengaturan setelah kamu memasukkan domain."
+      },
+      {
+        "q": "Siapa yang menerbitkan sertifikat HTTPS?",
+        "a": "Kamu mengaktifkan HTTPS/SSL di penyedia DNS atau hosting untuk subdomain tersebut."
+      }
+    ],
   },
   "music-smart-link": {
     en: [
@@ -670,6 +868,16 @@ export const FEATURE_EXTRA_FAQS: Record<FeatureId, Record<SiteLang, LandingFaq[]
         q: "O card pode ficar junto de embeds do YouTube?",
         a: "Sim. Combine blocos de lançamento com embeds do YouTube/Spotify, ingressos e produtos numa só página.",
       },
+    ],
+    id: [
+      {
+        "q": "Apakah saya perlu akun distributor di Bitlink?",
+        "a": "Tidak. Tempel link publik dari platform musik; Bitlink menyusun kartunya. Berfungsi untuk rilisan dari distributor mana pun."
+      },
+      {
+        "q": "Bisakah kartu ditampilkan bersama embed YouTube?",
+        "a": "Bisa. Gabungkan blok rilisan dengan embed YouTube/Spotify, tiket, dan produk dalam satu halaman."
+      }
     ],
   },
 };
