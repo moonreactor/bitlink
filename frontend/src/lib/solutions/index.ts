@@ -201,6 +201,55 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    fr: {
+      "slug": "restaurants",
+      "nav": "Restaurants",
+      "title": "Menu QR et page de liens pour restaurants, gratuit | Bitlink",
+      "description": "Une page gratuite pour ton restaurant : menu, réservations, livraison et WhatsApp derrière un seul QR code modifiable. Statistiques de scan incluses, sans abonnement.",
+      "h1": "Un QR sur la table, tout ce dont tes clients ont besoin",
+      "lead": "Mets ton menu, tes réservations, tes applis de livraison et WhatsApp sur une seule page rapide, et imprime un QR code que tu peux rediriger sans réimprimer.",
+      "benefits": [
+        {
+          "title": "Un QR code modifiable",
+          "text": "Le code pointe vers un lien court : tu peux changer le menu ou la promo derrière à tout moment."
+        },
+        {
+          "title": "Menu, réservations et livraison réunis",
+          "text": "Regroupe les liens en sections : carte du midi, boissons, réserver une table, commander en livraison, nous trouver."
+        },
+        {
+          "title": "Liens programmés",
+          "text": "Affiche un brunch du week-end ou un menu de fête uniquement quand il s’applique."
+        },
+        {
+          "title": "Sache ce qui est ouvert",
+          "text": "Clics par lien et scans par jour, pour savoir ce que cherchent tes clients."
+        }
+      ],
+      "steps": [
+        "Crée ta page et réserve le nom de ton restaurant.",
+        "Ajoute ton menu (un PDF ou un lien web), tes liens de réservation, de livraison et WhatsApp.",
+        "Crée un QR code et imprime-le pour les tables et la vitrine.",
+        "Regarde les clics chaque semaine et remonte le lien le plus utilisé."
+      ],
+      "faqs": [
+        {
+          "q": "Le menu QR est-il gratuit ?",
+          "a": "Oui. La page, le QR code, les liens courts et les statistiques sont gratuits, sans offres payantes."
+        },
+        {
+          "q": "Puis-je changer le menu sans réimprimer le QR ?",
+          "a": "Oui, tant que le QR pointe vers un lien court ou ta page : modifie la destination et le code imprimé continue de fonctionner."
+        },
+        {
+          "q": "Bitlink prend-il des commandes ou des paiements ?",
+          "a": "Non. Il renvoie vers tes outils de réservation, de livraison et de paiement ; Bitlink ne traite aucun paiement."
+        }
+      ],
+      "guides": [
+        { "slug": "menu-qr-code-restaurant", "label": "Menu QR code pour restaurants" }
+      ]
+    },
     id: {
       "slug": "restoran",
       "nav": "Restoran",
@@ -418,6 +467,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    fr: {
+      "slug": "musiciens",
+      "nav": "Musiciens",
+      "title": "Lien en bio gratuit pour musiciens avec smart links musicaux | Bitlink",
+      "description": "Une page pour tes sorties : Spotify, Apple Music, YouTube Music et Deezer sur une seule carte, avec extraits de 30 secondes et clics par plateforme. Gratuit.",
+      "h1": "Sors-le une fois, laisse chaque fan choisir sa plateforme",
+      "lead": "Un lien en bio pensé pour les sorties : cartes musicales, intégrations YouTube et Spotify, billets de concert, merch et pot à pourboires sur une seule page.",
+      "benefits": [
+        {
+          "title": "Cartes de sortie",
+          "text": "Une carte avec Spotify, Apple Music, YouTube Music et Deezer, plus un extrait de 30 secondes."
+        },
+        {
+          "title": "Clics par plateforme",
+          "text": "Vois où vont vraiment tes auditeurs."
+        },
+        {
+          "title": "Des fans que tu peux joindre",
+          "text": "Collecte des e-mails ou des numéros de téléphone depuis ta page."
+        },
+        {
+          "title": "Billets, merch et pourboires",
+          "text": "Les cartes produit renvoient vers ton propre paiement avec 0 % de commission, et il y a un bouton de pourboire."
+        }
+      ],
+      "steps": [
+        "Crée ta page avec ton nom d’artiste.",
+        "Ajoute une carte de sortie pour ton dernier morceau ou album.",
+        "Ajoute tes dates de concert, ton merch et tes vidéos.",
+        "Mets le lien dans tes bios Instagram, TikTok et YouTube."
+      ],
+      "faqs": [
+        {
+          "q": "Le smart link musical est-il gratuit ?",
+          "a": "Oui, extraits et clics par plateforme compris. Il n’y a pas d’offres payantes."
+        },
+        {
+          "q": "Puis-je programmer une sortie ?",
+          "a": "Tu peux programmer des liens pour qu’ils apparaissent le jour de la sortie."
+        },
+        {
+          "q": "Prenez-vous une commission sur le merch ou les pourboires ?",
+          "a": "Non. Tes fans paient sur ta propre plateforme."
+        }
+      ],
+      "guides": []
+    },
     id: {
       "slug": "musisi",
       "nav": "Musisi",
@@ -633,6 +729,55 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           slug: "metricas-link-na-bio",
           label: "Métricas do link na bio"
         }
+      ]
+    },
+    fr: {
+      "slug": "boutiques-en-ligne",
+      "nav": "Boutiques en ligne",
+      "title": "Lien en bio boutique gratuit pour vendeurs sur Instagram | Bitlink",
+      "description": "Présente tes produits avec leurs prix et tes propres liens de paiement depuis ta bio Instagram ou TikTok. 0 % de commission, UTM et Meta Pixel inclus.",
+      "h1": "Vends depuis ta bio sans monter de boutique",
+      "lead": "Des cartes produit avec photo, prix et ton lien de paiement (Stripe, PayPal, Lydia, Gumroad…), sur une page que tes abonnés ouvrent depuis Instagram ou TikTok.",
+      "benefits": [
+        {
+          "title": "Cartes produit",
+          "text": "Photo, prix et un bouton vers ton propre paiement."
+        },
+        {
+          "title": "0 % de commission",
+          "text": "Bitlink ne traite pas les paiements et ne prélève rien."
+        },
+        {
+          "title": "Mesure tes campagnes",
+          "text": "Liens courts UTM, Meta Pixel et Google Analytics."
+        },
+        {
+          "title": "Construis ta liste",
+          "text": "Collecte les e-mails ou numéros de téléphone des acheteurs intéressés."
+        }
+      ],
+      "steps": [
+        "Crée ta page.",
+        "Ajoute tes produits avec leurs liens de paiement.",
+        "Relie ton WhatsApp pour les questions.",
+        "Partage un lien court par campagne et compare les résultats."
+      ],
+      "faqs": [
+        {
+          "q": "Ai-je besoin d’une boutique en ligne ?",
+          "a": "Non. Il te faut un lien de paiement de ton prestataire ; Bitlink présente le produit et y envoie les acheteurs."
+        },
+        {
+          "q": "Y a-t-il une commission sur les ventes ?",
+          "a": "Bitlink prélève 0 %. Ton prestataire de paiement peut appliquer ses propres frais."
+        },
+        {
+          "q": "Gère-t-il les stocks ou les expéditions ?",
+          "a": "Non. Pour les stocks et les expéditions, utilise une plateforme e-commerce et renvoie vers elle."
+        }
+      ],
+      "guides": [
+        { "slug": "vendre-sur-instagram-sans-boutique-en-ligne", "label": "Vendre sur Instagram sans boutique en ligne" }
       ]
     },
     id: {
@@ -862,6 +1007,55 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           slug: "conectar-dominio-proprio",
           label: "Conectar domínio próprio"
         }
+      ]
+    },
+    fr: {
+      "slug": "createurs",
+      "nav": "Créateurs",
+      "title": "Lien en bio gratuit pour créateurs avec statistiques | Bitlink",
+      "description": "Une page pour tes vidéos, collabs et produits : intégrations, statistiques avec export CSV, liens courts, badge de vérification et ton propre domaine. Tout est gratuit.",
+      "h1": "Tout ton contenu derrière un lien que tu contrôles",
+      "lead": "Pour les créateurs YouTube, TikTok et Instagram : intègre tes dernières vidéos, regroupe tes liens et vois quelle plateforme t’envoie du monde.",
+      "benefits": [
+        {
+          "title": "Des intégrations qui se lisent",
+          "text": "YouTube et Spotify se lisent directement sur ta page."
+        },
+        {
+          "title": "Des statistiques exportables",
+          "text": "Sources, pays et clics par lien, avec CSV pour les bilans de marques."
+        },
+        {
+          "title": "Un lien court par collab",
+          "text": "Alias personnalisés et UTM pour prouver ce que chaque campagne a apporté."
+        },
+        {
+          "title": "Badge de vérification et ton domaine",
+          "text": "Demande la vérification gratuite et connecte un domaine que tu possèdes."
+        }
+      ],
+      "steps": [
+        "Réserve le même pseudo que sur tes réseaux.",
+        "Ajoute ton contenu récent et regroupe-le en sections.",
+        "Crée un lien court pour chaque sponsor.",
+        "Consulte les statistiques et joins-les à tes bilans."
+      ],
+      "faqs": [
+        {
+          "q": "C’est gratuit pour les créateurs ?",
+          "a": "Oui, toutes les fonctionnalités, sans offres payantes."
+        },
+        {
+          "q": "Puis-je montrer mes résultats aux marques ?",
+          "a": "Exporte tes statistiques en CSV et partage les clics par lien."
+        },
+        {
+          "q": "Puis-je utiliser mon propre domaine ?",
+          "a": "Oui, pour ta page de profil, sans frais de la part de Bitlink."
+        }
+      ],
+      "guides": [
+        { "slug": "qu-est-ce-qu-un-lien-en-bio", "label": "Qu’est-ce qu’un lien en bio" }
       ]
     },
     id: {
@@ -1105,6 +1299,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    fr: {
+      "slug": "whatsapp",
+      "nav": "WhatsApp",
+      "title": "Bitlink pour WhatsApp : un lien pour les groupes, le statut et Business | Bitlink",
+      "description": "Mets un seul Bitlink dans ton profil WhatsApp Business, épingle-le dans un groupe et vois combien de personnes l’ouvrent. Gratuit, sans abonnement.",
+      "h1": "Un seul lien pour tout ce que tu partages sur WhatsApp",
+      "lead": "Regroupe ton catalogue, ton formulaire, ta carte et tes réseaux sociaux sur une page, partage-la dans des groupes et des conversations, et vois lesquels sont ouverts.",
+      "benefits": [
+        {
+          "title": "Un lien au lieu de dix",
+          "text": "Regroupe tes liens sur une page et partage une seule adresse."
+        },
+        {
+          "title": "Épingle-le dans un groupe",
+          "text": "WhatsApp permet d’épingler jusqu’à quatre messages dans une discussion, pendant 24 heures, 7 jours ou indéfiniment."
+        },
+        {
+          "title": "Profil professionnel",
+          "text": "Utilise ton Bitlink comme site web dans ton profil WhatsApp Business pour que les gens accèdent à tous tes réseaux."
+        },
+        {
+          "title": "Sache d’où viennent les clics",
+          "text": "Ajoute ?src=whatsapp ou utilise le bouton WhatsApp de ton tableau de bord, et tes statistiques affichent « whatsapp »."
+        }
+      ],
+      "steps": [
+        "Crée ta page Bitlink et ajoute tes liens.",
+        "Copie ton lien avec le bouton WhatsApp du tableau de bord, ou ajoute ?src=whatsapp toi-même.",
+        "Colle-le dans ton profil WhatsApp Business ou envoie-le dans un groupe et épingle-le.",
+        "Consulte les clics dans tes statistiques."
+      ],
+      "faqs": [
+        {
+          "q": "Bitlink est-il connecté à WhatsApp ?",
+          "a": "Non. Bitlink n’est affilié ni à WhatsApp ni à Meta. Tu copies ton lien et tu le colles dans WhatsApp."
+        },
+        {
+          "q": "Puis-je épingler le lien dans un groupe ?",
+          "a": "Oui, si tu y es autorisé. Les administrateurs d’un groupe peuvent autoriser les membres à épingler des messages dans les autorisations du groupe, selon le centre d’aide de WhatsApp."
+        },
+        {
+          "q": "Pourquoi les clics depuis WhatsApp apparaissent-ils comme directs ?",
+          "a": "WhatsApp n’envoie pas de référent. Balise le lien avec ?src=whatsapp et Bitlink étiquette ces visites « whatsapp »."
+        }
+      ],
+      "guides": []
+    },
     id: {
       "slug": "whatsapp",
       "nav": "WhatsApp",
@@ -1320,6 +1561,56 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
           slug: "novidade-links-curtos",
           label: "Links curtos com UTM e regras"
         }
+      ]
+    },
+    fr: {
+      "slug": "evenements",
+      "nav": "Événements et billetterie",
+      "title": "Lien en bio et QR codes pour événements et billets, gratuit | Bitlink",
+      "description": "Une page pour ton événement : billets, programme, plan et WhatsApp, plus un QR code modifiable pour les affiches. Gratuit, avec statistiques de scans et de clics.",
+      "h1": "Un lien et un QR pour tout ton événement",
+      "lead": "Mets billets, programme, lieu et contact sur une seule page, et imprime un QR code que tu peux rediriger si quelque chose change.",
+      "benefits": [
+        {
+          "title": "Des billets sur ton propre paiement",
+          "text": "Les cartes produit envoient vers la billetterie que tu utilises déjà ; Bitlink ne prélève aucune commission."
+        },
+        {
+          "title": "Une affiche qui ne périme jamais",
+          "text": "Le QR pointe vers un lien court : tu peux changer la destination après l’impression."
+        },
+        {
+          "title": "Des liens qui apparaissent à l’heure",
+          "text": "Programme un lien pour qu’il s’affiche le jour de l’ouverture de la billetterie, ou masque-le après l’événement."
+        },
+        {
+          "title": "Sache ce qui marche",
+          "text": "Les clics et les sources par lien te disent si l’affiche, Instagram ou WhatsApp vend le plus."
+        }
+      ],
+      "steps": [
+        "Crée ta page et ajoute billets, programme, plan et contact.",
+        "Crée un lien court pour chaque canal : affiche, Instagram, WhatsApp, flyers.",
+        "Télécharge le QR en SVG pour l’impression.",
+        "Consulte les statistiques et mets à jour la destination si le plan change."
+      ],
+      "faqs": [
+        {
+          "q": "Bitlink vend-il les billets ?",
+          "a": "Non. Il renvoie vers la plateforme où tu les vends ; Bitlink ne traite aucun paiement."
+        },
+        {
+          "q": "Puis-je changer le QR après l’impression ?",
+          "a": "Oui, si le QR pointe vers un lien court ou une page Bitlink : change la destination et le code imprimé continue de fonctionner."
+        },
+        {
+          "q": "Puis-je masquer un lien après l’événement ?",
+          "a": "Tu peux programmer des liens pour qu’ils apparaissent et disparaissent."
+        }
+      ],
+      "guides": [
+        { "slug": "lien-en-bio-whatsapp-business", "label": "Lien en bio pour WhatsApp Business" },
+        { "slug": "creer-un-lien-whatsapp", "label": "Créer un lien WhatsApp" }
       ]
     },
     id: {
@@ -1539,6 +1830,53 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
         }
       ]
     },
+    fr: {
+      "slug": "impression",
+      "nav": "Impression et emballages",
+      "title": "QR codes et liens courts pour flyers, affiches et emballages | Bitlink",
+      "description": "Imprime un QR code modifiable sur des flyers, affiches, menus ou emballages et vois combien de personnes le scannent. SVG pour l’impression, gratuit, sans abonnement.",
+      "h1": "Imprime une fois, mets à jour quand tu veux",
+      "lead": "Relie le papier et l’écran : un QR qui pointe vers un lien court que tu peux modifier, avec des statistiques de scan et des données par pays et appareil.",
+      "benefits": [
+        {
+          "title": "SVG pour l’impression",
+          "text": "Télécharge le code en SVG pour qu’il reste net à toutes les tailles."
+        },
+        {
+          "title": "Modifiable après impression",
+          "text": "Modifie la destination du lien court et tous les codes imprimés suivent."
+        },
+        {
+          "title": "Un lien différent par support",
+          "text": "Un lien court par flyer, affiche ou boîte te dit lequel fonctionne."
+        },
+        {
+          "title": "Règles par appareil ou pays",
+          "text": "Envoie les téléphones vers l’app store et les ordinateurs vers le site, ou route par pays."
+        }
+      ],
+      "steps": [
+        "Crée un lien court avec un nom qui identifie le support, par exemple flyer-mars.",
+        "Ouvre QR codes, choisis des couleurs très contrastées et télécharge le SVG.",
+        "Teste l’épreuve imprimée avec deux téléphones avant le tirage complet.",
+        "Lis les statistiques et change la destination quand la campagne se termine."
+      ],
+      "faqs": [
+        {
+          "q": "Les QR codes imprimés expirent-ils ?",
+          "a": "Pas à cause d’une offre : Bitlink n’a pas d’offres payantes. Le code fonctionne tant que le lien court existe."
+        },
+        {
+          "q": "Quelle taille doit faire le QR ?",
+          "a": "Assez grand pour être scanné confortablement à la distance habituelle. Teste une épreuve avant d’imprimer."
+        },
+        {
+          "q": "Puis-je savoir quel flyer a été scanné ?",
+          "a": "Crée un lien court par flyer ou par lieu et compare leurs clics."
+        }
+      ],
+      "guides": []
+    },
     id: {
       "slug": "cetak",
       "nav": "Cetak dan kemasan",
@@ -1589,7 +1927,7 @@ export const SOLUTIONS: Record<SolutionId, Record<SiteLang, Solution>> = {
   }
 };
 
-const BASE: Record<SiteLang, string> = { en: "/solutions", es: "/es/soluciones", pt: "/pt/solucoes", id: "/id/solusi" };
+const BASE: Record<SiteLang, string> = { en: "/solutions", es: "/es/soluciones", pt: "/pt/solucoes", id: "/id/solusi", fr: "/fr/solutions" };
 
 export function solutionPath(id: SolutionId, lang: SiteLang): string {
   return `${BASE[lang]}/${SOLUTIONS[id][lang].slug}`;

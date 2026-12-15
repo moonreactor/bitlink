@@ -80,6 +80,20 @@ export const SUSPICIOUS_COPY: Record<
       impersonation: "Kemungkinan menyamar sebagai orang atau merek lain",
     },
   },
+  fr: {
+    title: "Ce profil a été signalé comme suspect",
+    reasonLabel: "Motif",
+    advice: "Sois prudent(e) : ne partage ni mot de passe, ni données personnelles, ni argent via ses liens.",
+    reasons: {
+      phishing: "Hameçonnage probable (tentative de vol de données ou de mots de passe)",
+      malware: "Logiciel malveillant ou téléchargement dangereux probable",
+      scam: "Arnaque probable",
+      spam: "Spam ou contenu trompeur",
+      adult: "Contenu pour adultes sans avertissement",
+      illegal: "Produit ou activité probablement illégal(e)",
+      impersonation: "Usurpation probable d’une personne ou d’une marque",
+    },
+  },
 };
 
 /** The wording for a flag; null when it has no stated reason. */

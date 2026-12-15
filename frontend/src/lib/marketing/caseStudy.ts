@@ -66,6 +66,22 @@ export const CASE_STUDY_QUESTIONNAIRE: Record<SiteLang, { title: string; intro: 
       "Bahasa yang diinginkan untuk kisah ini (Inggris / Spanyol / Portugis / Indonesia)",
     ],
   },
+  fr: {
+    title: "Questionnaire d’histoire de réussite Bitlink",
+    intro:
+      "Ne réponds qu’à ce que tu es à l’aise de publier. Nous n’inventons ni chiffres ni citations. Tu peux relire le brouillon avant sa mise en ligne.",
+    questions: [
+      "Ton nom (ou ta marque) et ton nom d’utilisateur Bitlink tels que tu veux qu’ils apparaissent",
+      "Pour quoi utilises-tu Bitlink ? (lien en bio, liens courts, QR, sortie musicale, boutique, autre)",
+      "Sur quelles plateformes partages-tu ton Bitlink ? (Instagram, TikTok, WhatsApp, imprimé…)",
+      "Qu’est-ce qui a changé depuis que tu utilises Bitlink ? Raconte ta façon de travailler, pas des pourcentages inventés",
+      "Un exemple concret (campagne, sortie, menu QR, rapport pour un sponsor…)",
+      "Des chiffres de ton propre tableau de bord que tu veux partager (facultatif ; laisse vide sinon)",
+      "Une courte citation que nous pouvons publier (facultatif)",
+      "Pouvons-nous faire un lien vers ta page Bitlink publique et utiliser ta photo de profil ?",
+      "Langue souhaitée pour l’histoire (anglais / espagnol / portugais / indonésien / français)",
+    ],
+  },
 };
 
 /** Empty case-study shape — fill only from questionnaire answers. */

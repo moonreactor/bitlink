@@ -85,6 +85,14 @@ _UNSUB_COPY = {
         "invalid": "Link berhenti berlangganan ini tidak valid.",
         "back": "Ke Bitlink",
     },
+    "fr": {
+        "title": "Se désabonner",
+        "ask": "Ne plus recevoir les conseils, rappels et résumés hebdomadaires de Bitlink ? Tu continueras à recevoir les e-mails concernant ton compte (comme la réinitialisation du mot de passe).",
+        "button": "Me désabonner",
+        "done": "C’est fait : tu ne recevras plus de conseils ni de résumés. Tu peux les réactiver dans les Paramètres.",
+        "invalid": "Ce lien de désabonnement n’est pas valide.",
+        "back": "Aller sur Bitlink",
+    },
 }
 
 

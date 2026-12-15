@@ -51,6 +51,15 @@ const UI: Record<
     guides: "Panduan",
     bio: "Semua fitur link di bio",
   },
+  fr: {
+    cta: "Créer ma page",
+    note: "Gratuit pour toujours. Sans abonnement, sans carte bancaire.",
+    steps: "Comment ça marche",
+    examples: "Exemples concrets",
+    faq: "Questions fréquentes",
+    guides: "Guides",
+    bio: "Toutes les fonctionnalités du lien en bio",
+  },
 };
 
 type Props = {

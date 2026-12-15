@@ -158,6 +158,53 @@ export const CHECKER_TOOL: Record<SiteLang, Solution> = {
       }
     ]
   },
+  fr: {
+    "slug": "verificateur-de-liens-courts",
+    "nav": "Vérificateur de liens courts",
+    "title": "Vérificateur de liens courts Bitlink : vois où mène un lien | Bitlink",
+    "description": "Colle un lien bitlink.click et vois sa destination et son créateur, sans l’ouvrir ni compter un clic. Gratuit.",
+    "h1": "Vois où mène un Bitlink avant de l’ouvrir",
+    "lead": "Colle un lien bitlink.click pour vérifier sa destination, son titre et son créateur. Aucun clic n’est compté.",
+    "benefits": [
+      {
+        "title": "Vérifie avant de cliquer",
+        "text": "Vois la vraie destination d’un lien bitlink.click."
+      },
+      {
+        "title": "Rien n’est compté",
+        "text": "La vérification n’ajoute aucun clic aux statistiques du lien."
+      },
+      {
+        "title": "Qui l’a créé",
+        "text": "Affiche le nom du créateur lorsqu’il a un profil public."
+      },
+      {
+        "title": "Pareil qu’en ajoutant +",
+        "text": "Ajouter + à la fin de n’importe quel lien bitlink.click fait la même chose."
+      }
+    ],
+    "steps": [
+      "Colle le lien bitlink.click.",
+      "Appuie sur Vérifier.",
+      "Lis la destination et le créateur.",
+      "N’ouvre-le que si tu fais confiance à la destination."
+    ],
+    "faqs": [
+      {
+        "q": "Ça marche avec d’autres raccourcisseurs ?",
+        "a": "Non. Il ne vérifie que les liens bitlink.click."
+      },
+      {
+        "q": "Vérifier compte-t-il comme un clic ?",
+        "a": "Non. L’aperçu n’enregistre aucun clic."
+      },
+      {
+        "q": "Les destinations Bitlink sont-elles analysées ?",
+        "a": "Bitlink bloque les destinations signalées par Google Safe Browsing à la création d’un lien, mais vérifie toujours toi-même la destination."
+      }
+    ],
+    "guides": []
+  },
   id: {
     "slug": "cek-link-pendek",
     "nav": "Cek link pendek",

@@ -67,6 +67,15 @@ const COPY: Record<
     continueTo: (h) => `Lanjut ke ${h}`,
     note: "Tambahkan + di akhir link pendek Bitlink mana pun untuk melihat tujuannya sebelum membukanya.",
   },
+  fr: {
+    heading: "Aperçu du lien",
+    sharedBy: "Partagé par",
+    anonymous: "Créé sans compte",
+    created: (d) => `Créé le ${d}`,
+    goesTo: "Ce lien mène à",
+    continueTo: (h) => `Continuer vers ${h}`,
+    note: "Ajoute + à la fin de n’importe quel lien court Bitlink pour voir où il mène avant de l’ouvrir.",
+  },
 };
 
 /** `bitlink.click/{code}+`: where a short link goes and who shared it, before opening it. */

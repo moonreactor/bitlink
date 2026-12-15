@@ -80,6 +80,13 @@ def test_indonesian_user_gets_indonesian_emails(client, db, outbox):
     assert (log.kind, log.language, log.status) == ("welcome", "id", "sent")
 
 
+def test_french_user_gets_french_emails(client, db, outbox):
+    register(client, "lea", language="fr")
+    assert outbox[0]["subject"].startswith("Bienvenue sur Bitlink")
+    log = db.query(EmailLog).one()
+    assert (log.kind, log.language, log.status) == ("welcome", "fr", "sent")
+
+
 def test_password_reset_sends_link(client, db, outbox):
     register(client, "joao", language="pt")
     outbox.clear()

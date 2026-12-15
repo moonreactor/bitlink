@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { articlePath, CATEGORIES, categoryPath, getArticlesByCategory } from "@/lib/content";
+import type { Lang } from "@/lib/content/types";
 import { FEATURE_IDS, featurePath, FEATURES } from "@/lib/features";
 import { examplesPath, hasBlog, homePath, LANG_LABEL, linkInBioPath, resourcesPath, SITE_LANGS, shortenerPath, successStoriesPath, type SiteLang } from "@/lib/i18n/site";
 import { breadcrumbLd, JsonLd } from "@/lib/jsonld";
@@ -13,6 +14,7 @@ const UI: Record<SiteLang, Record<"title" | "lead" | "tools" | "features" | "sol
   es: { crumb: "Recursos", title: "Recursos", lead: "Herramientas gratis, guías y comparativas para tu link en bio y tus links cortos.", tools: "Herramientas gratis", features: "Funciones", solutions: "Según tu actividad", more: "Más", examples: "Ejemplos reales", stories: "Casos de éxito", all: "Ver todo", shortener: "Acortador de links", bio: "Link en bio" },
   pt: { crumb: "Recursos", title: "Recursos", lead: "Ferramentas grátis, guias e comparativos para o seu link na bio e links curtos.", tools: "Ferramentas grátis", features: "Funcionalidades", solutions: "Por atividade", more: "Mais", examples: "Exemplos reais", stories: "Casos de sucesso", all: "Ver tudo", shortener: "Encurtador de links", bio: "Link na bio" },
   id: { crumb: "Sumber daya", title: "Sumber daya", lead: "Alat gratis dan panduan untuk link di bio dan link pendek kamu.", tools: "Alat gratis", features: "Fitur", solutions: "Per bidang usaha", more: "Lainnya", examples: "Contoh nyata", stories: "Kisah sukses", all: "Lihat semua", shortener: "Pemendek link", bio: "Link di bio" },
+  fr: { crumb: "Ressources", title: "Ressources", lead: "Outils gratuits, guides et comparatifs pour ton lien en bio et tes liens courts.", tools: "Outils gratuits", features: "Fonctionnalités", solutions: "Par cas d’usage", more: "Plus", examples: "Exemples réels", stories: "Histoires de réussite", all: "Tout voir", shortener: "Raccourcisseur d’URL", bio: "Lien en bio" },
 };
 
 type Item = { href: string; label: string; text?: string };
@@ -80,15 +82,15 @@ export function ResourcesPage({ lang }: { lang: SiteLang }) {
               { href: successStoriesPath(lang), label: t.stories },
             ]}
           />
-          {hasBlog(lang) && CATEGORIES[lang].map((c) => {
-            const articles = getArticlesByCategory(lang, c.id).slice(0, 6);
+          {hasBlog(lang) && CATEGORIES[lang as Lang].map((c) => {
+            const articles = getArticlesByCategory(lang as Lang, c.id).slice(0, 6);
             if (!articles.length) return null;
             return (
               <Section
                 key={c.id}
                 title={c.title}
-                more={{ href: categoryPath(lang, c.slug), label: t.all }}
-                items={articles.map((a) => ({ href: articlePath(lang, a.slug), label: a.title }))}
+                more={{ href: categoryPath(lang as Lang, c.slug), label: t.all }}
+                items={articles.map((a) => ({ href: articlePath(lang as Lang, a.slug), label: a.title }))}
               />
             );
           })}

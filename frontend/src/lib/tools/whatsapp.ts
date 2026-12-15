@@ -170,6 +170,53 @@ export const WHATSAPP_TOOL: Record<SiteLang, Solution> = {
       }
     ]
   },
+  fr: {
+    "slug": "generateur-lien-whatsapp",
+    "nav": "Générateur de lien WhatsApp",
+    "title": "Générateur de lien WhatsApp gratuit (wa.me) avec message et QR | Bitlink",
+    "description": "Crée un lien WhatsApp « cliquer pour discuter » avec un message prérempli et un QR code. Gratuit, sans compte, fonctionne dans ton navigateur.",
+    "h1": "Générateur de lien WhatsApp gratuit",
+    "lead": "Saisis le numéro et un message pour obtenir un lien wa.me et un QR code qui ouvrent une conversation en un geste.",
+    "benefits": [
+      {
+        "title": "Cliquer pour discuter",
+        "text": "Les gens touchent le lien et une conversation avec ton numéro s’ouvre, sans enregistrer ton contact."
+      },
+      {
+        "title": "Message prêt",
+        "text": "Préremplis le texte pour que tes clients t’envoient ce que tu as besoin de savoir."
+      },
+      {
+        "title": "QR inclus",
+        "text": "Mets-le sur un flyer, une vitrine ou un menu."
+      },
+      {
+        "title": "Court et mesurable",
+        "text": "Raccourcis-le avec Bitlink pour voir combien de personnes le touchent."
+      }
+    ],
+    "steps": [
+      "Saisis l’indicatif pays et le numéro, sans zéros, espaces ni tirets.",
+      "Écris si tu veux le message que les gens enverront.",
+      "Copie le lien ou télécharge le QR code.",
+      "Raccourcis-le avec Bitlink si tu veux compter les clics."
+    ],
+    "faqs": [
+      {
+        "q": "À quoi ressemble un lien WhatsApp ?",
+        "a": "C’est https://wa.me/ suivi du numéro complet au format international, par exemple https://wa.me/33612345678 pour un numéro français (06 12 34 56 78 sans le 0 initial). Un message s’ajoute avec ?text= et doit être encodé pour une URL. Ce générateur s’en charge pour toi."
+      },
+      {
+        "q": "Faut-il un compte WhatsApp Business ?",
+        "a": "Non. Selon le centre d’aide de WhatsApp, « cliquer pour discuter » fonctionne avec n’importe quel numéro WhatsApp."
+      },
+      {
+        "q": "Le numéro est-il enregistré ?",
+        "a": "Le lien est construit dans ton navigateur. Seule l’image du QR est créée sur notre serveur à partir du lien, et rien n’est enregistré."
+      }
+    ],
+    "guides": []
+  },
   id: {
     "slug": "buat-link-whatsapp",
     "nav": "Buat link WhatsApp",

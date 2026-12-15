@@ -70,6 +70,17 @@ const UI: Record<
     seoTitle: "Kisah sukses | Bitlink",
     seoDescription: "Kisah sukses nyata dari Bitlink, diterbitkan hanya dengan jawaban dan persetujuan pengguna.",
   },
+  fr: {
+    crumb: "Histoires de réussite",
+    title: "Histoires de réussite",
+    lead: "Nous ne publions que des histoires rédigées à partir des réponses de vrais utilisateurs. Rien ici n’est inventé.",
+    empty: "Aucune histoire publiée pour l’instant. Si tu utilises Bitlink et que tu veux raconter comment, réponds au questionnaire ci-dessous — nous rédigerons une page et te l’enverrons pour validation.",
+    questionnaire: "Questionnaire",
+    template: "Modèle de page (pour les rédacteurs)",
+    fields: ["Nom / marque", "Nom d’utilisateur Bitlink", "Résumé", "Ce qui a changé", "Exemple concret", "Chiffre facultatif de son tableau de bord", "Citation facultative"],
+    seoTitle: "Histoires de réussite | Bitlink",
+    seoDescription: "De vraies histoires de réussite Bitlink, publiées uniquement avec les réponses et l’accord de l’utilisateur.",
+  },
 };
 
 function StoryCard({ story }: { story: CaseStudyDraft }) {

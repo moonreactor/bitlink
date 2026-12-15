@@ -90,6 +90,20 @@ export const VERIFICATION_COPY: Record<SiteLang, VerificationCopy> = {
     domain: (domain) => `Pemilik domain ${domain}`,
     close: "Tutup",
   },
+  fr: {
+    verified: "Vérifié",
+    types: {
+      creator: "Créateur",
+      public_figure: "Personnalité publique",
+      brand: "Marque",
+      organization: "Organisation",
+    },
+    title: (type) => `Compte vérifié · ${type}`,
+    explanation: "L’équipe Bitlink a examiné ce compte et confirmé qu’il appartient bien à la personne ou à l’entité indiquée.",
+    since: (date) => `Vérifié depuis ${date}`,
+    domain: (domain) => `Propriétaire du domaine ${domain}`,
+    close: "Fermer",
+  },
 };
 
 export function verifiedSince(iso: string | null | undefined, lang: SiteLang): string | null {

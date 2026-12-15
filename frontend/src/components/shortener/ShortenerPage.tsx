@@ -223,6 +223,64 @@ const TEXT = {
       },
     ],
   },
+  fr: {
+    path: "/raccourcisseur-de-liens",
+    h1: "Générateur de bitlink et raccourcisseur d’URL gratuit",
+    lead: "Génère un lien court (un bitlink) en un clic. Sans inscription et sans limite. Crée un compte gratuit pour voir les clics par jour, pays, appareil et source, et garder tes liens pour toujours.",
+    points: [
+      "Des liens courts illimités, gratuits pour toujours",
+      "Les liens créés avec un compte gratuit n’expirent jamais ; les liens anonymes sont conservés 60 jours",
+      "Crée un compte pour débloquer les statistiques de clics, les UTM, les règles par appareil/pays et les QR codes",
+    ],
+    stepsTitle: "Comment générer un bitlink",
+    steps: [
+      "Colle ton URL longue dans la zone ci-dessus.",
+      "Clique sur Raccourcir : ton lien court bitlink.click est prêt en une seconde.",
+      "Copie-le et partage-le — ou crée un compte gratuit pour personnaliser la fin du lien et suivre les clics.",
+    ],
+    guidesTitle: "Outils gratuits",
+    guides: [
+      { href: "/fr/generateur-de-qr-code", label: "Générateur de QR code gratuit" },
+      { href: "/fr/generateur-utm", label: "Créer un lien avec paramètres UTM" },
+      { href: "/fr/verificateur-de-liens-courts", label: "Vérifier où mène un lien court" },
+      { href: "/fr/generateur-lien-whatsapp", label: "Créer un lien WhatsApp (wa.me)" },
+    ],
+    faqTitle: "Questions fréquentes",
+    faqs: [
+      {
+        q: "Qu’est-ce qu’un générateur de bitlink (ou créateur de bitlink) ?",
+        a: "Un générateur de bitlink — aussi appelé créateur de bitlink ou « bit link maker » — transforme une URL longue en un lien court et facile à partager. Colle ton URL ci-dessus et tu obtiens un lien Bitlink court en un clic, gratuitement et sans compte. Bitlink est un service indépendant et n’est pas affilié à Bitly.",
+      },
+      {
+        q: "Le raccourcisseur d’URL Bitlink est-il gratuit ?",
+        a: "Oui. Tu peux raccourcir autant de liens que tu veux gratuitement, sans compte.",
+      },
+      {
+        q: "C’est Bitly ? Bitly est-il gratuit ?",
+        a: "Non — Bitlink est un raccourcisseur indépendant, pas Bitly. Bitly propose une offre gratuite limitée à 5 liens courts, 2 QR codes et 3 alias personnalisés par mois (selon sa page de tarifs, novembre 2026). Bitlink n’a aucun plafond mensuel.",
+      },
+      {
+        q: "Puis-je créer un lien court personnalisé ?",
+        a: "Oui. Avec un compte gratuit, tu choisis la fin de chaque lien (2 à 40 caractères), par exemple bitlink.click/soldes-ete, et tu peux modifier la destination plus tard. Il n’y a aucune limite mensuelle de liens personnalisés.",
+      },
+      {
+        q: "Ai-je besoin d’un compte pour raccourcir un lien ?",
+        a: "Non. Colle ton URL et tu obtiens un lien court immédiatement. Un compte n’est nécessaire que si tu veux voir combien de personnes ont cliqué.",
+      },
+      {
+        q: "Puis-je suivre les clics d’un lien court ?",
+        a: "Oui. Crée un compte gratuit : les liens raccourcis sur cet appareil y sont ajoutés, avec les clics enregistrés depuis le premier jour. Pour chaque lien, tu vois les clics par jour, les pays, les appareils et les sources.",
+      },
+      {
+        q: "Les liens courts expirent-ils ?",
+        a: "Les liens créés avec un compte gratuit n’expirent jamais : ils restent actifs jusqu’à ce que tu les désactives ou les supprimes. Les liens créés sans compte sont supprimés au bout de 60 jours, sauf si tu crées un compte et les réclames avant.",
+      },
+      {
+        q: "Est-ce sûr ? Bloquez-vous les liens malveillants ?",
+        a: "Les destinations sont vérifiées avec Google Safe Browsing et les liens d’hameçonnage ou de logiciels malveillants sont refusés.",
+      },
+    ],
+  },
 } as const;
 
 export function ShortenerPage({ lang }: { lang: SiteLang }) {

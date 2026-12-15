@@ -14,6 +14,7 @@ const LABEL: Record<SiteLang, { verified: string; plain: string }> = {
   es: { verified: "Verificado en Bitlink", plain: "en Bitlink" },
   pt: { verified: "Verificado no Bitlink", plain: "no Bitlink" },
   id: { verified: "Terverifikasi di Bitlink", plain: "di Bitlink" },
+  fr: { verified: "Vérifié sur Bitlink", plain: "sur Bitlink" },
 };
 
 // Rough advance widths for a 12px system sans (checked in Chrome): sizes the pill without a font engine.
